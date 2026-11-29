@@ -159,7 +159,9 @@ class SettingsDialog(PickBeltWidget, Window):
 		if self._windows.open_popup(title, msg, show_cancel_button=True):
 			self.hotkey_interface.reset_to_default()
 			self._settings.set_defaults()
-			self.restart_prompt()
+			if self.restart_promt():
+				horizons.globals.fife.engine.destroy()
+				os.execv(sys.executable, [sys.executable] + sys.argv)
 			self._windows.close()
 
 	def apply_settings(self):
