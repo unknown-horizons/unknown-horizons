@@ -15,6 +15,13 @@
 			<hr />
 			<HBox max_size="280,445">
 				<VBox>
+					<Label text="Monitor:" name="screen_monitor_label" wrap_text="1" />
+					<ScrollArea min_size="100,60" max_size="100,60">
+						<ListBox name="display_select" is_focusable="0" />
+					</ScrollArea>
+
+				<Spacer fixed_size="15,0" />
+
 					<Label text="Screen resolution:" name="screen_resolution_label" wrap_text="1" />
 					<ScrollArea min_size="100,175">
 						<ListBox name="screen_resolution" is_focusable="0" />

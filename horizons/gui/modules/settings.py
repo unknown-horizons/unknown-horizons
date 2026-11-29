@@ -87,10 +87,17 @@ class SettingsDialog(PickBeltWidget, Window):
 		UH = SETTINGS.UH_MODULE
 
 		def get_resolutions():
-			return get_screen_resolutions(self._settings.get(FIFE, 'ScreenResolution'))
+			display_index = int(self._settings.get(FIFE, 'Display', 0))
+			return get_screen_resolutions(self._settings.get(FIFE, 'ScreenResolution'), display_index)
+
+		def get_displays():
+			display_setting = self._settings.get(FIFE, 'Display')
+			display_index = int(display_setting) if display_setting is not None else 0
+			return get_available_displays(display_index)
 
 		self._options = [
 			# Graphics/Sound/Input
+			Setting(FIFE, 'Display', 'display_select', get_displays, restart=True),
 			Setting(FIFE, 'ScreenResolution', 'screen_resolution', get_resolutions, restart=True),
 			Setting(FIFE, 'FullScreen', 'enable_fullscreen', restart=True),
 			Setting(FIFE, 'FrameLimit', 'fps_rate', fps, restart=True, callback=self._apply_FrameLimit),
@@ -317,7 +324,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		horizons.main.set_debug_log(new)
 
 
-def get_screen_resolutions(selected_default):
+def get_screen_resolutions(selected_default, display_index=0):
 	"""Create an instance of fife.DeviceCaps and compile a list of possible resolutions.
 
 	NOTE: This call only works if the engine is inited.
@@ -327,16 +334,80 @@ def get_screen_resolutions(selected_default):
 	MIN_X = 800
 	MIN_Y = 600
 
-	devicecaps = fife.DeviceCaps()
-	devicecaps.fillDeviceCaps()
+	# Common resolutions to use as fallback
+	COMMON_RESOLUTIONS = [
+		"1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440",
+		"1280x800", "1440x900", "1680x1050", "1920x1200",
+		"1280x1024", "1600x1200", "2048x1536",
+		"800x600", "1024x768", "1152x864"
+	]
 
-	for screenmode in devicecaps.getSupportedScreenModes():
-		x = screenmode.getWidth()
-		y = screenmode.getHeight()
-		if x < MIN_X or y < MIN_Y:
-			continue
-		res = str(x) + 'x' + str(y)
-		possible_resolutions.add(res)
+	try:
+		devicecaps = fife.DeviceCaps()
+		devicecaps.fillDeviceCaps()
+
+		# Get the display bounds for the specific display
+		display_bounds = devicecaps.getDisplayBounds(display_index)
+		max_width = display_bounds.w
+		max_height = display_bounds.h
+
+		# Get modes for the specific display
+		modes = devicecaps.getSupportedScreenModes(display_index)
+		
+		if modes:
+			# Use reported modes, but filter by display bounds
+			for screenmode in modes:
+				x = screenmode.getWidth()
+				y = screenmode.getHeight()
+				if x < MIN_X or y < MIN_Y:
+					continue
+				if x > max_width or y > max_height:
+					continue
+				res = str(x) + 'x' + str(y)
+				possible_resolutions.add(res)
+		else:
+			# No modes reported (e.g., X11 with combined screen) - use common resolutions
+			# Filter by display bounds
+			for res in COMMON_RESOLUTIONS:
+				x, y = map(int, res.split('x'))
+				if x <= max_width and y <= max_height:
+					possible_resolutions.add(res)
+	except Exception:
+		# Return default resolutions if engine not initialized or error occurs
+		pass
 
 	by_width = lambda res: int(res.split('x')[0])
 	return sorted(possible_resolutions, key=by_width)
+
+
+def get_available_displays(selected_default):
+	"""Create an instance of fife.DeviceCaps and compile a list of available displays.
+
+	NOTE: This call only works if the engine is inited.
+	"""
+	try:
+		devicecaps = fife.DeviceCaps()
+		devicecaps.fillDeviceCaps()
+
+		display_count = devicecaps.getDisplayCount()
+		displays = {}
+		for i in range(display_count):
+			name = devicecaps.getDisplayName(i)
+			if not name:
+				name = f"Display {i + 1}"
+			
+			# On X11, we only get one combined display. Add bounds info for clarity.
+			if display_count == 1:
+				bounds = devicecaps.getDisplayBounds(i)
+				name = f"{name} ({bounds.w}x{bounds.h})"
+			
+			displays[i] = name
+		
+		if not displays:
+			# Fallback if no displays found
+			displays = {0: "Display 1"}
+		
+		return displays
+	except Exception:
+		# Return a sensible default if engine not initialized or error occurs
+		return {0: "Display 1"}
