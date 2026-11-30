@@ -651,7 +651,7 @@ def set_translations():
 		('number_of_autosaves_label'    , 'text'    ): T("Number of autosaves:"),
 		('number_of_quicksaves_label'   , 'text'    ): T("Number of quicksaves:"),
 		('quote_type_label'             , 'text'    ): T("Choose a quote type:"),
-		('screen_fullscreen_text'       , 'text'    ): T("Full screen:"),
+		('screen_fullscreen_text'       , 'text'    ): T("Fullscreen:"),
 		('screen_resolution_label'      , 'text'    ): T("Screen resolution:"),
 		('scroll_speed_label'           , 'text'    ): T("Scroll delay:"),
 		('show_resource_icons_lbl'      , 'text'    ): T("Production indicators:"),

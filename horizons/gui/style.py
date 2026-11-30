@@ -28,6 +28,10 @@ BROWN = {64: Color(80, 80, 40, 64),
          255: Color(80, 80, 40, 255),
 }
 
+# Lighter brown for widget surfaces that need to stay distinct from the
+# parchment while matching the book's colour scheme (slider tracks).
+BROWN_LIGHT = Color(130, 120, 80, 64)
+
 WHITE = {32: Color(255, 255, 255, 32),
          64: Color(255, 255, 255, 64),
          96: Color(255, 255, 255, 96),
@@ -74,9 +78,11 @@ STYLES = {
 		#TODO combine the following two after the tuple notation bug is fixed
 		'Slider': {
 			'base_color': BROWN[96],
+			'background_color': BROWN_LIGHT,
 		},
 		'StepSlider': {
 			'base_color': BROWN[96],
+			'background_color': BROWN_LIGHT,
 		},
 		'TextField': {
 			'selection_color': BROWN[96],

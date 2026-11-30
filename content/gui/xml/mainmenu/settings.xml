@@ -16,20 +16,23 @@
 			<HBox max_size="280,445">
 				<VBox>
 					<Label text="Monitor:" name="screen_monitor_label" wrap_text="1" />
-					<ScrollArea min_size="100,60" max_size="100,60">
+					<ScrollArea min_size="100,60" max_size="280,60">
 						<ListBox name="display_select" is_focusable="0" />
 					</ScrollArea>
 
-				<Spacer fixed_size="15,0" />
+					<Spacer fixed_size="0,8" />
 
 					<Label text="Screen resolution:" name="screen_resolution_label" wrap_text="1" />
-					<ScrollArea min_size="100,175">
-						<ListBox name="screen_resolution" is_focusable="0" />
-					</ScrollArea>
+					<HBox>
+						<ScrollArea min_size="100,175">
+							<ListBox name="screen_resolution" is_focusable="0" />
+						</ScrollArea>
+						<Spacer fixed_size="3,0" />
+					</HBox>
 
-				<Spacer fixed_size="15,0" />
+					<Spacer fixed_size="0,8" />
 
-					<Label name="screen_fullscreen_text" text="Full screen:" />
+					<Label name="screen_fullscreen_text" text="Fullscreen:" />
 					<CheckBox min_size="24,24" name="enable_fullscreen" />
 				</VBox>
 
