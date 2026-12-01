@@ -97,7 +97,7 @@ jobs:
             libxkbcommon-dev libdrm-dev libgbm-dev libgl1-mesa-dev libgles2-mesa-dev \
             libegl1-mesa-dev libdbus-1-dev libibus-1.0-dev libudev-dev libthai-dev \
             libpipewire-0.3-dev libwayland-dev libdecor-0-dev liburing-dev libxft-dev \
-            libglu1-mesa-dev xvfb libgl1-mesa-dri mesa-utils intltool
+            libglu1-mesa-dev xvfb libgl1-mesa-dri mesa-utils intltool libltdl-dev
 
       - name: "🔧 Get latest CMake and Ninja"
         uses: lukka/get-cmake@latest # https://github.com/lukka/get-cmake
