@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA	02110-1301	USA
 # ###################################################
 
+import _compat_pickle
 import importlib
 import inspect
 import pickle
@@ -81,9 +82,40 @@ class SafeUnpickler:
 		else:
 			PICKLE_RECIEVE_FROM = 'client'
 
+	@staticmethod
+	def _safe_getattr(obj, name):
+		"""Stand-in for builtins.getattr, which protocol 2 uses to pickle nested
+		classes (e.g. Game.State). Only resolves classes nested in a whitelisted
+		class, so it can't be used to reach arbitrary attributes."""
+		allowed = PICKLE_SAFE[PICKLE_RECIEVE_FROM].get(getattr(obj, '__module__', None), ())
+		if not (isinstance(obj, type) and obj.__name__ in allowed and isinstance(name, str)):
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute lookup')
+		if name.startswith('_'):
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{0}"'.format(name))
+		attr = obj.__dict__.get(name)
+		if not (isinstance(attr, type) and attr.__module__ == obj.__module__):
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{0}"'.format(name))
+		return attr
+
+	@staticmethod
+	def _safe_encode(data, encoding):
+		"""Stand-in for _codecs.encode, which protocol 2 uses to pickle bytes."""
+		if not (isinstance(data, str) and encoding == 'latin1'):
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe codec call')
+		return data.encode(encoding)
+
 	@classmethod
 	def find_class(cls, module, name):
 		global PICKLE_SAFE, PICKLE_RECIEVE_FROM
+		# protocol 2 pickles carry python 2 module/class names
+		if (module, name) in _compat_pickle.NAME_MAPPING:
+			module, name = _compat_pickle.NAME_MAPPING[(module, name)]
+		elif module in _compat_pickle.IMPORT_MAPPING:
+			module = _compat_pickle.IMPORT_MAPPING[module]
+		if (module, name) == ('builtins', 'getattr'):
+			return cls._safe_getattr
+		if (module, name) == ('_codecs', 'encode'):
+			return cls._safe_encode
 		if module not in PICKLE_SAFE[PICKLE_RECIEVE_FROM]:
 			raise pickle.UnpicklingError(
 				'Attempting to unpickle unsafe module "{0}" (class="{1}")'.
@@ -99,7 +131,8 @@ class SafeUnpickler:
 	@classmethod
 	def loads(cls, str):
 		class CustomUnpickler(pickle.Unpickler):
-			find_global = cls.find_class
+			def find_class(self, module, name):
+				return cls.find_class(module, name)
 
 		file = BytesIO(str)
 		return CustomUnpickler(file).load()
