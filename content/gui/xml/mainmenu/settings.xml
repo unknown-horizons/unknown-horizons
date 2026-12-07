@@ -32,8 +32,10 @@
 
 					<Spacer fixed_size="0,8" />
 
-					<Label name="screen_fullscreen_text" text="Fullscreen:" />
-					<CheckBox min_size="24,24" name="enable_fullscreen" />
+					<HBox>
+						<Label name="screen_fullscreen_text" text="Fullscreen:" min_size="250,20" max_size="250,40" />
+						<CheckBox min_size="24,24" name="enable_fullscreen" />
+					</HBox>
 				</VBox>
 
 			<Spacer fixed_size="35,0" />
@@ -126,107 +128,118 @@
 	<HBox name="game_settings" position="185,45">
 		<!-- Left pane -->
 		<VBox name="game_left" max_size="320,500" min_size="320,0">
-			<VBox name="saving_settings">
-				<Label name="headline_saving" text="Saving" font="headline" position_technique="center:center" />
-				<hr />
+			<HBox max_size="280,445">
+				<VBox>
+					<VBox name="saving_settings">
+						<Label name="headline_saving" text="Saving" font="headline" position_technique="center:center" />
+						<hr />
 
-				<HBox>
-					<Label name="autosave_interval_label" text="Autosave interval in minutes:"
-						wrap_text="1" max_size="275,40" min_size="275,20" />
-					<Label name="autosaveinterval_value" text="" />
-				</HBox>
-				<Slider size="300,20" name="autosaveinterval" is_focusable="0"
-					orientation="0" scale_start="0.0" scale_end="60.0" step_length="2.0" />
+						<HBox>
+							<Label name="autosave_interval_label" text="Autosave interval in minutes:"
+								wrap_text="1" max_size="250,40" min_size="250,20" />
+							<Label name="autosaveinterval_value" text="" />
+						</HBox>
+						<Slider size="280,20" name="autosaveinterval" is_focusable="0"
+							orientation="0" scale_start="0.0" scale_end="60.0" step_length="2.0" />
 
-				<HBox>
-					<Label name="number_of_autosaves_label" text="Number of autosaves:"
-						wrap_text="1" max_size="275,40" min_size="275,20" />
-					<Label name="autosavemaxcount_value" text="" />
-				</HBox>
-				<Slider size="300,20" name="autosavemaxcount" is_focusable="0"
-					orientation="0" scale_start="1.0" scale_end="30.0" step_length="1.0" />
+						<HBox>
+							<Label name="number_of_autosaves_label" text="Number of autosaves:"
+								wrap_text="1" max_size="250,40" min_size="250,20" />
+							<Label name="autosavemaxcount_value" text="" />
+						</HBox>
+						<Slider size="280,20" name="autosavemaxcount" is_focusable="0"
+							orientation="0" scale_start="1.0" scale_end="30.0" step_length="1.0" />
 
-				<HBox>
-					<Label name="number_of_quicksaves_label" text="Number of quicksaves:"
-						wrap_text="1" max_size="275,40" min_size="275,20" />
-					<Label name="quicksavemaxcount_value" text="" />
-				</HBox>
-				<Slider size="300,20" name="quicksavemaxcount" is_focusable="0"
-					orientation="0" scale_start="1.0" scale_end="30.0" step_length="1.0" />
-			</VBox>
+						<HBox>
+							<Label name="number_of_quicksaves_label" text="Number of quicksaves:"
+								wrap_text="1" max_size="250,40" min_size="250,20" />
+							<Label name="quicksavemaxcount_value" text="" />
+						</HBox>
+						<Slider size="280,20" name="quicksavemaxcount" is_focusable="0"
+							orientation="0" scale_start="1.0" scale_end="30.0" step_length="1.0" />
+					</VBox>
 
-			<VBox name="language_settings">
-				<Label text="Language" position_technique="center:center" name="headline_language" font="headline" />
-				<hr />
+					<VBox name="language_settings">
+						<Label text="Language" position_technique="center:center" name="headline_language" font="headline" />
+						<hr />
 
-				<ScrollArea min_size="165,206">
-					<ListBox name="uni_language" is_focusable="0" />
-				</ScrollArea>
+						<ScrollArea min_size="165,206">
+							<ListBox name="uni_language" is_focusable="0" />
+						</ScrollArea>
 
-				<Spacer fixed_size="0,5" />
-				<Label text="translation" name="language_translation_status" min_size="165, 20" />
-			</VBox>
+						<Spacer fixed_size="0,5" />
+						<Label text="translation" name="language_translation_status" min_size="165, 20" />
+					</VBox>
+				</VBox>
+			</HBox>
 		</VBox>
 
 		<!-- Right pane -->
 		<VBox name="game_right" max_size="320,500" min_size="320,0">
-			<VBox name="misc_settings">
-				<Label name="headline_misc" text="General" font="headline" position_technique="center:center" />
-				<hr />
+			<HBox max_size="280,445">
+				<VBox>
+					<VBox name="misc_settings">
+						<Label name="headline_misc" text="General" font="headline" position_technique="center:center" />
+						<hr />
 
-				<HBox>
-					<Label name="uninterrupted_building_label" text="Uninterrupted building:" min_size="256,0"
-					       helptext="When enabled, do not exit the build mode after successful construction" />
-					<CheckBox min_size="24,24" name="uninterrupted_building" />
-				</HBox>
+						<HBox>
+							<Label name="uninterrupted_building_label" text="Uninterrupted building:" min_size="247,0"
+							       helptext="When enabled, do not exit the build mode after successful construction" />
+							<CheckBox min_size="24,24" name="uninterrupted_building" />
+						</HBox>
 
-				<HBox>
-					<Label name="auto_unload_label" text="Auto-unload ship:" min_size="256,0"
-					       helptext="Whether to unload the ship after founding a settlement" />
-					<CheckBox min_size="24,24" name="auto_unload" />
-				</HBox>
+						<HBox>
+							<Label name="auto_unload_label" text="Auto-unload ship:" min_size="247,0"
+							       helptext="Whether to unload the ship after founding a settlement" />
+							<CheckBox min_size="24,24" name="auto_unload" />
+						</HBox>
 
-				<HBox>
-					<Label name="debug_log_lbl" text="Enable logging:" min_size="256,0"
-					       helptext="Don't use in normal game session. Decides whether to write debug information in the logging directory of your user directory. Slows the game down." />
-					<CheckBox min_size="24,24" name="debug_log" />
-				</HBox>
+						<HBox>
+							<Label name="debug_log_lbl" text="Enable logging:" min_size="247,0"
+							       helptext="Don't use in normal game session. Decides whether to write debug information in the logging directory of your user directory. Slows the game down." />
+							<CheckBox min_size="24,24" name="debug_log" />
+						</HBox>
 
-				<HBox>
-					<Label name="show_resource_icons_lbl" text="Production indicators:" min_size="256,0"
-					       helptext="Whether to show resource icons over buildings whenever they finish production" />
-					<CheckBox min_size="24,24" name="show_resource_icons" />
-				</HBox>
+						<HBox>
+							<Label name="show_resource_icons_lbl" text="Production indicators:" min_size="247,0"
+							       helptext="Whether to show resource icons over buildings whenever they finish production" />
+							<CheckBox min_size="24,24" name="show_resource_icons" />
+						</HBox>
 
-			<Spacer fixed_size="10,0" />
-				<HBox>
-					<Label name="scroll_speed_label" text="Scroll delay:"
-						wrap_text="1" max_size="250,40" min_size="250,20"
-						helptext="Higher values slow down scrolling." />
-					<Label name="scrollspeed_value" text="" />
-				</HBox>
-				<Slider size="300,20" name="scrollspeed" is_focusable="0"
-					orientation="0" scale_start="0.1" scale_end="2.0" step_length="0.05" />
+						<Spacer fixed_size="10,0" />
+						<HBox>
+							<Label name="scroll_speed_label" text="Scroll delay:"
+								wrap_text="1" max_size="250,40" min_size="250,20"
+								helptext="Higher values slow down scrolling." />
+							<Label name="scrollspeed_value" text="" />
+						</HBox>
+						<HBox>
+							<Slider fixed_size="272,20" name="scrollspeed" is_focusable="0"
+								orientation="0" scale_start="0.1" scale_end="2.0" step_length="0.05" />
+							<Spacer fixed_size="3,0" />
+						</HBox>
 
-			<Spacer fixed_size="15,0" />
-				<HBox>
-					<Label name="quote_type_label" text="Choose a quote type:" min_size="160,0"
-					       helptext="What kind of quote to display while loading a game" />
-					<ScrollArea min_size="120,55">
-						<ListBox name="quotestype" is_focusable="0" min_size="120,55" />
-					</ScrollArea>
-				</HBox>
-			</VBox>
+						<Spacer fixed_size="15,0" />
+						<HBox>
+							<Label name="quote_type_label" text="Choose a quote type:" min_size="160,0"
+							       helptext="What kind of quote to display while loading a game" />
+							<ScrollArea min_size="120,55">
+								<ListBox name="quotestype" is_focusable="0" min_size="120,55" />
+							</ScrollArea>
+						</HBox>
+					</VBox>
 
-			<VBox name="network_settings">
-				<Label name="headline_network" text="Network" font="headline" position_technique="center:center" />
-				<hr />
-				<HBox max_size="320,60">
-					<Label text="Network port:" name="network_port_lbl"
-					       helptext="If set to 0, use the router default" />
-					<TextField name="network_port" min_size="50,20" />
-				</HBox>
-			</VBox>
+					<VBox name="network_settings">
+						<Label name="headline_network" text="Network" font="headline" position_technique="center:center" />
+						<hr />
+						<HBox max_size="280,60">
+							<Label text="Network port:" name="network_port_lbl"
+							       helptext="If set to 0, use the router default" />
+							<TextField name="network_port" min_size="50,20" />
+						</HBox>
+					</VBox>
+				</VBox>
+			</HBox>
 		</VBox>
 	</HBox>
 

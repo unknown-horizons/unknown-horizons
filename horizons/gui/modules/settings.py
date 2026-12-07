@@ -333,15 +333,15 @@ def get_screen_resolutions(selected_default, display_index=0):
 	"""
 	possible_resolutions = {selected_default}
 
-	MIN_X = 800
-	MIN_Y = 600
+	MIN_X = 1024
+	MIN_Y = 768
 
 	# Common resolutions to use as fallback
 	COMMON_RESOLUTIONS = [
-		"1280x720", "1366x768", "1600x900", "1920x1080", "2560x1440",
-		"1280x800", "1440x900", "1680x1050", "1920x1200",
-		"1280x1024", "1600x1200", "2048x1536",
-		"800x600", "1024x768", "1152x864"
+		"2560x1440", "2048x1536", "1920x1200", "1920x1080",
+		"1600x1200", "1680x1050", "1600x900", "1440x900",
+		"1366x768", "1280x1024", "1280x800", "1280x720",
+		"1152x864", "1024x768"
 	]
 
 	try:
@@ -355,7 +355,7 @@ def get_screen_resolutions(selected_default, display_index=0):
 
 		# Get modes for the specific display
 		modes = devicecaps.getSupportedScreenModes(display_index)
-		
+
 		if modes:
 			# Use reported modes, but filter by display bounds
 			for screenmode in modes:
@@ -397,18 +397,18 @@ def get_available_displays(selected_default):
 			name = devicecaps.getDisplayName(i)
 			if not name:
 				name = f"Display {i + 1}"
-			
+
 			# On X11, we only get one combined display. Add bounds info for clarity.
 			if display_count == 1:
 				bounds = devicecaps.getDisplayBounds(i)
 				name = f"{name} ({bounds.w}x{bounds.h})"
-			
+
 			displays[i] = name
-		
+
 		if not displays:
 			# Fallback if no displays found
 			displays = {0: "Display 1"}
-		
+
 		return displays
 	except Exception:
 		# Return a sensible default if engine not initialized or error occurs
