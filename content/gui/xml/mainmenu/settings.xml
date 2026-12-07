@@ -64,8 +64,11 @@
 						min_size="250,20" max_size="250,40" />
 					<Label name="volume_music_value" text="" />
 				</HBox>
-				<Slider size="300,20" name="volume_music" is_focusable="0"
-					orientation="0" scale_start="0.0" scale_end="0.20" />
+				<HBox>
+					<Slider fixed_size="288,20" name="volume_music" is_focusable="0"
+						orientation="0" scale_start="0.0" scale_end="0.20" />
+					<Spacer fixed_size="3,0" />
+				</HBox>
 			</VBox>
 			<VBox>
 				<HBox>
@@ -73,8 +76,11 @@
 						wrap_text="1" min_size="250,20" max_size="250,40" />
 					<Label name="volume_effects_value" text="" />
 				</HBox>
-				<Slider size="300,20" name="volume_effects" is_focusable="0"
-					orientation="0" scale_start="0.0" scale_end="0.5" />
+				<HBox>
+					<Slider fixed_size="288,20" name="volume_effects" is_focusable="0"
+						orientation="0" scale_start="0.0" scale_end="0.5" />
+					<Spacer fixed_size="3,0" />
+				</HBox>
 			</VBox>
 			<HBox>
 				<Label name="sound_enable_opt_text" text="Enable sound:" min_size="256,0"/>
@@ -117,8 +123,13 @@
 				<Label name="mousesensitivity_value" text="" />
 			</HBox>
 
-			<Slider size="300,20" name="mousesensitivity" is_focusable="0"
-				orientation="0" scale_start="-0.2" scale_end="0.5" step_length="1.0" />
+			<VBox>
+				<HBox>
+					<Slider fixed_size="288,20" name="mousesensitivity" is_focusable="0"
+						orientation="0" scale_start="-0.2" scale_end="0.5" step_length="1.0" />
+					<Spacer fixed_size="3,0" />
+				</HBox>
+			</VBox>
 		</VBox>
 	</VBox>
 </HBox>
