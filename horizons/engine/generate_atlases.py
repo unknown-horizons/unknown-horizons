@@ -71,25 +71,35 @@ horizons.globals.fife = DummyFife() # type: ignore
 from horizons.constants import PATHS
 from horizons.util.dbreader import DbReader
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.atlasconfig import ATLAS_GUTTER
 from horizons.util.loaders.tilesetloader import TileSetLoader
 
 
 class AtlasEntry:
-	def __init__(self, x, y, width, height, last_modified):
+	def __init__(self, x, y, width, height, last_modified, alloc_x=0, alloc_y=0):
+		# x/y/width/height describe the content rect inside the atlas, i.e. the
+		# original image without its extruded gutter.
 		self.x = x
 		self.y = y
 		self.width = width
 		self.height = height
 		self.last_modified = last_modified
+		# alloc_x/alloc_y are the top-left corner of the padded allocation.
+		# Every construction site passes them; the origin default only keeps
+		# the legacy 5-argument signature working (old pickles bypass
+		# __init__ and are discarded by the metadata version bump).
+		self.alloc_x = alloc_x
+		self.alloc_y = alloc_y
 
 
 class AtlasBook:
 	log = logging.getLogger("generate_atlases")
 
-	def __init__(self, id, max_size):
+	def __init__(self, id, max_size, gutter=ATLAS_GUTTER):
 		self.id = id
 		self.path = os.path.join(PATHS.ATLAS_FILES_DIR, '{0:03d}.png'.format(id))
 		self.max_size = max_size
+		self.gutter = gutter
 		self._clear()
 
 	def _clear(self):
@@ -100,23 +110,52 @@ class AtlasBook:
 
 	def add(self, w, h, path):
 		"""Return true if and only if the image was added."""
-		if self.cur_x + w <= self.max_size and self.cur_y + h <= self.max_size:
+		# Every image is surrounded by an extruded gutter, so the space it
+		# occupies in the atlas is larger than its content size.
+		padded_w = w + 2 * self.gutter
+		padded_h = h + 2 * self.gutter
+		if self.cur_x + padded_w <= self.max_size and self.cur_y + padded_h <= self.max_size:
 			# add to the end of the current row
-			self.location[path] = AtlasEntry(self.cur_x, self.cur_y, w, h, int(os.path.getmtime(path)))
-			self.cur_x += w
-			self.cur_h = max(self.cur_h, h)
+			self.location[path] = AtlasEntry(
+				self.cur_x + self.gutter, self.cur_y + self.gutter,
+				w, h, int(os.path.getmtime(path)),
+				self.cur_x, self.cur_y)
+			self.cur_x += padded_w
+			self.cur_h = max(self.cur_h, padded_h)
 			return True
 
-		if w <= self.max_size and self.cur_y + self.cur_h + h <= self.max_size:
+		if padded_w <= self.max_size and self.cur_y + self.cur_h + padded_h <= self.max_size:
 			# add to the beginning of the next row
-			self.cur_x = w
+			self.cur_x = padded_w
 			self.cur_y += self.cur_h
-			self.cur_h = h
-			self.location[path] = AtlasEntry(0, self.cur_y, w, h, int(os.path.getmtime(path)))
+			self.cur_h = padded_h
+			self.location[path] = AtlasEntry(
+				self.gutter, self.cur_y + self.gutter,
+				w, h, int(os.path.getmtime(path)),
+				0, self.cur_y)
 			return True
 
 		# unable to fit in the given space with the current algorithm
 		return False
+
+	@staticmethod
+	def _extrude_edges(tile, gutter, width, height):
+		"""Extend the content edges over the surrounding gutter of a padded tile."""
+		if gutter <= 0:
+			return
+
+		# left and right edges of the content, stretched into the side gutters
+		left = tile.crop((gutter, gutter, gutter + 1, gutter + height))
+		tile.paste(left.resize((gutter, height), Image.Resampling.NEAREST), (0, gutter))
+		right = tile.crop((gutter + width - 1, gutter, gutter + width, gutter + height))
+		tile.paste(right.resize((gutter, height), Image.Resampling.NEAREST), (gutter + width, gutter))
+
+		# top and bottom rows (including the corners filled above)
+		full_width = width + 2 * gutter
+		top = tile.crop((0, gutter, full_width, gutter + 1))
+		tile.paste(top.resize((full_width, gutter), Image.Resampling.NEAREST), (0, 0))
+		bottom = tile.crop((0, gutter + height - 1, full_width, gutter + height))
+		tile.paste(bottom.resize((full_width, gutter), Image.Resampling.NEAREST), (0, gutter + height))
 
 	def save(self):
 		"""Write the entire image to a file with the given path."""
@@ -124,13 +163,22 @@ class AtlasBook:
 			# Make sure atlas directory is available
 			os.mkdir(PATHS.ATLAS_FILES_DIR)
 
-		im = Image.new('RGBA', (self.max_size, self.max_size), (255, 0, 255, 255))
+		# Start with a fully transparent page so unused space does not render
+		# as an opaque color.
+		im = Image.new('RGBA', (self.max_size, self.max_size), (0, 0, 0, 0))
 
 		# place the sub-images in the right places
 		for path, entry in self.location.items():
 			with open(path, 'rb') as png_file:
 				sub_image = Image.open(png_file)
-				im.paste(sub_image, (entry.x, entry.y))
+				tile = Image.new(
+					'RGBA',
+					(entry.width + 2 * self.gutter, entry.height + 2 * self.gutter),
+					(0, 0, 0, 0),
+				)
+				tile.paste(sub_image, (self.gutter, self.gutter))
+				self._extrude_edges(tile, self.gutter, entry.width, entry.height)
+				im.paste(tile, (entry.alloc_x, entry.alloc_y))
 
 		# write the entire image to the file
 		with open(self.path, 'wb') as out_file:
@@ -187,7 +235,7 @@ class ImageSetManager:
 class AtlasGenerator:
 	log = logging.getLogger("generate_atlases")
 	# increment this when the structure of the atlases changes
-	current_version = 1
+	current_version = 2
 
 	def __init__(self, max_size):
 		self.version = self.current_version
@@ -261,7 +309,10 @@ class AtlasGenerator:
 			data.append((w * h, h, w, path))
 
 		assert data, 'No files found.'
-		assert (data[0][1] <= self.max_size and data[0][2] <= self.max_size), 'Image too large: ' + str(data[0][1:])
+		# Each image is padded by the atlas gutter on all sides.
+		max_content_size = self.max_size - 2 * ATLAS_GUTTER
+		assert (data[0][1] <= max_content_size and data[0][2] <= max_content_size), (
+			'Image too large: ' + str(data[0][1:]))
 
 		for _, h, w, path in data:
 			self._add_image(w, h, path)
