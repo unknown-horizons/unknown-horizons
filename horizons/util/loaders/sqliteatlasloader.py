@@ -25,6 +25,7 @@ from fife import fife
 
 import horizons.globals
 from horizons.util.loaders.actionsetloader import ActionSetLoader
+from horizons.util.loaders.atlasconfig import ATLAS_GUTTER, mipmap_level_cap_for_gutter
 from horizons.util.loaders.tilesetloader import TileSetLoader
 
 
@@ -50,6 +51,7 @@ class SQLiteAtlasLoader:
 			# print 'creating', atlas
 			# cast explicit to str because the imagemanager is not able to handle unicode strings
 			img = horizons.globals.fife.imagemanager.create(str(atlas))
+			img.setMipmapLevelCap(mipmap_level_cap_for_gutter(ATLAS_GUTTER))
 			self.atlaslib.append(img)
 		self.inited = True
 
