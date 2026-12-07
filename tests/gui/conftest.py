@@ -33,7 +33,7 @@ from tests.utils import Timer
 @pytest.fixture
 def gui():
 	# This is necessary for the function to work with pytest. It isn't actually executed by
-	# pytest because it's running in a subprocess, but oherwise pytest complains about unknown
+	# pytest because it's running in a subprocess, but otherwise pytest complains about unknown
 	# fixture `gui`.
 	pass
 
