@@ -28,6 +28,7 @@ import horizons.globals
 # test modules collected in the same process are unaffected.
 _fife = horizons.globals.fife
 import horizons.engine.generate_atlases as ga  # noqa: E402
+
 horizons.globals.fife = _fife
 
 from horizons.util.loaders.atlasconfig import (  # noqa: E402
