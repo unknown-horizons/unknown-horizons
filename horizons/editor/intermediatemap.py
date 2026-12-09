@@ -75,12 +75,14 @@ class IntermediateMap:
 
 	def distance_from_edge(self, coords):
 		x, y = coords
-		return min(min(x, self.max_x - x), min(y, self.max_y - y))
+		return max(0, min(x, self.max_x - x, y, self.max_y - y))
 
 	def _update_intermediate_coords(self, coords, new_type):
-		if self._map[coords] == new_type:
-			return
-		self._map[coords] = min(new_type, self.distance_from_edge(coords))
+		new_value = min(new_type, self.distance_from_edge(coords))
+		if self._map[coords] == new_value:
+			return False
+		self._map[coords] = new_value
+		return True
 
 	def _fix_map(self, coords_list, new_type):
 		changes = True
