@@ -81,3 +81,23 @@ def test_drag_mouse(gui):
 	for y in range(30, 36):
 		tile = gui.session.world.full_map[(30, y)]
 		assert (tile.id, tile.shape, tile.rotation) == GROUND.DEEP_WATER_SOUTH
+
+
+@editor_test
+def test_drag_land(gui):
+	"""Drawing land continuously must keep the terrain consistent."""
+
+	gui.trigger('editor_settings/default_land')
+	gui.trigger('editor_settings/size_3')
+	for start, end in [((20, 20), (60, 20)), ((60, 20), (60, 50)),
+	                   ((60, 50), (20, 50)), ((20, 50), (20, 25)), ((20, 25), (45, 40))]:
+		gui.cursor_drag(start, end, 'left')
+
+	imap = gui.session.world_editor.intermediate_map
+	for (x, y) in imap._map:
+		block = [imap._map.get((x + dx, y + dy)) for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1))]
+		if any(value is None for value in block):
+			continue
+		assert min(block) >= 0, ((x, y), block)
+		assert max(block) - min(block) <= 1, ((x, y), block)
+		assert not (block[0] == block[3] and block[1] == block[2] and block[0] != block[1]), ((x, y), block)
