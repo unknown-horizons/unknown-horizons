@@ -20,24 +20,32 @@
 # ###################################################
 
 import re
-import textwrap
 import time
 
 from fife import fife
-from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label
+from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label, Widget
 
 import horizons.globals
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 from horizons.gui.widgets.icongroup import TooltipBG
+from horizons.gui.widgets.tooltip_sizing import center_tile_count, clamp_center_tiles
 from horizons.gui.widgets.imagebutton import ImageButton
+
+PREFERRED_MAX_WIDTH = 400
+SCREEN_WIDTH_FRACTION = 0.6
+SCREEN_MARGIN = 5
+TOOLTIP_H_PADDING = 10
+MIN_LABEL_WIDTH = 40
+
+
+def _get_screen_width():
+	return horizons.globals.fife.engine_settings.getScreenWidth()
 
 
 class _Tooltip:
 	"""Base class for pychan widgets overloaded with tooltip functionality"""
 
-	# Character count after which we start new line.
-	CHARS_PER_LINE = 19
 	# Find and replace horribly complicated elements that allow simple icons.
 	icon_regexp = re.compile(r'\[\[Buildmenu((?: \d+\:\d+)+)\]\]')
 
@@ -69,7 +77,7 @@ class _Tooltip:
 
 	def __init_gui(self):
 		self.gui = ABox()
-		self.label = Label(position=(10, 5))
+		self.label = Label(position=(10, 5), wrap_text=True)
 		self.bg = TooltipBG()
 		self.gui.addChildren(self.bg, self.label)
 
@@ -181,17 +189,47 @@ class _Tooltip:
 			# Now display the 16x16px "required resources" icons in the last line.
 			self.gui.addChild(hbox)
 
-		#HACK: wrap tooltip text
-		# This looks better than splitting into several lines and joining them.
-		# It works because replace_whitespace in `fill` defaults to True.
-		replaced = replaced.replace(r'\n', self.CHARS_PER_LINE * ' ')
-		replaced = replaced.replace('[br]', self.CHARS_PER_LINE * ' ')
-		tooltip = textwrap.fill(replaced, self.CHARS_PER_LINE)
+		# pychan's text2gui turns [br] into a newline; literal \n stays inline.
+		replaced = replaced.replace(r'\n', ' ')
+		tooltip = bool(buildmenu_icons) * '\n' + replaced
 
-		# Finish up the actual tooltip (text, background panel amount, layout).
-		# To display build menu icons, we need another empty (first) line.
-		self.bg.amount = len(tooltip.splitlines()) - 1 + bool(buildmenu_icons)
-		self.label.text = bool(buildmenu_icons) * '\n' + tooltip
+		slices = TooltipBG.slice_sizes()
+		screen_width = _get_screen_width()
+		target_width = min(PREFERRED_MAX_WIDTH, int(screen_width * SCREEN_WIDTH_FRACTION))
+		max_label_width = max(
+			MIN_LABEL_WIDTH,
+			target_width - slices['left'] - slices['right'] - 2 * TOOLTIP_H_PADDING,
+		)
+
+		# Find out how wide the text wants to be, then wrap at that width (capped).
+		# A wrapping Label always reports its maximum width, so the natural width
+		# has to come from a non-wrapping probe.
+		probe = Label(text=tooltip)
+		probe.adaptLayout()
+		label_width = max(MIN_LABEL_WIDTH, min(probe.width, max_label_width))
+
+		# The label wraps at its parent's width, so give the ABox a wide canvas
+		# before measuring; it is resized to the content below.
+		self.gui.width = screen_width
+		self.label.max_size = (label_width, Widget.DEFAULT_MAX_SIZE[1])
+		self.label.text = tooltip
+		self.label.adaptLayout()
+
+		content_width = self.label.position[0] + self.label.width + self.label.position[0]
+		content_height = self.label.position[1] + self.label.height + self.label.position[1]
+
+		width_tiles = clamp_center_tiles(
+			center_tile_count(
+				content_width, slices['left'], slices['right'], slices['center_width']),
+			screen_width - 2 * SCREEN_MARGIN,
+			slices['left'], slices['right'], slices['center_width'],
+		)
+		height_tiles = center_tile_count(
+			content_height, slices['top'], slices['bottom'], slices['center_height'])
+
+		self.bg.width_tiles = width_tiles
+		self.bg.height_tiles = height_tiles
+		self.bg.relayout()
 		self.gui.adaptLayout()
 		self.gui.show()
 

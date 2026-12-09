@@ -57,15 +57,65 @@ class TilingBackground:
 	amount = property(_get_tile_amount, _set_tile_amount)
 
 
-class TooltipBG(VBox, TilingBackground):
-	"""Not usable from xml!"""
-	def __init__(self, **kwargs):
-		VBox.__init__(self, name='tooltip_background', padding=0)
-		TilingBackground.__init__(self,
-			amount=0,
-			base_path="content/gui/images/background/widgets/tooltip_bg_",
-			start_img="top.png", tiles_img="middle.png", final_img="bottom.png",
-			**kwargs)
+_SLICE_SIZES = None
+
+def _slice_sizes():
+	global _SLICE_SIZES
+	if _SLICE_SIZES is None:
+		def size(name):
+			path = 'content/gui/images/background/tooltip/{}.png'.format(name)
+			return Icon(image=path).size
+		_SLICE_SIZES = {
+			'left': size('top_left')[0],
+			'right': size('top_right')[0],
+			'top': size('top_left')[1],
+			'bottom': size('bot_left')[1],
+			'center_width': size('top_mid')[0],
+			'center_height': size('mid_mid')[1],
+		}
+	return _SLICE_SIZES
+
+
+class TooltipBG(VBox):
+	"""9-slice tooltip background. Not usable from xml."""
+	def __init__(self):
+		super().__init__(name='tooltip_background', padding=0)
+		self._width_tiles = 1
+		self._height_tiles = 1
+
+	slice_sizes = staticmethod(_slice_sizes)
+
+	def _get_width_tiles(self):
+		return self._width_tiles
+
+	def _set_width_tiles(self, tiles):
+		self._width_tiles = tiles
+
+	width_tiles = property(_get_width_tiles, _set_width_tiles)
+
+	def _get_height_tiles(self):
+		return self._height_tiles
+
+	def _set_height_tiles(self, tiles):
+		self._height_tiles = tiles
+
+	height_tiles = property(_get_height_tiles, _set_height_tiles)
+
+	def _add_row(self, kind):
+		path = 'content/gui/images/background/tooltip/{}_{}.png'
+		row = HBox(padding=0)
+		row.addChild(Icon(image=path.format(kind, 'left')))
+		for _ in range(self.width_tiles):
+			row.addChild(Icon(image=path.format(kind, 'mid')))
+		row.addChild(Icon(image=path.format(kind, 'right')))
+		self.addChild(row)
+
+	def relayout(self):
+		self.removeAllChildren()
+		self._add_row('top')
+		for _ in range(self.height_tiles):
+			self._add_row('mid')
+		self._add_row('bot')
 
 
 class TabBG(VBox, TilingBackground):
