@@ -88,7 +88,7 @@ class IntermediateMap:
 
 	def _clamp_around(self, source_coords, target):
 		"""Pull every cell within two rings of source_coords towards target."""
-		distances = {coords: 0 for coords in source_coords}
+		distances = dict.fromkeys(source_coords, 0)
 		queue = deque(source_coords)
 		while queue:
 			x, y = queue.popleft()
@@ -219,7 +219,7 @@ class IntermediateMap:
 					(0, 1, 0, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1),
 					(0, 1, 1, 1), (1, 1, 0, 1), (1, 1, 1, 0), (1, 0, 1, 1),
 					(0, 0, 0, 1), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0)}:
-				raise ValueError('Inconsistent ground block at {}: {}'.format(coords, data))
+				raise ValueError(f'Inconsistent ground block at {coords}: {data}')
 			tile_type = 2 if minimum == 0 else (5 if minimum == 1 else 4)
 			tile_def = {
 				(0, 1, 0, 1): (tile_type, 'straight', 45),
