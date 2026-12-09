@@ -19,6 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from collections import deque
+
 from horizons.constants import GROUND
 
 DEEP_WATER = 0
@@ -84,35 +86,77 @@ class IntermediateMap:
 		self._map[coords] = new_value
 		return True
 
-	def _fix_map(self, coords_list, new_type):
-		changes = True
-		while changes:
-			changes = False
-			for x, y in coords_list:
-				top_left = (x, y)
-				if top_left not in self._map:
-					continue
-				bottom_right = (x + 1, y + 1)
-				if bottom_right not in self._map:
-					continue
-				if self._map[top_left] != self._map[bottom_right]:
-					continue
-				bottom_left = (x, y + 1)
-				top_right = (x + 1, y)
-				if self._map[bottom_left] != self._map[top_right]:
-					continue
-				diff = self._map[top_left] - self._map[top_right]
-				if diff == 0:
-					continue
+	def _clamp_around(self, source_coords, target):
+		"""Pull every cell within two rings of source_coords towards target."""
+		distances = {coords: 0 for coords in source_coords}
+		queue = deque(source_coords)
+		while queue:
+			x, y = queue.popleft()
+			d = distances[(x, y)]
+			if d == 2:
+				continue
+			for dx, dy in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)):
+				coords2 = (x + dx, y + dy)
+				if coords2 in self._map and coords2 not in distances:
+					distances[coords2] = d + 1
+					queue.append(coords2)
 
-				lower_corner = top_right if diff == 1 else top_left
-				higher_corner = top_left if diff == 1 else top_right
-				mi = self._map[lower_corner]
-				if new_type <= mi:
-					self._set_tiles([higher_corner], mi)
-				else:
-					self._set_tiles([lower_corner], mi + 1)
-				changes = True
+		changed = set()
+		for coords, d in distances.items():
+			value = min(max(self._map[coords], target - d), target + d)
+			value = min(value, self.distance_from_edge(coords))
+			if value != self._map[coords]:
+				self._map[coords] = value
+				changed.add(coords)
+		return changed
+
+	def _resolve_saddles(self, source_coords, target):
+		"""Remove diagonal touches next to source_coords, bounded and terminating."""
+		candidates = set()
+		for x, y in source_coords:
+			for bx in (x - 1, x):
+				for by in (y - 1, y):
+					if (bx, by) in self._map and (bx + 1, by + 1) in self._map:
+						candidates.add((bx, by))
+
+		modified_all = set()
+		limit = 64 + 8 * len(candidates)
+		for _ in range(limit):
+			saddle = None
+			for (x, y) in sorted(candidates):
+				a = self._map[(x, y)]
+				b = self._map[(x + 1, y)]
+				if a == self._map[(x + 1, y + 1)] and b == self._map[(x, y + 1)] and a != b:
+					saddle = (x, y, a, b)
+					break
+			if saddle is None:
+				return modified_all
+
+			x, y, a, b = saddle
+			high, low = max(a, b), min(a, b)
+			if target >= high:
+				# fill: raise the low diagonal pair
+				touched = [(x + 1, y), (x, y + 1)] if a > b else [(x, y), (x + 1, y + 1)]
+				resolved = high
+			else:
+				# carve: lower the high diagonal pair
+				touched = [(x, y), (x + 1, y + 1)] if a > b else [(x + 1, y), (x, y + 1)]
+				resolved = low
+
+			modified = set()
+			for coords in touched:
+				value = min(resolved, self.distance_from_edge(coords))
+				if value != self._map[coords]:
+					self._map[coords] = value
+					modified.add(coords)
+			modified_all |= modified
+			modified_all |= self._clamp_around(modified, resolved)
+			for x2, y2 in modified:
+				for bx in (x2 - 1, x2):
+					for by in (y2 - 1, y2):
+						if (bx, by) in self._map and (bx + 1, by + 1) in self._map:
+							candidates.add((bx, by))
+		return modified_all
 
 	def set_south_east_corner(self, raw_coords_list, tile_details):
 		new_type = tile_details[0] if tile_details[0] != 6 else 2
@@ -129,53 +173,21 @@ class IntermediateMap:
 		if coords_list:
 			self._set_tiles(coords_list, new_type)
 
-	def _get_surrounding_coords(self, current_coords_list):
-		all_neighbors = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
-		current_coords_set = set(current_coords_list)
-		result = set()
-		for x, y in current_coords_list:
-			for dx, dy in all_neighbors:
-				coords2 = (x + dx, y + dy)
-				if coords2 in self._map and coords2 not in current_coords_set:
-					result.add(coords2)
-		return sorted(result)
-
 	def _set_tiles(self, initial_coords_list, new_type):
-		last_coords_list = []
+		changed = set()
 		for coords in initial_coords_list:
-			last_coords_list.append(coords)
-			self._update_intermediate_coords(coords, new_type)
+			if self._update_intermediate_coords(coords, new_type):
+				changed.add(coords)
 
-		for _ in range(3):
-			surrounding_coords_list = self._get_surrounding_coords(last_coords_list)
-			for coords2 in surrounding_coords_list:
-				if coords2 not in self._map:
-					continue
+		changed |= self._clamp_around(initial_coords_list, new_type)
+		changed |= self._resolve_saddles(set(initial_coords_list) | changed, new_type)
 
-				cur_type = self._map[coords2]
-				best_new_type = cur_type
-				best_dist = 10
-				for new_type2 in range(4):
-					if best_dist <= abs(new_type2 - cur_type):
-						continue
-
-					suitable = True
-					for updated_coords in last_coords_list:
-						if abs(updated_coords[0] - coords2[0]) > 1 or abs(updated_coords[1] - coords2[1]) > 1:
-							continue
-						if abs(self._map[updated_coords] - new_type2) > 1:
-							suitable = False
-							break
-					if not suitable:
-						continue
-
-					best_new_type = new_type2
-					best_dist = abs(new_type2 - cur_type)
-				self._update_intermediate_coords(coords2, best_new_type)
-				last_coords_list.append(coords2)
-
-		self._fix_map(last_coords_list, new_type)
-		for coords in last_coords_list:
+		to_render = set()
+		for x, y in changed:
+			for bx in (x - 1, x):
+				for by in (y - 1, y):
+					to_render.add((bx, by))
+		for coords in sorted(to_render):
 			self._update_tile(*coords)
 
 	def _update_tile(self, x, y):

@@ -19,10 +19,10 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import random
+
 from horizons.constants import GROUND
 from horizons.editor.intermediatemap import IntermediateMap
-
-
 class FakeTile:
 	def __init__(self, id, shape='special', rotation=0):
 		self.id = id
@@ -109,3 +109,61 @@ def test_outer_ring_never_negative():
 	assert imap._update_intermediate_coords((21, 21), 3) is False
 	assert imap._map[(21, 21)] == 0
 	assert min(imap._map.values()) >= 0
+
+
+def test_single_cell_creates_ramp():
+	world, imap = make_map()
+	imap.set_south_east_corner([(10, 10)], GROUND.DEFAULT_LAND)
+	assert imap._map[(10, 10)] == 3
+	for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+		assert imap._map[(10 + dx, 10 + dy)] == 2
+	assert imap._map[(12, 10)] == 1
+	assert imap._map[(13, 10)] == 0
+	assert_consistent(imap)
+
+
+def test_water_over_land():
+	world, imap = make_map(30, 30)
+	imap.set_south_east_corner(circle(15, 15, 5), GROUND.DEFAULT_LAND)
+	assert_consistent(imap)
+	imap.set_south_east_corner(circle(15, 15, 2), GROUND.WATER)
+	assert_consistent(imap)
+	assert imap._map[(15, 15)] == 0
+
+
+def test_edge_stroke_stays_consistent():
+	world, imap = make_map(20, 20)
+	for coords in [(0, 0), (0, 19), (19, 0), (19, 19), (0, 10), (19, 10), (10, 0), (10, 19)]:
+		imap.set_south_east_corner(circle(coords[0], coords[1], 7), GROUND.DEFAULT_LAND)
+		assert_consistent(imap)
+
+
+def test_saddle_is_resolved():
+	world, imap = make_map()
+	# a consistent 2/1 ramp with a diagonal touch at (5,5)/(6,6)
+	for coords in imap._map:
+		imap._map[coords] = 1
+	imap._map[(5, 5)] = 2
+	imap._map[(6, 6)] = 2
+	imap._set_tiles([(5, 5)], 2)
+	assert_consistent(imap)
+
+
+def test_repeated_stroke_is_idempotent():
+	world, imap = make_map()
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+	snapshot = dict(imap._map)
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+	assert imap._map == snapshot
+
+
+def test_random_strokes_stay_consistent():
+	rng = random.Random(0)
+	world, imap = make_map(40, 40)
+	tools = [GROUND.DEFAULT_LAND, GROUND.SAND, GROUND.SHALLOW_WATER, GROUND.WATER]
+	cx = cy = 20
+	for _ in range(300):
+		cx = max(5, min(34, cx + rng.randint(-2, 2)))
+		cy = max(5, min(34, cy + rng.randint(-2, 2)))
+		imap.set_south_east_corner(circle(cx, cy, rng.choice([0, 1, 2, 7])), rng.choice(tools))
+		assert_consistent(imap)
