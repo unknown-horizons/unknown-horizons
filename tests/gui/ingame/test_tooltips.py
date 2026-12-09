@@ -1,3 +1,24 @@
+# ###################################################
+# Copyright (C) 2008-2017 The Unknown Horizons Team
+# team@unknown-horizons.org
+# This file is part of Unknown Horizons.
+#
+# Unknown Horizons is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, write to the
+# Free Software Foundation, Inc.,
+# 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+# ###################################################
+
 from unittest import mock
 
 from tests.gui import gui_test
@@ -69,9 +90,15 @@ def test_tooltip_text_sizing(gui):
 	with mock.patch('horizons.gui.widgets.tooltip._get_screen_width', return_value=320):
 		tooltip = show_tooltip('word ' * 100)
 	assert tooltip.bg.size[0] <= 320
+	assert tooltip.bg.width_tiles >= 1
 
 	# degenerate helptext still renders a non-zero tooltip
 	tooltip = show_tooltip('[br]')
+	assert tooltip.bg.size[0] > 0
+	assert tooltip.bg.size[1] > 0
+
+	# whitespace-only helptext renders a non-zero tooltip too
+	tooltip = show_tooltip('   ')
 	assert tooltip.bg.size[0] > 0
 	assert tooltip.bg.size[1] > 0
 
@@ -118,3 +145,14 @@ def test_tooltip_position_respects_screen_width(gui):
 	with mock.patch('horizons.gui.widgets.tooltip._get_screen_width', return_value=800):
 		tooltip.position_tooltip((0, 0))
 	assert tooltip.gui.x == 800 - tooltip.gui.size[0] - tooltip_module.SCREEN_MARGIN
+
+
+@gui_test(use_dev_map=True, timeout=60)
+def test_slice_probes_are_not_leaked(gui):
+	from fife.extensions import pychan
+
+	from horizons.gui.widgets.icongroup import TooltipBG
+
+	before = len(pychan.manager.allWidgets)
+	TooltipBG.slice_sizes()
+	assert len(pychan.manager.allWidgets) == before

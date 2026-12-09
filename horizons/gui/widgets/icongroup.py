@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from fife.extensions.pychan.internal import get_manager
 from fife.extensions.pychan.widgets import HBox, Icon, VBox
 from fife.extensions.pychan.widgets.common import IntAttr
 
@@ -64,7 +65,10 @@ def _slice_sizes():
 	if _SLICE_SIZES is None:
 		def size(name):
 			path = f'content/gui/images/background/tooltip/{name}.png'
-			return Icon(image=path).size
+			icon = Icon(image=path)
+			result = icon.size
+			get_manager().removeWidget(icon)
+			return result
 		_SLICE_SIZES = {
 			'left': size('top_left')[0],
 			'right': size('top_right')[0],
