@@ -30,7 +30,6 @@ from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 from horizons.gui.widgets.icongroup import TooltipBG
 from horizons.gui.widgets.tooltip_sizing import center_tile_count, clamp_center_tiles
-from horizons.gui.widgets.imagebutton import ImageButton
 
 PREFERRED_MAX_WIDTH = 400
 SCREEN_WIDTH_FRACTION = 0.6

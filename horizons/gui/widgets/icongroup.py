@@ -63,7 +63,7 @@ def _slice_sizes():
 	global _SLICE_SIZES
 	if _SLICE_SIZES is None:
 		def size(name):
-			path = 'content/gui/images/background/tooltip/{}.png'.format(name)
+			path = f'content/gui/images/background/tooltip/{name}.png'
 			return Icon(image=path).size
 		_SLICE_SIZES = {
 			'left': size('top_left')[0],
