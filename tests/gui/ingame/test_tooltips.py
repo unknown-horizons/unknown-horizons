@@ -93,3 +93,17 @@ def test_tooltip_icons(gui):
 		tooltip.show_tooltip()
 	assert len(tooltip.gui.children) == gui_children
 	assert len(tooltip.iconbox.children) == 4
+
+
+@gui_test(use_dev_map=True, timeout=60)
+def test_tooltip_probe_is_reused(gui):
+	from fife.extensions import pychan
+
+	tooltip = show_tooltip('Hi')
+	# Snapshot after the first show: all one-time widgets exist by now.
+	widget_count = len(pychan.manager.allWidgets)
+	for _ in range(3):
+		tooltip.hide_tooltip()
+		tooltip.cooldown = 0
+		tooltip.show_tooltip()
+	assert len(pychan.manager.allWidgets) == widget_count

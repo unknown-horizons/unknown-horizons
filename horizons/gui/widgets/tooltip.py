@@ -55,6 +55,7 @@ class _Tooltip:
 		self.bg = None
 		self.label = None
 		self.iconbox = None
+		self.probe = None
 		self.mapEvents({
 			self.name + '/mouseEntered/tooltip': self.position_tooltip,
 			self.name + '/mouseExited/tooltip': self.hide_tooltip,
@@ -79,6 +80,7 @@ class _Tooltip:
 		self.gui = ABox()
 		self.label = Label(position=(10, 5), wrap_text=True)
 		self.iconbox = HBox(position=(7, 5), padding=0)
+		self.probe = Label()
 		self.bg = TooltipBG()
 		self.gui.addChildren(self.bg, self.iconbox, self.label)
 
@@ -203,9 +205,9 @@ class _Tooltip:
 		# Find out how wide the text wants to be, then wrap at that width (capped).
 		# A wrapping Label always reports its maximum width, so the natural width
 		# has to come from a non-wrapping probe.
-		probe = Label(text=tooltip)
-		probe.adaptLayout()
-		label_width = max(MIN_LABEL_WIDTH, min(probe.width, max_label_width))
+		self.probe.text = tooltip
+		self.probe.adaptLayout()
+		label_width = max(MIN_LABEL_WIDTH, min(self.probe.width, max_label_width))
 
 		# The label wraps at its parent's width, so give the ABox a wide canvas
 		# before measuring; it is resized to the content below.
