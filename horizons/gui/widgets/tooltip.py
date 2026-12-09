@@ -124,7 +124,7 @@ class _Tooltip:
 			#ExtScheduler().add_new_object(self.show_tooltip, self, run_in=0.3, loops=0)
 			self.tooltip_shown = True
 
-		screen_width = horizons.globals.fife.engine_settings.getScreenWidth()
+		screen_width = _get_screen_width()
 
 		if not isinstance(self, Icon):
 			# exclude building statusicons (eg low productivity) and minimap
@@ -145,7 +145,7 @@ class _Tooltip:
 			ypos = widget_position[1] + self.height + 10
 
 			xpos = int(widget_position[0])
-			xpos = min(xpos, screen_width - self.gui.size[0] - 5)
+			xpos = min(xpos, screen_width - self.gui.size[0] - SCREEN_MARGIN)
 
 		else:
 
@@ -153,7 +153,7 @@ class _Tooltip:
 			offset = x + 10
 			if (widget_position[0] + self.gui.size[0] + offset) > screen_width:
 				# right screen edge, position to the left of cursor instead
-				offset = x - self.gui.size[0] - 5
+				offset = x - self.gui.size[0] - SCREEN_MARGIN
 			xpos = widget_position[0] + offset
 
 		self.gui.x = xpos

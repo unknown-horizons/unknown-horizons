@@ -107,3 +107,14 @@ def test_tooltip_probe_is_reused(gui):
 		tooltip.cooldown = 0
 		tooltip.show_tooltip()
 	assert len(pychan.manager.allWidgets) == widget_count
+
+
+@gui_test(use_dev_map=True, timeout=60)
+def test_tooltip_position_respects_screen_width(gui):
+	from horizons.gui.widgets import tooltip as tooltip_module
+
+	tooltip = show_tooltip('Hi')
+	tooltip.position = (790, 300)
+	with mock.patch('horizons.gui.widgets.tooltip._get_screen_width', return_value=800):
+		tooltip.position_tooltip((0, 0))
+	assert tooltip.gui.x == 800 - tooltip.gui.size[0] - tooltip_module.SCREEN_MARGIN
