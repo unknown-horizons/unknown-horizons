@@ -74,3 +74,22 @@ def test_tooltip_text_sizing(gui):
 	tooltip = show_tooltip('[br]')
 	assert tooltip.bg.size[0] > 0
 	assert tooltip.bg.size[1] > 0
+
+
+@gui_test(use_dev_map=True, timeout=60)
+def test_tooltip_icons(gui):
+	# two resources -> two icons and two amount labels
+	tooltip = show_tooltip('[[Buildmenu 1:250 4:2]]')
+	assert len(tooltip.iconbox.children) == 4
+
+	# background covers the icon row even though the text is short
+	assert tooltip.bg.size[0] >= tooltip.iconbox.position[0] + tooltip.iconbox.width
+
+	# repeated shows reuse the icon row instead of accumulating widgets
+	gui_children = len(tooltip.gui.children)
+	for _ in range(3):
+		tooltip.hide_tooltip()
+		tooltip.cooldown = 0
+		tooltip.show_tooltip()
+	assert len(tooltip.gui.children) == gui_children
+	assert len(tooltip.iconbox.children) == 4

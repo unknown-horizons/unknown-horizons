@@ -55,6 +55,7 @@ class _Tooltip:
 		self.gui = None
 		self.bg = None
 		self.label = None
+		self.iconbox = None
 		self.mapEvents({
 			self.name + '/mouseEntered/tooltip': self.position_tooltip,
 			self.name + '/mouseExited/tooltip': self.hide_tooltip,
@@ -78,8 +79,9 @@ class _Tooltip:
 	def __init_gui(self):
 		self.gui = ABox()
 		self.label = Label(position=(10, 5), wrap_text=True)
+		self.iconbox = HBox(position=(7, 5), padding=0)
 		self.bg = TooltipBG()
-		self.gui.addChildren(self.bg, self.label)
+		self.gui.addChildren(self.bg, self.iconbox, self.label)
 
 	def position_tooltip(self, event):
 		"""Calculates a nice position for the tooltip.
@@ -177,17 +179,15 @@ class _Tooltip:
 		# Remove the weird stuff before displaying text.
 		replaced = self.icon_regexp.sub('', str(self.helptext))
 		# Specification looks like [[Buildmenu 1:250 4:2 6:2]]
+		self.iconbox.removeAllChildren()
 		if buildmenu_icons:
-			hbox = HBox(position=(7, 5))
 			for spec in buildmenu_icons[0].split():
 				(res_id, amount) = spec.split(':')
 				label = Label(text=amount + '  ')
 				icon = Icon(image=get_res_icon_path(int(res_id)), size=(16, 16),
 				            scale=True)
-				hbox.addChildren(icon, label)
-			hbox.adaptLayout()
-			# Now display the 16x16px "required resources" icons in the last line.
-			self.gui.addChild(hbox)
+				self.iconbox.addChildren(icon, label)
+		self.iconbox.adaptLayout()
 
 		# pychan's text2gui turns [br] into a newline; literal \n stays inline.
 		replaced = replaced.replace(r'\n', ' ')
@@ -215,8 +215,15 @@ class _Tooltip:
 		self.label.text = tooltip
 		self.label.adaptLayout()
 
-		content_width = self.label.position[0] + self.label.width + self.label.position[0]
-		content_height = self.label.position[1] + self.label.height + self.label.position[1]
+		content_width = max(
+			self.label.position[0] + self.label.width,
+			self.iconbox.position[0] + self.iconbox.width,
+		) + self.label.position[0]
+
+		content_height = max(
+			self.label.position[1] + self.label.height,
+			self.iconbox.position[1] + self.iconbox.height,
+		) + self.label.position[1]
 
 		width_tiles = clamp_center_tiles(
 			center_tile_count(
