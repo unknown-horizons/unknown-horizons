@@ -149,8 +149,8 @@ class IntermediateMap:
 				if value != self._map[coords]:
 					self._map[coords] = value
 					modified.add(coords)
+			modified |= self._clamp_around(modified, resolved)
 			modified_all |= modified
-			modified_all |= self._clamp_around(modified, resolved)
 			for x2, y2 in modified:
 				for bx in (x2 - 1, x2):
 					for by in (y2 - 1, y2):
@@ -215,7 +215,11 @@ class IntermediateMap:
 			}[minimum]
 			self.session.world_editor.set_tile(coords, ground_class)
 		else:
-			assert max(data) == 1, 'This should never happen'
+			if max(data) != 1 or tuple(data) not in {
+					(0, 1, 0, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1),
+					(0, 1, 1, 1), (1, 1, 0, 1), (1, 1, 1, 0), (1, 0, 1, 1),
+					(0, 0, 0, 1), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0)}:
+				raise ValueError('Inconsistent ground block at {}: {}'.format(coords, data))
 			tile_type = 2 if minimum == 0 else (5 if minimum == 1 else 4)
 			tile_def = {
 				(0, 1, 0, 1): (tile_type, 'straight', 45),

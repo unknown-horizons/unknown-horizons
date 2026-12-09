@@ -21,8 +21,12 @@
 
 import random
 
+import pytest
+
 from horizons.constants import GROUND
 from horizons.editor.intermediatemap import IntermediateMap
+
+
 class FakeTile:
 	def __init__(self, id, shape='special', rotation=0):
 		self.id = id
@@ -167,3 +171,32 @@ def test_random_strokes_stay_consistent():
 		cy = max(5, min(34, cy + rng.randint(-2, 2)))
 		imap.set_south_east_corner(circle(cx, cy, rng.choice([0, 1, 2, 7])), rng.choice(tools))
 		assert_consistent(imap)
+
+
+def test_invalid_block_raises_explicit_error():
+	world, imap = make_map()
+	imap._map[(10, 10)] = 0
+	imap._map[(11, 10)] = 2
+	imap._map[(10, 11)] = 0
+	imap._map[(11, 11)] = 0
+	with pytest.raises(ValueError, match=r'\(10, 10\)'):
+		imap._update_tile(10, 10)
+
+
+def test_every_block_around_a_change_is_rerendered():
+	rng = random.Random(0)
+	world, imap = make_map(30, 30)
+	tools = [GROUND.DEFAULT_LAND, GROUND.SAND, GROUND.SHALLOW_WATER, GROUND.WATER]
+	cx = cy = 15
+	for _ in range(150):
+		before = dict(imap._map)
+		world.session.world_editor.placed.clear()
+		cx = max(5, min(24, cx + rng.randint(-2, 2)))
+		cy = max(5, min(24, cy + rng.randint(-2, 2)))
+		imap.set_south_east_corner(circle(cx, cy, rng.choice([0, 1, 2])), rng.choice(tools))
+		changed = {coords for coords, value in imap._map.items() if before[coords] != value}
+		for (x, y) in changed:
+			for bx in (x - 1, x):
+				for by in (y - 1, y):
+					if (bx, by) in imap._map and (bx + 1, by + 1) in imap._map:
+						assert (bx, by) in world.session.world_editor.placed, ((bx, by), (x, y))
