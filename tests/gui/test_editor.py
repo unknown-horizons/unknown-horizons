@@ -21,6 +21,7 @@
 
 import os
 
+import horizons.globals
 from horizons.constants import EDITOR, GROUND, PATHS
 from tests.gui import gui_test
 from tests.utils import mark_flaky
@@ -48,6 +49,18 @@ def test_place_tiles(gui):
 	# Map edge and largest brush size
 	gui.trigger('editor_settings/size_{}'.format(EDITOR.MAX_BRUSH_SIZE))
 	gui.cursor_click(-8, 78, 'left')
+
+
+@editor_test
+def test_tool_switch_restores_cursor_scale(gui):
+	"""Switching tools restores the user-configured cursor scale."""
+
+	horizons.globals.fife.engine_settings.setCursorScale(2.0)
+	horizons.globals.fife.cursor.setScale(0.5)
+
+	gui.trigger('editor_settings/default_land')
+
+	assert horizons.globals.fife.cursor.getScale() == 2.0
 
 
 @editor_test
