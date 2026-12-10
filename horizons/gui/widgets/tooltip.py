@@ -20,24 +20,31 @@
 # ###################################################
 
 import re
-import textwrap
 import time
 
 from fife import fife
-from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label
+from fife.extensions.pychan.widgets import ABox, HBox, Icon, Label, Widget
 
 import horizons.globals
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 from horizons.gui.widgets.icongroup import TooltipBG
-from horizons.gui.widgets.imagebutton import ImageButton
+from horizons.gui.widgets.tooltip_sizing import center_tile_count, clamp_center_tiles
+
+PREFERRED_MAX_WIDTH = 400
+SCREEN_WIDTH_FRACTION = 0.6
+SCREEN_MARGIN = 5
+TOOLTIP_H_PADDING = 10
+MIN_LABEL_WIDTH = 40
+
+
+def _get_screen_width():
+	return horizons.globals.fife.engine_settings.getScreenWidth()
 
 
 class _Tooltip:
 	"""Base class for pychan widgets overloaded with tooltip functionality"""
 
-	# Character count after which we start new line.
-	CHARS_PER_LINE = 19
 	# Find and replace horribly complicated elements that allow simple icons.
 	icon_regexp = re.compile(r'\[\[Buildmenu((?: \d+\:\d+)+)\]\]')
 
@@ -47,6 +54,8 @@ class _Tooltip:
 		self.gui = None
 		self.bg = None
 		self.label = None
+		self.iconbox = None
+		self.probe = None
 		self.mapEvents({
 			self.name + '/mouseEntered/tooltip': self.position_tooltip,
 			self.name + '/mouseExited/tooltip': self.hide_tooltip,
@@ -69,9 +78,11 @@ class _Tooltip:
 
 	def __init_gui(self):
 		self.gui = ABox()
-		self.label = Label(position=(10, 5))
+		self.label = Label(position=(10, 5), wrap_text=True)
+		self.iconbox = HBox(position=(7, 5), padding=0)
+		self.probe = Label()
 		self.bg = TooltipBG()
-		self.gui.addChildren(self.bg, self.label)
+		self.gui.addChildren(self.bg, self.iconbox, self.label)
 
 	def position_tooltip(self, event):
 		"""Calculates a nice position for the tooltip.
@@ -113,7 +124,7 @@ class _Tooltip:
 			#ExtScheduler().add_new_object(self.show_tooltip, self, run_in=0.3, loops=0)
 			self.tooltip_shown = True
 
-		screen_width = horizons.globals.fife.engine_settings.getScreenWidth()
+		screen_width = _get_screen_width()
 
 		if not isinstance(self, Icon):
 			# exclude building statusicons (eg low productivity) and minimap
@@ -134,7 +145,7 @@ class _Tooltip:
 			ypos = widget_position[1] + self.height + 10
 
 			xpos = int(widget_position[0])
-			xpos = min(xpos, screen_width - self.gui.size[0] - 5)
+			xpos = min(xpos, screen_width - self.gui.size[0] - SCREEN_MARGIN)
 
 		else:
 
@@ -142,7 +153,7 @@ class _Tooltip:
 			offset = x + 10
 			if (widget_position[0] + self.gui.size[0] + offset) > screen_width:
 				# right screen edge, position to the left of cursor instead
-				offset = x - self.gui.size[0] - 5
+				offset = x - self.gui.size[0] - SCREEN_MARGIN
 			xpos = widget_position[0] + offset
 
 		self.gui.x = xpos
@@ -169,29 +180,64 @@ class _Tooltip:
 		# Remove the weird stuff before displaying text.
 		replaced = self.icon_regexp.sub('', str(self.helptext))
 		# Specification looks like [[Buildmenu 1:250 4:2 6:2]]
+		self.iconbox.removeAllChildren()
 		if buildmenu_icons:
-			hbox = HBox(position=(7, 5))
 			for spec in buildmenu_icons[0].split():
 				(res_id, amount) = spec.split(':')
 				label = Label(text=amount + '  ')
 				icon = Icon(image=get_res_icon_path(int(res_id)), size=(16, 16),
 				            scale=True)
-				hbox.addChildren(icon, label)
-			hbox.adaptLayout()
-			# Now display the 16x16px "required resources" icons in the last line.
-			self.gui.addChild(hbox)
+				self.iconbox.addChildren(icon, label)
+		self.iconbox.adaptLayout()
 
-		#HACK: wrap tooltip text
-		# This looks better than splitting into several lines and joining them.
-		# It works because replace_whitespace in `fill` defaults to True.
-		replaced = replaced.replace(r'\n', self.CHARS_PER_LINE * ' ')
-		replaced = replaced.replace('[br]', self.CHARS_PER_LINE * ' ')
-		tooltip = textwrap.fill(replaced, self.CHARS_PER_LINE)
+		# pychan's text2gui turns [br] into a newline; literal \n stays inline.
+		replaced = replaced.replace(r'\n', ' ')
+		tooltip = bool(buildmenu_icons) * '\n' + replaced
 
-		# Finish up the actual tooltip (text, background panel amount, layout).
-		# To display build menu icons, we need another empty (first) line.
-		self.bg.amount = len(tooltip.splitlines()) - 1 + bool(buildmenu_icons)
-		self.label.text = bool(buildmenu_icons) * '\n' + tooltip
+		slices = TooltipBG.slice_sizes()
+		screen_width = _get_screen_width()
+		target_width = min(PREFERRED_MAX_WIDTH, int(screen_width * SCREEN_WIDTH_FRACTION))
+		max_label_width = max(
+			MIN_LABEL_WIDTH,
+			target_width - slices['left'] - slices['right'] - 2 * TOOLTIP_H_PADDING,
+		)
+
+		# Find out how wide the text wants to be, then wrap at that width (capped).
+		# A wrapping Label always reports its maximum width, so the natural width
+		# has to come from a non-wrapping probe.
+		self.probe.text = tooltip
+		self.probe.adaptLayout()
+		label_width = max(MIN_LABEL_WIDTH, min(self.probe.width, max_label_width))
+
+		# The label wraps at its parent's width, so give the ABox a wide canvas
+		# before measuring; it is resized to the content below.
+		self.gui.width = screen_width
+		self.label.max_size = (label_width, Widget.DEFAULT_MAX_SIZE[1])
+		self.label.text = tooltip
+		self.label.adaptLayout()
+
+		content_width = max(
+			self.label.position[0] + self.label.width,
+			self.iconbox.position[0] + self.iconbox.width,
+		) + self.label.position[0]
+
+		content_height = max(
+			self.label.position[1] + self.label.height,
+			self.iconbox.position[1] + self.iconbox.height,
+		) + self.label.position[1]
+
+		width_tiles = clamp_center_tiles(
+			center_tile_count(
+				content_width, slices['left'], slices['right'], slices['center_width']),
+			screen_width - 2 * SCREEN_MARGIN,
+			slices['left'], slices['right'], slices['center_width'],
+		)
+		height_tiles = center_tile_count(
+			content_height, slices['top'], slices['bottom'], slices['center_height'])
+
+		self.bg.width_tiles = width_tiles
+		self.bg.height_tiles = height_tiles
+		self.bg.relayout()
 		self.gui.adaptLayout()
 		self.gui.show()
 
