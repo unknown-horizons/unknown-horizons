@@ -278,6 +278,8 @@ class SettingsDialog(PickBeltWidget, Window):
 
 	def _apply_CursorScale(self, old, new):
 		horizons.globals.fife.cursor.setScale(float(new))
+		# Keep the stored setting in sync so later tool switches restore this value.
+		horizons.globals.fife.engine_settings.setCursorScale(float(new))
 
 	def _apply_NetworkPort(self, old, new):
 		"""Sets a new value for client network port"""

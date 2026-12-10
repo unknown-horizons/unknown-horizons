@@ -54,3 +54,4 @@ def test_cursor_size_setting(gui):
 	gui.find('settings_window/cursor_size').select('Large')
 	gui.trigger('settings_window/okButton')
 	assert horizons.globals.fife.cursor.getScale() == 2.0
+	assert horizons.globals.fife.engine_settings.getCursorScale() == 2.0
