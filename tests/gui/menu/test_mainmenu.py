@@ -19,6 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import horizons.globals
+
 from tests.gui import gui_test
 
 
@@ -44,3 +46,11 @@ def test_help(gui):
 def test_settings(gui):
 	gui.trigger('menu/settings_button')
 	gui.trigger('settings_window/cancelButton')
+
+
+@gui_test(timeout=60)
+def test_cursor_size_setting(gui):
+	gui.trigger('menu/settings_button')
+	gui.find('settings_window/cursor_size').select('Large')
+	gui.trigger('settings_window/okButton')
+	assert horizons.globals.fife.cursor.getScale() == 2.0

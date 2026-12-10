@@ -113,6 +113,8 @@ class SettingsDialog(PickBeltWidget, Window):
 			Setting(UH, 'MiddleMousePan', 'middle_mouse_pan'),
 			Setting(FIFE, 'MouseSensitivity', 'mousesensitivity', restart=True,
 				on_change=self._on_slider_changed),
+			Setting(FIFE, 'CursorScale', 'cursor_size',
+				{1.0: 'Small', 1.5: 'Medium', 2.0: 'Large'}, callback=self._apply_CursorScale),
 
 			# Game
 			Setting(UH, 'AutosaveInterval', 'autosaveinterval', on_change=self._on_slider_changed),
@@ -273,6 +275,9 @@ class SettingsDialog(PickBeltWidget, Window):
 			self._settings.set(SETTINGS.FIFE_MODULE, 'FrameLimitEnabled', False)
 		else:
 			self._settings.set(SETTINGS.FIFE_MODULE, 'FrameLimitEnabled', True)
+
+	def _apply_CursorScale(self, old, new):
+		horizons.globals.fife.cursor.setScale(float(new))
 
 	def _apply_NetworkPort(self, old, new):
 		"""Sets a new value for client network port"""
