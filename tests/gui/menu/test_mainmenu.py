@@ -20,7 +20,6 @@
 # ###################################################
 
 import horizons.globals
-
 from tests.gui import gui_test
 
 
