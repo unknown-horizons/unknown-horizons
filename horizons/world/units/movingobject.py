@@ -20,10 +20,13 @@
 # ###################################################
 
 import logging
+import time
+import weakref
 from typing import TYPE_CHECKING, Type
 
 from fife import fife
 
+import horizons.globals
 from horizons.component.componentholder import ComponentHolder
 from horizons.constants import GAME_SPEED
 from horizons.scheduler import Scheduler
@@ -61,6 +64,18 @@ def _interpolate_position(start, end, fraction):
 		start[0] + (end[0] - start[0]) * fraction,
 		start[1] + (end[1] - start[1]) * fraction,
 	)
+
+
+def _is_teleport(last_position, position):
+	return max(abs(last_position.x - position.x), abs(last_position.y - position.y)) > 1
+
+
+_VISUAL_UNITS = weakref.WeakSet()
+
+
+def _update_visual_units():
+	for unit in list(_VISUAL_UNITS):
+		unit._update_visual_position()
 
 
 class MovingObject(ComponentHolder, ConcreteObject):
@@ -110,6 +125,12 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self._exact_model_coords2 = fife.ExactModelCoordinate() # save instance since construction is expensive (no other purpose)
 		self._fife_location1 = None
 		self._fife_location2 = None
+
+		self._visual_from = None
+		self._visual_to = None
+		self._visual_start_tick = 0
+		self._visual_duration = None
+		self._visual_location = None
 
 	def check_move(self, destination):
 		"""Tries to find a path to destination
@@ -234,37 +255,13 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		else:
 			self.__is_moving = True
 
-		# HACK: 2 different pathfinding systems are being used here and they
-		# might not always match.
-		# If the graphical location is too far away from the actual location,
-		# then forcefully synchronize the locations.
-		# This fixes the symptoms from issue #2859
-		# https://github.com/unknown-horizons/unknown-horizons/issues/2859
-		pos = fife.ExactModelCoordinate(self.position.x, self.position.y, 0)
-		fpos = self.fife_instance.getLocationRef().getExactLayerCoordinates()
-		if (pos - fpos).length() > 1.5:
-			self.fife_instance.getLocationRef().setExactLayerCoordinates(pos)
-
 		#setup movement
 		move_time = self.get_unit_velocity()
+		diagonal = self._next_target.x != self.position.x and self._next_target.y != self.position.y
 		UnitClass.ensure_action_loaded(self._action_set_id, self._move_action) # lazy load move action
 
-		self._exact_model_coords1.set(self.position.x, self.position.y, 0)
-		self._fife_location1.setExactLayerCoordinates(self._exact_model_coords1)
-		self._exact_model_coords2.set(self._next_target.x, self._next_target.y, 0)
-		self._fife_location2.setExactLayerCoordinates(self._exact_model_coords2)
-		self._route = fife.Route(self._fife_location1, self._fife_location2)
-		# TODO/HACK the *5 provides slightly less flickery behavior of the moving
-		# objects. This should be fixed properly by using the fife pathfinder for
-		# the entire route and task
-		location_list = fife.LocationList([self._fife_location2] * 5)
-		self._route.setPath(location_list)
-
+		self._start_visual_step(move_time[int(diagonal)])
 		self.act(self._move_action)
-		diagonal = self._next_target.x != self.position.x and self._next_target.y != self.position.y
-		speed = float(self.session.timer.get_ticks(1)) / move_time[0]
-		action = self._instance.getCurrentAction().getName()
-		self._instance.follow(action, self._route, speed)
 
 		#self.log.debug("%s registering move tick in %s ticks", self, move_time[int(diagonal)])
 		Scheduler().add_new_object(self._move_tick, self, move_time[int(diagonal)])
@@ -275,6 +272,40 @@ class MovingObject(ComponentHolder, ConcreteObject):
 				# start callback when this function is done
 				Scheduler().add_new_object(self._conditional_callbacks[cond], self)
 				del self._conditional_callbacks[cond]
+
+	def _start_visual_step(self, duration_ticks):
+		# a non-adjacent model jump (teleport) must not be animated across the map
+		if _is_teleport(self.last_position, self.position):
+			self._set_fife_position(self.position.x, self.position.y)
+		self._visual_from = (self.position.x, self.position.y)
+		self._visual_to = (self._next_target.x, self._next_target.y)
+		self._visual_start_tick = Scheduler().cur_tick
+		self._visual_duration = duration_ticks
+		_VISUAL_UNITS.add(self)
+		if _update_visual_units not in horizons.globals.fife.pump:
+			horizons.globals.fife.pump.append(_update_visual_units)
+
+	def _update_visual_position(self):
+		if self._visual_duration is None:
+			return
+		timer = self.session.timer
+		fraction = _interpolation_fraction(
+			self._visual_start_tick, self._visual_duration, Scheduler().cur_tick,
+			timer.tick_next_time, time.time(), timer.ticks_per_second)
+		if fraction is None:
+			return
+		x, y = _interpolate_position(self._visual_from, self._visual_to, fraction)
+		self._set_fife_position(x, y)
+		if fraction >= 1.0:
+			_VISUAL_UNITS.discard(self)
+			self._visual_duration = None
+
+	def _set_fife_position(self, x, y):
+		if self._visual_location is None:
+			self._visual_location = fife.Location(self._instance.getLocationRef().getLayer())
+		self._visual_location.setExactLayerCoordinates(fife.ExactModelCoordinate(x, y, 0))
+		# setLocation keeps the instance tree / cell cache in sync
+		self._instance.setLocation(self._visual_location)
 
 	def teleport(self, destination, callback=None, destination_in_building=False):
 		"""Like move, but nearly instantaneous"""
