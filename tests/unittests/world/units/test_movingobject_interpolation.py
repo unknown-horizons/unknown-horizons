@@ -30,3 +30,35 @@ def test_interpolate_position():
 	# clamp
 	assert _interpolate_position((0, 0), (10, 4), 1.5) == pytest.approx((10.0, 4.0))
 	assert _interpolate_position((0, 0), (10, 4), -1.0) == pytest.approx((0.0, 0.0))
+
+
+import gc
+
+from horizons.world.units.movingobject import _VISUAL_UNITS, _is_teleport
+
+
+class _Point:
+	def __init__(self, x, y):
+		self.x = x
+		self.y = y
+
+
+def test_is_teleport():
+	assert not _is_teleport(_Point(4, 4), _Point(5, 4))
+	assert not _is_teleport(_Point(4, 4), _Point(5, 5))   # diagonal step
+	assert _is_teleport(_Point(4, 4), _Point(6, 4))
+	assert _is_teleport(_Point(4, 4), _Point(4, 9))
+
+
+def test_visual_registry_does_not_keep_units_alive():
+	import weakref
+
+	class _Unit:
+		pass
+
+	unit = _Unit()
+	_VISUAL_UNITS.add(unit)
+	ref = weakref.ref(unit)
+	del unit
+	gc.collect()
+	assert ref() is None

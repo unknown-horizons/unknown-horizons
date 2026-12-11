@@ -122,11 +122,6 @@ class MovingObject(ComponentHolder, ConcreteObject):
 
 		self.path = self.pather_class(self, session=self.session)
 
-		self._exact_model_coords1 = fife.ExactModelCoordinate() # save instance since construction is expensive (no other purpose)
-		self._exact_model_coords2 = fife.ExactModelCoordinate() # save instance since construction is expensive (no other purpose)
-		self._fife_location1 = None
-		self._fife_location2 = None
-
 		self._visual_from = None
 		self._visual_to = None
 		self._visual_start_tick = 0
@@ -210,11 +205,6 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		"""Called by the scheduler, moves the unit one step for this tick.
 		"""
 		assert self._next_target is not None
-
-		if self._fife_location1 is None:
-			# this data structure is needed multiple times, only create once
-			self._fife_location1 = fife.Location(self._instance.getLocationRef().getLayer())
-			self._fife_location2 = fife.Location(self._instance.getLocationRef().getLayer())
 
 		if resume:
 			self.__is_moving = True
