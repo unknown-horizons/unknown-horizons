@@ -22,7 +22,7 @@
 import logging
 import random
 import weakref
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING
 
 from fife import fife
 
@@ -99,7 +99,7 @@ class BuildingTool(NavigationTool):
 	nearby_objects_radius = 4
 
 	# archive the last roads built, for possible user notification
-	_last_road_built = [] # type: List[int]
+	_last_road_built = [] # type: list[int]
 
 	send_hover_instances_update = False
 

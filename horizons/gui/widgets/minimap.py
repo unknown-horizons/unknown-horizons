@@ -22,7 +22,6 @@
 import itertools
 import math
 from math import cos, sin
-from typing import List
 
 from fife import fife
 
@@ -130,7 +129,7 @@ class Minimap:
 	__minimap_id_counter = itertools.count()
 	__ship_route_counter = itertools.count()
 	# all active instances
-	_instances = [] # type: List[Minimap]
+	_instances = [] # type: list[Minimap]
 
 	_dummy_fife_point = fife.Point(0, 0) # use when you quickly need a temporary point
 

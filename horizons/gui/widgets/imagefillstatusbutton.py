@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Dict
 
 from fife.extensions.pychan.widgets import Container, Icon, Label
 
@@ -97,7 +96,7 @@ class ImageFillStatusButton(Container):
 
 	filled = property(_get_filled, _set_filled)
 
-	__widget_cache = {} # type: Dict[Callback, ImageButton]
+	__widget_cache = {} # type: dict[Callback, ImageButton]
 
 	def _draw(self):
 		"""Draws the icon + bar."""

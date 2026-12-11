@@ -20,7 +20,6 @@
 # ###################################################
 
 import copy
-from typing import Dict, Tuple
 
 from horizons.command.building import Build
 from horizons.constants import BUILDINGS
@@ -98,7 +97,7 @@ class BasicBuilder:
 		return 'BasicBuilder of building {0:d} at {1!s}, orientation {2:d}'. \
 			format(self.building_id, self.coords, self.orientation)
 
-	__cache = {} # type: Dict[Tuple[int, Tuple[int, int], int], BasicBuilder]
+	__cache = {} # type: dict[tuple[int, tuple[int, int], int], BasicBuilder]
 
 	@classmethod
 	def clear_cache(cls):

@@ -25,7 +25,7 @@ but rather a generic enhancement of the programming language.
 """
 
 import collections
-from typing import Any, Set, Type
+from typing import Any
 
 from .decorators import *
 
@@ -52,7 +52,7 @@ def parse_port(port, allow_zero=True):
 
 def get_all_subclasses(cls):
 	"""Recursively find all subclasses of a given class."""
-	result = set() # type: Set[type]
+	result = set() # type: set[type]
 	for subclass in cls.__class__.__subclasses__(cls):
 		if subclass not in result:
 			result.add(subclass)

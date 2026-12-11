@@ -20,7 +20,6 @@
 # ###################################################
 
 import logging
-from typing import List
 
 from horizons.ai.aiplayer.personality import DefaultPersonality, OtherPersonality
 
@@ -60,7 +59,7 @@ class PersonalityManager:
 		"""Return a class that contains the relevant personality constants."""
 		return getattr(self._personality, name)
 
-	available_personalities = [] # type: List[object]
+	available_personalities = [] # type: list[object]
 
 	@classmethod
 	def prepare_personalities_list(cls):

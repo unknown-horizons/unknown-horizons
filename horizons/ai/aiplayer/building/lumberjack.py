@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import List, Set, Tuple
 
 from horizons.ai.aiplayer.basicbuilder import BasicBuilder
 from horizons.ai.aiplayer.building import AbstractBuilding
@@ -41,8 +40,8 @@ class AbstractLumberjack(AbstractBuilding):
 
 
 class LumberjackEvaluator(BuildingEvaluator):
-	__template_outline = None # type: List[Set[Tuple[int, int]]]
-	__radius_offsets = None # type: List[Tuple[int, int]]
+	__template_outline = None # type: list[set[tuple[int, int]]]
+	__radius_offsets = None # type: list[tuple[int, int]]
 
 	@classmethod
 	def __init_outline(cls):

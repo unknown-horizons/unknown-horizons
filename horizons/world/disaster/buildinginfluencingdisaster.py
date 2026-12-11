@@ -19,7 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import TYPE_CHECKING, Type
+from typing import TYPE_CHECKING
 
 from horizons.constants import BUILDINGS, GAME_SPEED, TIER
 from horizons.messaging import AddStatusIcon, NewDisaster, RemoveStatusIcon
@@ -50,7 +50,7 @@ class BuildingInfluencingDisaster(Disaster):
 	MIN_INHABITANTS_FOR_BREAKOUT = 5
 
 	# Defines the status icon for the influenced BUILDING_TYPE
-	STATUS_ICON = None # type: Type[StatusIcon]
+	STATUS_ICON = None # type: type[StatusIcon]
 
 	# Defines building type that consumes resources of type DISASTER_RES
 	RESCUE_BUILDING_TYPE = None # type: int

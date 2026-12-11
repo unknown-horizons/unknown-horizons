@@ -27,7 +27,7 @@ import shutil
 import tempfile
 from collections import defaultdict
 from sqlite3 import OperationalError
-from typing import Any, DefaultDict, List, Optional, Tuple
+from typing import Any, Optional
 
 from yaml.parser import ParserError
 

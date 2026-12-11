@@ -21,7 +21,8 @@
 
 import sys
 from collections import deque
-from typing import Any, Callable, Dict, List, Tuple
+from collections.abc import Callable
+from typing import Any
 
 try:
 	import greenlet
@@ -30,7 +31,7 @@ except ImportError:
 	sys.exit(1)
 
 
-_scheduled = deque() # type: deque[Tuple[Tasklet, Tuple[Any, ...], Dict[str, Any]]]
+_scheduled = deque() # type: deque[tuple[Tasklet, tuple[Any, ...], dict[str, Any]]]
 _current = greenlet.getcurrent()
 
 
@@ -41,7 +42,7 @@ class Tasklet(greenlet.greenlet):
 	"""
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
-		self.links = [] # type: List[Callable]
+		self.links = [] # type: list[Callable]
 
 	def link(self, func):
 		"""Call func once this greenlet finished execution."""

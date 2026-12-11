@@ -20,7 +20,6 @@
 # ###################################################
 
 from collections import defaultdict, deque
-from typing import List, Tuple
 
 from horizons.ai.aiplayer.basicbuilder import BasicBuilder
 from horizons.ai.aiplayer.constants import BUILD_RESULT, BUILDING_PURPOSE
@@ -32,7 +31,7 @@ from horizons.util.shapes import Rect
 
 class EnlargeCollectorAreaGoal(SettlementGoal):
 	"""Enlarge the area of the island covered by collectors."""
-	_radius_offsets = None # type: List[Tuple[int, int]]
+	_radius_offsets = None # type: list[tuple[int, int]]
 
 	@classmethod
 	def _init_radius_offsets(cls):

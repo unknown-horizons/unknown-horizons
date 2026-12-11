@@ -21,7 +21,6 @@
 
 import logging
 import os
-from typing import Dict
 
 import horizons.globals
 from horizons.constants import PATHS
@@ -40,7 +39,7 @@ class ActionSetLoader:
 
 	log = logging.getLogger("util.loaders.actionsetloader")
 
-	action_sets = {} # type: Dict[str, Dict[str, Dict[int, Dict[str, float]]]]
+	action_sets = {} # type: dict[str, dict[str, dict[int, dict[str, float]]]]
 	_loaded = False
 
 	@classmethod

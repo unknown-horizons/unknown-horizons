@@ -28,7 +28,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from typing import List, Optional, Tuple
+from typing import Optional
 
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, PATHS, VERSION
@@ -556,7 +556,7 @@ class ScenarioMapWidget:
 
 	@staticmethod
 	def guess_suitable_default_locale(available_languages):
-		# type: (List[str]) -> Optional[str]
+		# type: (list[str]) -> Optional[str]
 		"""Attempts to guess a reasonable localized scenario to preselect in SP menu.
 
 		If no filename was found so far for our scenario:
@@ -602,7 +602,7 @@ class ScenarioMapWidget:
 
 	@staticmethod
 	def find_map_filename(scenario, target_locale):
-		# type: (List[Tuple[str, str]], str) -> Optional[str]
+		# type: (list[tuple[str, str]], str) -> Optional[str]
 		"""Finds the given map's filename with its locale."""
 		for language, mapfile in scenario:
 			if language == target_locale and os.path.exists(mapfile):
@@ -610,7 +610,7 @@ class ScenarioMapWidget:
 
 	@staticmethod
 	def get_available_languages(scenario):
-		# type: (List[Tuple[str, str]]) -> List[str]
+		# type: (list[tuple[str, str]]) -> list[str]
 		scenario_langs = {language for language, filename in scenario}
 		return [LANGUAGENAMES[l] for l in sorted(scenario_langs)]
 

@@ -21,7 +21,7 @@
 
 import logging
 import traceback
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 from fife import fife
 from fife.extensions.pychan.widgets import Icon
@@ -127,7 +127,7 @@ class Dialog(Window):
 	focus = None # type: Optional[str]
 
 	# Maps Button names to return values that you can handle in `act`
-	return_events = {} # type: Dict[str, Any]
+	return_events = {} # type: dict[str, Any]
 
 	def __init__(self, windows):
 		super().__init__(windows)

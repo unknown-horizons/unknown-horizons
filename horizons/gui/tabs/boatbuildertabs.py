@@ -21,7 +21,6 @@
 
 import math
 from operator import itemgetter
-from typing import List, Tuple
 
 from fife import fife
 from fife.extensions.pychan.widgets import Container, HBox, Icon, Label
@@ -283,7 +282,7 @@ class BoatbuilderFisherTab(BoatbuilderSelectTab):
 		#(UNITS.CUTTER, PRODUCTIONLINES.CUTTER),
 		#(UNITS.HERRING_FISHER, PRODUCTIONLINES.HERRING_FISHER),
 		#(UNITS.WHALER, PRODUCTIONLINES.WHALER),
-	] # type: List[Tuple[int, int]]
+	] # type: list[tuple[int, int]]
 
 
 class BoatbuilderTradeTab(BoatbuilderSelectTab):
@@ -307,7 +306,7 @@ class BoatbuilderWar1Tab(BoatbuilderSelectTab):
 		#(UNITS.NAVAL_CUTTER, PRODUCTIONLINES.NAVAL_CUTTER),
 		#(UNITS.BOMBADIERE, PRODUCTIONLINES.BOMBADIERE),
 		#(UNITS.SLOOP_O_WAR, PRODUCTIONLINES.SLOOP_O_WAR),
-	] # type: List[Tuple[int, int]]
+	] # type: list[tuple[int, int]]
 
 
 class BoatbuilderWar2Tab(BoatbuilderSelectTab):

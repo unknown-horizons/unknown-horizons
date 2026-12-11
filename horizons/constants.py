@@ -26,7 +26,7 @@ import os.path
 import platform
 import subprocess
 from pathlib import Path
-from typing import List, Optional
+from typing import Optional
 
 from horizons.ext.enum import Enum
 from horizons.util.platform import get_old_user_game_directory, get_user_game_directories
@@ -423,7 +423,7 @@ class ACTION_SETS:
 
 class GAME_SPEED:
 	TICKS_PER_SECOND = 16
-	TICK_RATES = [] # type: List[int]
+	TICK_RATES = [] # type: list[int]
 
 
 GAME_SPEED.TICK_RATES = [int(i * GAME_SPEED.TICKS_PER_SECOND) for i in (0.5, 1, 2, 3, 4, 6, 8, 11, 20)]

@@ -22,7 +22,7 @@
 import gettext
 import logging
 import uuid
-from typing import Dict, List, Optional, Text
+from typing import Optional, Text
 
 from horizons import network
 from horizons.i18n import find_available_languages
@@ -148,9 +148,9 @@ class Server:
 		for event_name, callback in callbacks.items():
 			self.events.subscribe(event_name, callback)
 
-		self.games = [] # type: List[Game]
-		self.players = {} # type: Dict[bytes, Player]
-		self.i18n = {} # type: Dict[str, gettext.GNUTranslations]
+		self.games = [] # type: list[Game]
+		self.players = {} # type: dict[bytes, Player]
+		self.i18n = {} # type: dict[str, gettext.GNUTranslations]
 		self.setup_i18n()
 
 	def setup_i18n(self):

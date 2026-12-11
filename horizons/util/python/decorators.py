@@ -23,10 +23,10 @@
 
 import functools
 import time
-from typing import Any, Dict, Tuple
+from typing import Any
 
-FuncArgs = Tuple[Any, ...]
-FuncKwargsTuple = Tuple[Tuple[str, Any]]
+FuncArgs = tuple[Any, ...]
+FuncKwargsTuple = tuple[tuple[str, Any]]
 
 
 class cachedfunction:
@@ -36,7 +36,7 @@ class cachedfunction:
 	"""
 	def __init__(self, func):
 		self.func = func
-		self.cache = {} # type: Dict[Tuple[FuncArgs, FuncKwargsTuple], Any]
+		self.cache = {} # type: dict[tuple[FuncArgs, FuncKwargsTuple], Any]
 
 	def __call__(self, *args, **kwargs):
 		# dicts are not hashable, convert kwargs to a tuple
@@ -54,7 +54,7 @@ class cachedfunction:
 class cachedmethod:
 	"""Same as cachedfunction, but works also for methods. Results are saved per instance"""
 	def __init__(self, func):
-		self.cache = {} # type: Dict[Tuple[Any, FuncArgs, FuncKwargsTuple], Any]
+		self.cache = {} # type: dict[tuple[Any, FuncArgs, FuncKwargsTuple], Any]
 		self.func = func
 
 	def __get__(self, instance, cls=None):
@@ -85,7 +85,7 @@ def temporary_cachedmethod(timeout):
 		def __init__(self, func, timeout):
 			super().__init__(func)
 			self.timeout = timeout
-			self.cache_dates = {} # type: Dict[Tuple[Any, FuncArgs, FuncKwargsTuple], Any]
+			self.cache_dates = {} # type: dict[tuple[Any, FuncArgs, FuncKwargsTuple], Any]
 
 		def __call__(self, *args, **kwargs):
 			key = self.instance, args, tuple(sorted(kwargs.items()))

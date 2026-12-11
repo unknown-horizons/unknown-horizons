@@ -25,7 +25,6 @@ import inspect
 import pickle
 import sys
 from io import BytesIO
-from typing import Dict, Set
 
 from horizons.network import NetworkException, PacketTooLarge
 
@@ -36,7 +35,7 @@ PICKLE_RECIEVE_FROM = 'server'
 PICKLE_SAFE = {
 	'client': {},
 	'server': {},
-} # type: Dict[str, Dict[str, Set[str]]]
+} # type: dict[str, dict[str, set[str]]]
 
 
 class SafeUnpickler:
