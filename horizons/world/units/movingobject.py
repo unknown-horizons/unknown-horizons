@@ -38,6 +38,31 @@ if TYPE_CHECKING:
 	from horizons.util.pathfinding.pather import AbstractPather
 
 
+def _interpolation_fraction(start_tick, duration_ticks, cur_tick, tick_next_time,
+                            now, ticks_per_second):
+	"""Return how far the current model step has progressed in [0, 1].
+
+	Returns None while the game is paused (no next tick) or when the step has
+	no duration, so the caller can hold the last drawn position.
+	"""
+	if duration_ticks <= 0:
+		return 1.0
+	if tick_next_time is None or ticks_per_second <= 0:
+		return None
+	# Timer semantics: the next tick (cur_tick + 1) runs at tick_next_time.
+	fractional_tick = (cur_tick + 1) - (tick_next_time - now) * ticks_per_second
+	fraction = (fractional_tick - start_tick) / float(duration_ticks)
+	return min(1.0, max(0.0, fraction))
+
+
+def _interpolate_position(start, end, fraction):
+	fraction = min(1.0, max(0.0, fraction))
+	return (
+		start[0] + (end[0] - start[0]) * fraction,
+		start[1] + (end[1] - start[1]) * fraction,
+	)
+
+
 class MovingObject(ComponentHolder, ConcreteObject):
 	"""This class provides moving functionality and is to be inherited by Unit.
 	Its purpose is to provide a cleaner division of the code.
