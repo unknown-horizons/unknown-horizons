@@ -62,3 +62,25 @@ def test_visual_registry_does_not_keep_units_alive():
 	del unit
 	gc.collect()
 	assert ref() is None
+
+
+def test_update_visual_position_ignores_removed_unit():
+	from horizons.world.units.movingobject import MovingObject
+
+	unit = object.__new__(MovingObject)
+	unit._instance = None
+	unit._visual_duration = 1
+	_VISUAL_UNITS.add(unit)
+
+	unit._update_visual_position()
+
+	assert unit not in _VISUAL_UNITS
+
+
+def test_clamp_fraction_never_goes_backwards():
+	from horizons.world.units.movingobject import _clamp_fraction
+
+	assert _clamp_fraction(None, 0.2) == 0.2
+	assert _clamp_fraction(0.2, 0.4) == 0.4
+	# a speed change can make the raw estimate jump backwards; never show that
+	assert _clamp_fraction(0.6, 0.4) == 0.6

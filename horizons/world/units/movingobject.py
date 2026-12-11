@@ -71,6 +71,13 @@ def _is_teleport(last_position, position):
 	return max(abs(last_position.x - position.x), abs(last_position.y - position.y)) > 1
 
 
+def _clamp_fraction(previous, current):
+	"""Keep the visual fraction from jumping backwards (e.g. on a speed change)."""
+	if previous is None:
+		return current
+	return max(previous, current)
+
+
 _VISUAL_UNITS = weakref.WeakSet()
 
 
@@ -128,6 +135,7 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self._visual_duration = None
 		self._visual_location = None
 		self._visual_direction = None
+		self._visual_last_fraction = None
 
 	def check_move(self, destination):
 		"""Tries to find a path to destination
@@ -213,6 +221,11 @@ class MovingObject(ComponentHolder, ConcreteObject):
 			self.last_position = self.position
 			self.position = self._next_target
 			self._changed()
+			if _is_teleport(self.last_position, self.position):
+				# snap, and cancel any interpolation still animating the jump
+				self._set_fife_position(self.position.x, self.position.y)
+				self._visual_duration = None
+				_VISUAL_UNITS.discard(self)
 
 		# try to get next step, handle a blocked path
 		while self._next_target == self.position:
@@ -273,12 +286,14 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self._visual_to = (self._next_target.x, self._next_target.y)
 		self._visual_start_tick = Scheduler().cur_tick
 		self._visual_duration = duration_ticks
+		self._visual_last_fraction = 0.0
 		_VISUAL_UNITS.add(self)
 		if _update_visual_units not in horizons.globals.fife.pump:
 			horizons.globals.fife.pump.append(_update_visual_units)
 
 	def _update_visual_position(self):
-		if self._visual_duration is None:
+		if self._instance is None or self._visual_duration is None:
+			_VISUAL_UNITS.discard(self)
 			return
 		timer = self.session.timer
 		fraction = _interpolation_fraction(
@@ -286,6 +301,8 @@ class MovingObject(ComponentHolder, ConcreteObject):
 			timer.tick_next_time, time.time(), timer.ticks_per_second)
 		if fraction is None:
 			return
+		fraction = _clamp_fraction(self._visual_last_fraction, fraction)
+		self._visual_last_fraction = fraction
 		x, y = _interpolate_position(self._visual_from, self._visual_to, fraction)
 		self._set_fife_position(x, y)
 		if fraction >= 1.0:
