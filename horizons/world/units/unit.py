@@ -90,15 +90,11 @@ class Unit(MovingObject, ResourceTransferHandler):
 		@param instance: fife.Instance
 		@param action: string representing the action that is finished.
 		"""
-		location = fife.Location(self._instance.getLocation().getLayer())
-		location.setExactLayerCoordinates(fife.ExactModelCoordinate(
-			self.position.x + self.position.x - self.last_position.x,
-			self.position.y + self.position.y - self.last_position.y, 0))
-
+		if action.getName().startswith('move_') and self.is_moving():
+			rotation = self._get_step_rotation()
+			if rotation is not None:
+				self._instance.setRotation(rotation)
 		facing_loc = self._instance.getFacingLocation()
-		if action.getName().startswith('move_'):
-			# Remember: this means we *ended* a "move" action just now!
-			facing_loc = location
 
 		self.act(self._action, facing_loc=facing_loc, repeating=True)
 

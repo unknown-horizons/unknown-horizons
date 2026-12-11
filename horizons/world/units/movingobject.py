@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+import math
 import time
 import weakref
 from typing import TYPE_CHECKING, Type
@@ -131,6 +132,7 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self._visual_start_tick = 0
 		self._visual_duration = None
 		self._visual_location = None
+		self._visual_direction = None
 
 	def check_move(self, destination):
 		"""Tries to find a path to destination
@@ -261,7 +263,7 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		UnitClass.ensure_action_loaded(self._action_set_id, self._move_action) # lazy load move action
 
 		self._start_visual_step(move_time[int(diagonal)])
-		self.act(self._move_action)
+		self._update_move_facing()
 
 		#self.log.debug("%s registering move tick in %s ticks", self, move_time[int(diagonal)])
 		Scheduler().add_new_object(self._move_tick, self, move_time[int(diagonal)])
@@ -306,6 +308,26 @@ class MovingObject(ComponentHolder, ConcreteObject):
 		self._visual_location.setExactLayerCoordinates(fife.ExactModelCoordinate(x, y, 0))
 		# setLocation keeps the instance tree / cell cache in sync
 		self._instance.setLocation(self._visual_location)
+
+	def _get_step_rotation(self):
+		dx = self._next_target.x - self.position.x
+		dy = self._next_target.y - self.position.y
+		if dx == 0 and dy == 0:
+			return None
+		return int(round(math.degrees(math.atan2(-dy, dx)))) % 360
+
+	def _update_move_facing(self):
+		rotation = self._get_step_rotation()
+		if rotation is None:
+			return
+		direction = (self._next_target.x - self.position.x,
+		             self._next_target.y - self.position.y)
+		if direction != self._visual_direction:
+			self.act(self._move_action)
+			self._visual_direction = direction
+		else:
+			self.act(self._move_action, force_restart=False)
+		self._instance.setRotation(rotation)
 
 	def teleport(self, destination, callback=None, destination_in_building=False):
 		"""Like move, but nearly instantaneous"""
