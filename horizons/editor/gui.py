@@ -185,6 +185,8 @@ class IngameGui(LivingObject):
 			'tile_layer': TileLayingTool
 		}[which]
 		self.cursor = klass(self.session, *args, **kwargs)
+		# A mouse tool may adjust the cursor scale temporarily; restore the user setting.
+		horizons.globals.fife.cursor.setScale(horizons.globals.fife.engine_settings.getCursorScale())
 		self.which = which
 
 	def _update_zoom(self, message):

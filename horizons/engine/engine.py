@@ -142,6 +142,8 @@ class Fife:
 		except:
 			pass
 
+		self.engine_settings.setCursorScale(self._finalSetting['CursorScale'])
+
 		try:
 			self.engine_settings.setMouseAccelerationEnabled(self._finalSetting['MouseAcceleration'])
 		except:

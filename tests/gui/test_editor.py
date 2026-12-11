@@ -21,6 +21,9 @@
 
 import os
 
+from fife import fife
+
+import horizons.globals
 from horizons.constants import EDITOR, GROUND, PATHS
 from tests.gui import gui_test
 from tests.utils import mark_flaky
@@ -48,6 +51,64 @@ def test_place_tiles(gui):
 	# Map edge and largest brush size
 	gui.trigger('editor_settings/size_{}'.format(EDITOR.MAX_BRUSH_SIZE))
 	gui.cursor_click(-8, 78, 'left')
+
+
+@editor_test
+def test_tool_switch_restores_cursor_scale(gui):
+	"""Switching tools restores the user-configured cursor scale."""
+
+	horizons.globals.fife.engine_settings.setCursorScale(2.0)
+	horizons.globals.fife.cursor.setScale(0.5)
+
+	gui.trigger('editor_settings/default_land')
+
+	assert horizons.globals.fife.cursor.getScale() == 2.0
+
+
+@editor_test
+def test_corner_highlight_covers_four_tiles(gui):
+	"""The tile tool edits terrain corners, so one corner affects four tiles."""
+
+	gui.trigger('editor_settings/default_land')
+
+	assert gui.cursor._affected_tiles((20, 20)) == {(20, 20), (19, 20), (20, 19), (19, 19)}
+
+
+@editor_test
+def test_grid_active_only_with_tile_tool(gui):
+	"""The grid helps while placing tiles and is restored on tool switch."""
+
+	grid = gui.session.view.renderer['GridRenderer']
+	assert not grid.isEnabled()
+
+	gui.trigger('editor_settings/default_land')
+	assert grid.isEnabled()
+
+	gui.cursor_click(30, 30, 'right')
+	assert not grid.isEnabled()
+
+
+@editor_test
+def test_water_cursor_is_visible(gui):
+	"""Deep water has no usable preview image, so show a native crosshair."""
+
+	gui.trigger('editor_settings/water')
+
+	cursor = horizons.globals.fife.cursor
+	assert cursor.getType() == fife.CURSOR_NATIVE
+	assert cursor.getId() == fife.NC_CROSS
+
+
+@editor_test
+def test_tile_preview_hotspot_is_west_anchor(gui):
+	"""The tile preview is anchored at its west corner, not its top-left."""
+
+	gui.trigger('editor_settings/default_land')
+
+	cursor = horizons.globals.fife.cursor
+	img = cursor.getImage()
+	assert img.getHeight() == 64
+	assert cursor.getEffectiveHotspot() == (0, img.getHeight() // 2)
 
 
 @editor_test

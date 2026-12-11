@@ -40,6 +40,9 @@ class TileLayingTool(NavigationTool):
 	def __init__(self, session, tile_details):
 		super().__init__(session)
 		self.renderer = session.view.renderer['InstanceRenderer']
+		self._grid_renderer = session.view.renderer['GridRenderer']
+		self._grid_was_enabled = self._grid_renderer.isEnabled()
+		self._grid_renderer.setEnabled(True)
 		self._tile_details = (None, None, None)
 		if tile_details[0] in [0, 2]:
 			self._tile_details = GROUND.WATER
@@ -53,8 +56,9 @@ class TileLayingTool(NavigationTool):
 
 	def _set_cursor_image(self):
 		"""Replace the cursor with an image of the selected tile."""
-		# FIXME the water tile is too big to use as cursor
+		# Deep water images are 640x320, far too large to use as a cursor.
 		if self._tile_details[0] == 0:
+			horizons.globals.fife.cursor.set(fife.NC_CROSS)
 			return
 
 		tile = tuple(self._tile_details)
@@ -69,10 +73,12 @@ class TileLayingTool(NavigationTool):
 			image = horizons.globals.fife.imagemanager.load(filename)
 			TileLayingTool.tile_images[tile] = image
 
-		horizons.globals.fife.cursor.set(image)
+		# Anchor the preview at the west corner of the tile.
+		horizons.globals.fife.cursor.set(image, 0, image.getHeight() // 2)
 
 	def remove(self):
 		self._remove_coloring()
+		self._grid_renderer.setEnabled(self._grid_was_enabled)
 		horizons.globals.fife.set_cursor_image('default')
 		super().remove()
 
@@ -92,6 +98,8 @@ class TileLayingTool(NavigationTool):
 	def get_world_location(self, evt):
 		screenpoint = self._get_screenpoint(evt)
 		mapcoords = self.session.view.cam.toMapCoordinates(screenpoint, False)
+		# +0.5 picks the nearest lattice corner instead of the tile containing the point;
+		# the tile tool edits corner heights, so a corner is what it needs.
 		return self._round_map_coords(mapcoords.x + 0.5, mapcoords.y + 0.5)
 
 	def mousePressed(self, evt):
@@ -117,9 +125,18 @@ class TileLayingTool(NavigationTool):
 		self._remove_coloring()
 		self._add_coloring(self.get_world_location(evt).to_tuple())
 
-	def _add_coloring(self, pos):
+	def _affected_tiles(self, pos):
+		"""Return the deduplicated tiles touched by the brush corners at pos."""
 		brush = Circle(Point(*pos), self.session.world_editor.brush_size - 1)
-		for p in brush.tuple_iter():
+		tiles = set()
+		for corner in brush.tuple_iter():
+			x, y = corner
+			# A corner is shared by four tiles: c, c-(1,0), c-(0,1), c-(1,1).
+			tiles.update(((x, y), (x - 1, y), (x, y - 1), (x - 1, y - 1)))
+		return tiles
+
+	def _add_coloring(self, pos):
+		for p in self._affected_tiles(pos):
 			if p not in self.session.world.full_map:
 				continue
 

@@ -110,6 +110,12 @@
 			</HBox>
 
 			<HBox>
+				<Label name="cursor_size_label" text="Cursor size:" min_size="256,0"
+					helptext="Size of the mouse cursor. Independent of screen resolution and camera zoom." />
+				<ListBox name="cursor_size" is_focusable="0" min_size="120,55" />
+			</HBox>
+
+			<HBox>
 				<Label name="middle_mouse_pan_lbl" text="Middle mouse button pan:" min_size="256,0"
 					helptext="When enabled, dragging the middle mouse button will pan the camera" />
 				<CheckBox min_size="24,24" name="middle_mouse_pan" />
