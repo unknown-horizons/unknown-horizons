@@ -661,7 +661,7 @@ class Server:
 			if _player.sid == packet.psid:
 				self.send(_player.peer, packets.server.savegame_data(packet.data, player.sid, game.mapname))
 
-	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Optional[Game]:
+	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Game | None:
 		"""
 		Returns a game with a given uuid.
 		"""

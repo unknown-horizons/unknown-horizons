@@ -211,7 +211,7 @@ class Game:
 		player.game = None
 		return player
 
-	def find_player_by_sid(self, sid: str) -> Optional[Player]:
+	def find_player_by_sid(self, sid: str) -> Player | None:
 		for player in self.players:
 			if player.sid == sid:
 				return player
