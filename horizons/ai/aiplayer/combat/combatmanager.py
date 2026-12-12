@@ -310,7 +310,7 @@ class CombatManager:
 			else:
 				# execute idle action only if whole fleet is idle
 				# we check for AIPlayer state here
-				if all((self.owner.ships[ship] == self.owner.shipStates.idle for ship in ship_group)):
+				if all(self.owner.ships[ship] == self.owner.shipStates.idle for ship in ship_group):
 					self.owner.behavior_manager.request_action(BehaviorManager.action_types.idle,
 						'no_one_in_sight', **environment)
 

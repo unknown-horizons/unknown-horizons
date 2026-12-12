@@ -198,7 +198,7 @@ class Server:
 			self.host = enet.Host(enet.Address(self.hostname, self.port), MAX_PEERS, 0, 0, 0)
 		except (IOError, MemoryError) as e:
 			# these exceptions do not provide any information.
-			raise network.NetworkException("Unable to create network structure: {0!s}".format((e)))
+			raise network.NetworkException("Unable to create network structure: {0!s}".format(e))
 
 		logging.debug("Entering the main loop...")
 		while True:

@@ -72,7 +72,7 @@ def convert_game_data(data):
 	if isinstance(data, dict):
 		return dict([convert_game_data(i) for i in data.items()])
 	elif isinstance(data, (tuple, list)):
-		return type(data)((convert_game_data(i) for i in data))
+		return type(data)(convert_game_data(i) for i in data)
 	else: # leaf
 		data = parse_token(data, "TIER")
 		data = parse_token(data, "RES")

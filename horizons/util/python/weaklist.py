@@ -85,10 +85,10 @@ class WeakList(list, metaclass=_CopyDocFromParentClass):
 			list.__init__(self)
 
 	def __str__(self):
-		return '[' + ', '.join((repr(i) for i in self)) + ']'
+		return '[' + ', '.join(repr(i) for i in self) + ']'
 
 	def __repr__(self):
-		return 'Weak_list((' + ', '.join((repr(i) for i in self)) + '))'
+		return 'Weak_list((' + ', '.join(repr(i) for i in self) + '))'
 
 	## Special method
 

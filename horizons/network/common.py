@@ -95,7 +95,7 @@ class Player:
 			}
 
 	def __hash__(self):
-		return hash((self.address))
+		return hash(self.address)
 
 	def __eq__(self, other):
 		if not isinstance(other, Player):

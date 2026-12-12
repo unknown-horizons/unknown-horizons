@@ -468,7 +468,7 @@ class BuildingTool(NavigationTool):
 				self.renderer.addColored(inst, *self.selectable_comp.selection_color)
 			self.renderer.removeOutlined(inst)
 			modified_tiles.extend(
-			  (self.session.world.get_tile(point) for point in building.position)
+			  self.session.world.get_tile(point) for point in building.position
 			)
 		self._highlighted_buildings.clear()
 		self.highlight_buildable(modified_tiles)
