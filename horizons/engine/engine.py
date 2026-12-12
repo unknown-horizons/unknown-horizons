@@ -334,47 +334,47 @@ class Fife:
 			'  </family>',
 			# UH named fonts (from libertine.xml) - each as separate family
 			# pickbelt: bold, size 13
-			f'  <family id="pickbelt">',
+			'  <family id="pickbelt">',
 			f'    <face weight="700" size="13" color="255,255,255">{os.path.join(font_dir, "LinLibertineB.ttf")}</face>',
 			'  </family>',
 			# default: italic, size 15
-			f'  <family id="default">',
+			'  <family id="default">',
 			f'    <face weight="500" style="italic" size="15" color="68,42,2">{os.path.join(font_dir, "LinLibertineI.ttf")}</face>',
 			'  </family>',
 			# default_bold: bold italic, size 15
-			f'  <family id="default_bold">',
+			'  <family id="default_bold">',
 			f'    <face weight="600" style="italic" size="15" color="68,42,2">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# default_load: bold italic, size 15, different color (handled by widget)
-			f'  <family id="default_load">',
+			'  <family id="default_load">',
 			f'    <face weight="600" style="italic" size="15" color="188,154,114">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# message: bold, size 15
-			f'  <family id="message">',
+			'  <family id="message">',
 			f'    <face weight="700" size="15" color="255,255,255">{os.path.join(font_dir, "LinLibertineB.ttf")}</face>',
 			'  </family>',
 			# resourcebar: bold italic, size 16
-			f'  <family id="resourcebar">',
+			'  <family id="resourcebar">',
 			f'    <face weight="600" style="italic" size="16" color="68,42,2">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# unifont: regular, size 16
-			f'  <family id="unifont">',
+			'  <family id="unifont">',
 			f'    <face weight="400" size="16" color="68,42,2">{os.path.join(font_dir, "Unifont.ttf")}</face>',
 			'  </family>',
 			# headline: caps, size 18
-			f'  <family id="headline">',
+			'  <family id="headline">',
 			f'    <face weight="400" style="caps" size="18" color="68,42,2">{os.path.join(font_dir, "LinLibertineC.ttf")}</face>',
 			'  </family>',
 			# headline_light: caps, size 18, different color
-			f'  <family id="headline_light">',
+			'  <family id="headline_light">',
 			f'    <face weight="400" style="caps" size="18" color="188,154,114">{os.path.join(font_dir, "LinLibertineC.ttf")}</face>',
 			'  </family>',
 			# mainmenu: bold italic, size 22
-			f'  <family id="mainmenu">',
+			'  <family id="mainmenu">',
 			f'    <face weight="600" style="italic" size="22" color="255,255,255">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# large_load: bold italic, size 34
-			f'  <family id="large_load">',
+			'  <family id="large_load">',
 			f'    <face weight="600" style="italic" size="34" color="120,100,65">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			'</fonts>'
