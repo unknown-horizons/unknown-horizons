@@ -256,25 +256,25 @@ class Server:
 		except OSError:
 			peer.reset()
 
-	def error(self, player: Player, message: Text, _type=ErrorType.NotSet):
+	def error(self, player: Player, message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a player.
 		"""
 		self._error(player.peer, player.gettext(message), _type)
 
-	def _error(self, peer: 'enet.Peer', message: Text, _type=ErrorType.NotSet):
+	def _error(self, peer: 'enet.Peer', message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a client.
 		"""
 		self.send(peer, packets.cmd_error(message, _type))
 
-	def fatal_error(self, player: Player, message: Text):
+	def fatal_error(self, player: Player, message: str):
 		"""
 		Send an error message to a player and disconnect.
 		"""
 		self._fatal_error(player.peer, player.gettext(message))
 
-	def _fatal_error(self, peer: 'enet.Peer', message: Text):
+	def _fatal_error(self, peer: 'enet.Peer', message: str):
 		"""
 		Send an error message to a client and disconnect.
 		"""
