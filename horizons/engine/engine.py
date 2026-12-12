@@ -216,33 +216,33 @@ class Fife:
 
 	def _setup_engine_change_listener(self):
 		"""Set up an engine change listener to update PyChan hook on window resize/fullscreen changes.
-		
+
 		This ensures that the PyChan GUI system's screen_width and screen_height values
 		are updated when the user toggles fullscreen mode or resizes the window,
 		preventing UI elements like the minimap from rendering at incorrect positions.
 		"""
 		from fife import fife
-		
+
 		# Capture self for use in listener
 		fife_instance = self
 		pychan_module = self.pychan
 		logger = self.log
-		
+
 		class _EngineChangeListener(fife.IEngineChangeListener):
 			def __init__(self):
 				super().__init__()
-			
+
 			def onWindowResized(self, width, height):
 				"""Called when the window is resized."""
 				_update_pychan_screen_size(width, height)
-			
+
 			def onWindowModeChanged(self, fullscreen):
 				"""Called when fullscreen mode changes."""
 				# Get the actual window size after the mode change
 				win = fife_instance.engine.getWindow()
 				if win:
 					_update_pychan_screen_size(win.getWidthInPoints(), win.getHeightInPoints())
-		
+
 		def _update_pychan_screen_size(width, height):
 			"""Update PyChan hook's screen dimensions and reposition auto-positioned widgets."""
 			try:
@@ -253,7 +253,7 @@ class Fife:
 						hook.screen_width = width
 						hook.screen_height = height
 						logger.debug(f"Updated PyChan hook screen size to {width}x{height}")
-						
+
 						# Reposition all auto-positioned top-level widgets
 						from fife.extensions.pychan.autoposition import placeWidget
 						for widget in list(pychan_module.manager.allTopHierachyWidgets.keys()):
@@ -261,7 +261,7 @@ class Fife:
 								placeWidget(widget, widget.position_technique)
 			except Exception as e:
 				logger.warning(f"Failed to update PyChan screen size: {e}")
-		
+
 		# Create and register listener
 		listener = _EngineChangeListener()
 		self.engine.addChangeListener(listener)
@@ -280,7 +280,7 @@ class Fife:
 				# Clamp to valid range
 				if display_index >= device_caps.getDisplayCount():
 					display_index = 0
-				
+
 				width = device_caps.getDesktopWidth(display_index)
 				height = device_caps.getDesktopHeight(display_index)
 
@@ -512,7 +512,7 @@ class Fife:
 			except Exception:
 				pass
 			self._engine_change_listener = None
-		
+
 		# A hack to get the system cursor back:
 		self.cursor.set(fife.CURSOR_NATIVE)
 		self.engine.destroy()
