@@ -42,7 +42,7 @@ class Message:
 			raise Exception('Unexpected number of arguments. Expected {:d}, received {:d}'.format(
 				len(self.arguments), len(args)))
 
-		for arg, value in zip(self.arguments, args):
+		for arg, value in zip(self.arguments, args, strict=True):
 			setattr(self, arg, value)
 
 	@classmethod

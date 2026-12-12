@@ -47,7 +47,7 @@ def _build_farm(x, y, island, settlement, owner, *field_type):
 
 	assert len(field_type) <= 8, "Too many field types supplied {:d}.".format(len(field_type))
 
-	for (x_off, y_off), field_t in zip(field_offsets, field_type):
+	for (x_off, y_off), field_t in zip(field_offsets, field_type, strict=False):
 		fx = x + x_off
 		fy = x + y_off
 		field = Build(field_t, fx, fy, island, settlement=settlement)(owner)
@@ -301,7 +301,7 @@ def test_farm_crop_production(s, p):
 	secondary_resources = (RES.MEDICAL_HERBS, RES.SUGAR, RES.GRAPES, RES.TOBACCO_LEAVES, RES.SPICES,
 						   RES.HOPS, RES.COCOA, RES.CORN)
 
-	for p_res, s_res in zip(primary_resources, secondary_resources):
+	for p_res, s_res in zip(primary_resources, secondary_resources, strict=True):
 		assert farm.get_component(StorageComponent).inventory[p_res] == 0
 		assert farm.get_component(StorageComponent).inventory[s_res] == 0
 
@@ -325,7 +325,7 @@ def test_farm_animal_production(s, p):
 	primary_resources = (RES.POTATOES, RES.LAMB_WOOL, RES.PIGS, RES.CATTLE, RES.ALVEARIES)
 	secondary_resources = (RES.FOOD, RES.WOOL, RES.PIGS_SLAUGHTER, RES.CATTLE_SLAUGHTER, RES.HONEYCOMBS)
 
-	for p_res, s_res in zip(primary_resources, secondary_resources):
+	for p_res, s_res in zip(primary_resources, secondary_resources, strict=True):
 		assert farm.get_component(StorageComponent).inventory[p_res] == 0
 		assert farm.get_component(StorageComponent).inventory[s_res] == 0
 

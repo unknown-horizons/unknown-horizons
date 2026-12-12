@@ -137,7 +137,7 @@ class SavegameManager:
 		files = sorted((-os.path.getmtime(f) if order_by_date else 0, f)
 		               for p in dirs for f in glob.glob(p + '/*.' + filename_extension)
 		               if os.path.isfile(f))
-		files = list(zip(*files))[1] if files else []
+		files = list(zip(*files, strict=True))[1] if files else []
 		if include_displaynames:
 			return (files, cls.__get_displaynames(files))
 		else:
@@ -368,7 +368,7 @@ class SavegameManager:
 	def get_available_scenarios(cls, include_displaynames=True, locales=False):
 		"""Returns available scenarios."""
 		translated_scenarios = defaultdict(list)
-		scenarios = list(zip(*cls.get_scenarios(include_displaynames=True)))
+		scenarios = list(zip(*cls.get_scenarios(include_displaynames=True), strict=True))
 		for filename, scenario in scenarios:
 			if not os.path.exists(filename):
 				continue

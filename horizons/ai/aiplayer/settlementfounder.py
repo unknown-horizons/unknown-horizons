@@ -86,7 +86,7 @@ class SettlementFounder:
 		options = self._get_available_islands(min_land)
 		if not options:
 			return None
-		total_value = sum(next(zip(*options)))
+		total_value = sum(next(zip(*options, strict=True)))
 
 		# choose a random big enough island with probability proportional to its value
 		choice = self.session.random.randint(0, total_value - 1)

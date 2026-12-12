@@ -507,7 +507,7 @@ def _find_map(name_or_path, map_db):
 		if name_or_path not in map_db[1]:
 			print("Error: map '{name}' not in map database.".format(name=name_or_path))
 			return
-		for path, name in zip(*map_db):
+		for path, name in zip(*map_db, strict=True):
 			if name == name_or_path:
 				return path
 
