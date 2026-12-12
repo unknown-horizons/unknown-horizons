@@ -246,7 +246,7 @@ class MPPacketmanager:
 		"""Check if packets from all players have arrived (necessary for tick to begin)"""
 		ready = len(self.get_packets_for_tick(tick, remove_returned_commands=False)) == self.mpmanager.get_player_count()
 		if not ready:
-			self.log.debug("tick not ready, packets: %s", str(list(str(x) for x in self.get_packets_for_tick(tick, remove_returned_commands=False))))
+			self.log.debug("tick not ready, packets: %s", str([str(x) for x in self.get_packets_for_tick(tick, remove_returned_commands=False)]))
 		return ready
 
 	def get_packets_for_tick(self, tick, remove_returned_commands=True):
