@@ -51,6 +51,7 @@ class TileLayingTool(NavigationTool):
 			self._tile_details = GROUND.SAND
 		else:
 			self._tile_details = GROUND.DEFAULT_LAND
+		self._last_pos = None
 		self._set_cursor_image()
 
 	def _set_cursor_image(self):
@@ -77,6 +78,7 @@ class TileLayingTool(NavigationTool):
 
 	def remove(self):
 		self._remove_coloring()
+		self._last_pos = None
 		self._grid_renderer.setEnabled(self._grid_was_enabled)
 		horizons.globals.fife.set_cursor_image('default')
 		super().remove()
@@ -91,8 +93,37 @@ class TileLayingTool(NavigationTool):
 			self.update_coloring(evt)
 
 	def _place_tile(self, coords):
-		brush = Circle(Point(*coords), self.session.world_editor.brush_size - 1)
-		self.session.world_editor.intermediate_map.set_south_east_corner(brush.tuple_iter(), self._tile_details)
+		self._place_tiles([coords])
+
+	def _place_tiles(self, coords_list):
+		"""Place the brush at every position in coords_list as one operation."""
+		brush_cells = set()
+		for coords in coords_list:
+			brush = Circle(Point(*coords), self.session.world_editor.brush_size - 1)
+			brush_cells.update(brush.tuple_iter())
+		self.session.world_editor.intermediate_map.set_south_east_corner(brush_cells, self._tile_details)
+
+	@staticmethod
+	def _line_coords(start, end):
+		"""All integer positions on the straight line from start to end, inclusive."""
+		(x0, y0), (x1, y1) = start, end
+		dx, dy = abs(x1 - x0), abs(y1 - y0)
+		sx = 1 if x0 < x1 else -1
+		sy = 1 if y0 < y1 else -1
+		err = dx - dy
+		result = []
+		x, y = x0, y0
+		while True:
+			result.append((x, y))
+			if (x, y) == (x1, y1):
+				return result
+			e2 = 2 * err
+			if e2 > -dy:
+				err -= dy
+				x += sx
+			if e2 < dx:
+				err += dx
+				y += sy
 
 	def get_world_location(self, evt):
 		screenpoint = self._get_screenpoint(evt)
@@ -104,6 +135,7 @@ class TileLayingTool(NavigationTool):
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT and not evt.isConsumedByWidgets():
 			coords = self.get_world_location(evt).to_tuple()
+			self._last_pos = coords
 			self._place_tile(coords)
 			evt.consume()
 		elif evt.getButton() == fife.MouseEvent.RIGHT:
@@ -116,9 +148,20 @@ class TileLayingTool(NavigationTool):
 		"""Allow placing tiles continuously while moving the mouse."""
 		if evt.getButton() == fife.MouseEvent.LEFT:
 			coords = self.get_world_location(evt).to_tuple()
-			self._place_tile(coords)
+			if self._last_pos is None:
+				self._place_tile(coords)
+			elif coords != self._last_pos:
+				# a fast mouse can jump several cells between two events, so
+				# fill the line to avoid leaving isolated tiles behind
+				self._place_tiles(self._line_coords(self._last_pos, coords))
+			self._last_pos = coords
 			self.update_coloring(evt)
 			evt.consume()
+
+	def mouseReleased(self, evt):
+		if evt.getButton() == fife.MouseEvent.LEFT:
+			self._last_pos = None
+		super().mouseReleased(evt)
 
 	def update_coloring(self, evt):
 		self._remove_coloring()

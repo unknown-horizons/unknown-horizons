@@ -162,3 +162,29 @@ def test_drag_land(gui):
 		assert min(block) >= 0, ((x, y), block)
 		assert max(block) - min(block) <= 1, ((x, y), block)
 		assert not (block[0] == block[3] and block[1] == block[2] and block[0] != block[1]), ((x, y), block)
+
+
+@editor_test
+def test_fast_drag_leaves_no_gaps(gui):
+	"""A single drag event that jumps several cells must draw a connected line."""
+
+	# the padding outside the island is guaranteed to be water
+	start = (-5, 20)
+	end = (-5, 40)
+
+	gui.trigger('editor_settings/default_land')
+	gui.trigger('editor_settings/size_1')
+
+	imap = gui.session.world_editor.intermediate_map
+	x, y0 = imap._get_intermediate_coords(start)
+	_, y1 = imap._get_intermediate_coords(end)
+	assert all(imap._map[(x, y)] < 3 for y in range(y0, y1 + 1))
+
+	gui.cursor_move(*start)
+	gui.cursor_press_button(*start, 'left')
+	# one drag event twenty cells away, like a fast mouse movement
+	gui.cursor.mouseDragged(gui._make_mouse_event(*end, 'left'))
+	gui.cursor_release_button(*end, 'left')
+
+	column = [imap._map[(x, y)] for y in range(y0, y1 + 1)]
+	assert column == [3] * len(column), column
