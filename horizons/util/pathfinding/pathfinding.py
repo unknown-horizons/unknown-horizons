@@ -86,7 +86,7 @@ class FindPath:
 		if hasattr(self.destination, 'position'):
 			self.destination = self.destination.position
 
-		if isinstance(self.path_nodes, list) or isinstance(self.path_nodes, set):
+		if isinstance(self.path_nodes, (list, set)):
 			self.path_nodes = dict.fromkeys(self.path_nodes, 1.0)
 
 		# check if target is blocked
