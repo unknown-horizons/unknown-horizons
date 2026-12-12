@@ -695,9 +695,7 @@ class _LanguageNameDict(dict):
 
 	def get_by_value(self, value, english=False):
 		for code, (own, eng) in self.items():
-			if english and eng == value:
-				return code
-			elif not english and own == value:
+			if english and eng == value or not english and own == value:
 				return code
 		return "" # meaning default key
 

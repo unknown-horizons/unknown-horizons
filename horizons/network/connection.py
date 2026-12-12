@@ -110,9 +110,7 @@ class Connection:
 			if server_may_disconnect:
 				while True:
 					event = self.host.service(SERVER_TIMEOUT)
-					if event.type == enet.EVENT_TYPE_DISCONNECT:
-						break
-					elif event.type == enet.EVENT_TYPE_NONE:
+					if event.type == enet.EVENT_TYPE_DISCONNECT or event.type == enet.EVENT_TYPE_NONE:
 						break
 
 			# disconnect from server if we're still connected

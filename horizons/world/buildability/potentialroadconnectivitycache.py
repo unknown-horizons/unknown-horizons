@@ -53,10 +53,7 @@ class PotentialRoadConnectivityCache:
 		remove_list = []
 
 		for coords in coords_list:
-			if coords not in self._settlement_ground_map:
-				if coords in self.area_numbers:
-					remove_list.append(coords)
-			elif coords in self._land_manager.coastline:
+			if coords not in self._settlement_ground_map or coords in self._land_manager.coastline:
 				if coords in self.area_numbers:
 					remove_list.append(coords)
 			elif coords in self._land_manager.roads:

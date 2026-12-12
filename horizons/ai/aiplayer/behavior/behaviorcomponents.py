@@ -382,9 +382,7 @@ class BehaviorAggressive(BehaviorComponent):
 	def _certainty_neutral_player(self, **environment):
 		idle_ships = environment['idle_ships']
 
-		if len(idle_ships) >= self.minimal_fleet_size:
-			return self.default_certainty
-		elif self.owner.count_buildings(BUILDINGS.BOAT_BUILDER):
+		if len(idle_ships) >= self.minimal_fleet_size or self.owner.count_buildings(BUILDINGS.BOAT_BUILDER):
 			return self.default_certainty
 		else:
 			return 0.0
