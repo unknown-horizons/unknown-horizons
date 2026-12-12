@@ -54,10 +54,7 @@ def get_minimap_color(world_coords, world, island_color, water_color):
 		settlement = tile.settlement
 		if settlement is None:
 			# island without settlement
-			if tile.id <= 0:
-				color = water_color
-			else:
-				color = island_color
+			color = water_color if tile.id <= 0 else island_color
 		else:
 			# pixel belongs to a player
 			color = settlement.owner.color.to_tuple()

@@ -483,10 +483,8 @@ class ResourceOverviewBar:
 
 	def _make_configuration_default(self, reset=False):
 		"""Saves current resources as default via game settings"""
-		if reset:
-			config = [] # meaning invalid
-		else:
-			config = json.dumps(self._get_current_resources())
+		# [] means invalid
+		config = [] if reset else json.dumps(self._get_current_resources())
 		horizons.globals.fife.set_uh_setting("ResourceOverviewBarConfiguration", config)
 		horizons.globals.fife.save_settings()
 		self._update_default_configuration()

@@ -64,10 +64,7 @@ def pytest_pyfunc_call(pyfuncitem):
 	test_name = '{}.{}'.format(pyfuncitem.module.__name__, pyfuncitem.name)
 
 	# when running under coverage, enable it for subprocesses too
-	if os.environ.get('RUNCOV'):
-		executable = ['coverage', 'run']
-	else:
-		executable = [sys.executable]
+	executable = ['coverage', 'run'] if os.environ.get('RUNCOV') else [sys.executable]
 
 	args = executable + ['run_uh.py', '--sp-seed', str(RANDOM_SEED), '--gui-test', test_name]
 

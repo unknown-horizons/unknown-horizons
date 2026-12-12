@@ -42,11 +42,8 @@ def create_map():
 
 	tiles = []
 	for x, y in Rect.init_from_topleft_and_size(0, 0, 20, 20).tuple_iter():
-		if (0 < x < 20) and (0 < y < 20):
-			ground = GROUND.DEFAULT_LAND
-		else:
-			# Add coastline at the borders.
-			ground = GROUND.SHALLOW_WATER
+		# Add coastline at the borders.
+		ground = GROUND.DEFAULT_LAND if 0 < x < 20 and 0 < y < 20 else GROUND.SHALLOW_WATER
 		tiles.append([0, 20 + x, 20 + y] + list(ground))
 
 	fd, map_file = tempfile.mkstemp()

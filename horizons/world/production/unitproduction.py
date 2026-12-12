@@ -63,10 +63,7 @@ class UnitProduction(ChangingProduction):
 		taken = 0
 		taken_without_gold = 0
 		for res, amount in self._prod_line.consumed_res.items():
-			if res == RES.GOLD:
-				inventory = self.owner_inventory
-			else:
-				inventory = self.inventory
+			inventory = self.owner_inventory if res == RES.GOLD else self.inventory
 			remnant = inventory.alter(res, amount) # try to get all
 			self._prod_line.change_amount(res, remnant) # set how much we still need to get
 			if return_without_gold and res != RES.GOLD:

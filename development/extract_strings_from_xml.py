@@ -168,10 +168,7 @@ def content_from_element(element_name, parse_tree, attribute):
 				print_n_no_name(element_name, text)
 
 		if text and name:
-			if name == 'version_label':
-				text = 'VERSION.string()'
-			else:
-				text = 'T("{}")'.format(text)
+			text = 'VERSION.string()' if name == 'version_label' else 'T("{}")'.format(text)
 			newline = ENTRY.format(attribute=attribute, widget=name, text=text)
 			element_strings.append(newline)
 

@@ -76,10 +76,7 @@ class SafeUnpickler:
 	@classmethod
 	def set_mode(cls, client=True):
 		global PICKLE_RECIEVE_FROM
-		if client:
-			PICKLE_RECIEVE_FROM = 'server'
-		else:
-			PICKLE_RECIEVE_FROM = 'client'
+		PICKLE_RECIEVE_FROM = 'server' if client else 'client'
 
 	@staticmethod
 	def _safe_getattr(obj, name):

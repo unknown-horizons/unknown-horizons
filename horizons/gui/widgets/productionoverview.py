@@ -140,10 +140,7 @@ class ProductionOverview(MultiPageStatsWidget, Window):
 		data = data[self.current_page * self.LINES_PER_PAGE:(self.current_page + 2) * self.LINES_PER_PAGE]
 
 		for idx, (resource_id, amount) in enumerate(data, start=1):
-			if idx > self.LINES_PER_PAGE:
-				container = self._page_right
-			else:
-				container = self._page_left
+			container = self._page_right if idx > self.LINES_PER_PAGE else self._page_left
 
 			self._add_line_to_gui(container, resource_id, amount)
 

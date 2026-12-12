@@ -185,10 +185,7 @@ class Unit(MovingObject, ResourceTransferHandler):
 		super().load(db, worldid)
 
 		x, y, owner_id = db("SELECT x, y, owner FROM unit WHERE rowid = ?", worldid)[0]
-		if owner_id == 0:
-			owner = None
-		else:
-			owner = WorldObject.get_object_by_id(owner_id)
+		owner = None if owner_id == 0 else WorldObject.get_object_by_id(owner_id)
 		self.__init(x, y, owner)
 
 		return self
