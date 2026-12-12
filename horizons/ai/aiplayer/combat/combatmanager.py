@@ -192,7 +192,7 @@ class CombatManager:
 		self._clear_fake_tiles()
 		self._init_fake_tile()
 
-		for ship, state in self.ships.items():
+		for ship, _state in self.ships.items():
 			range = self.combat_range
 			self._highlight_circle(ship.position, range, combat_range_color)
 			self._highlight_circle(ship.position, self.close_range(ship), close_range_color)

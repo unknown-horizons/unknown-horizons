@@ -108,7 +108,7 @@ def print_production_lines():
 			for name, data in comp.items():
 				if 'produce' not in name.lower():
 					continue
-				for id, dct in data.get('productionlines').items():
+				for _id, dct in data.get('productionlines').items():
 					if not dct:
 						continue
 					changes_animation = dct.get('changes_animation') is None

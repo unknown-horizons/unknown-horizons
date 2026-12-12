@@ -126,7 +126,7 @@ def print_n_no_name(n, text):
 def list_all_files():
 	result = []
 	walker = os.walk('content/gui/xml')
-	for root, dirs, files in walker:
+	for root, _dirs, files in walker:
 		for filename in files:
 			if filename.endswith('.xml'):
 				result.append(('{}/{}'.format(root, filename), filename not in files_to_skip))

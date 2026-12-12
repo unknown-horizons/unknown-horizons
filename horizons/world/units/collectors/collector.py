@@ -160,7 +160,7 @@ class Collector(Unit):
 		job_db = db("SELECT object, resource, amount FROM collector_job WHERE collector = ?", worldid)
 		if job_db:
 			reslist = []
-			for obj, res, amount in job_db:
+			for obj, res, amount in job_db:  # noqa: B007  # obj is used after the loop
 				reslist.append(Job.ResListEntry(res, amount, False))
 			# create job with worldid of object as object. This is used to defer the target resolution,
 			# which might not have been loaded

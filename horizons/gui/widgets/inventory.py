@@ -163,7 +163,7 @@ class Inventory(Container):
 			# if it's full, the additional slots have to be marked as unusable (#1686)
 			# check for any res, the res type doesn't matter here
 			if not self._inventory.get_free_space_for(0):
-				for i in range(index, self.items_per_line):
+				for _i in range(index, self.items_per_line):
 					button = Icon(image=self.__class__.UNUSABLE_SLOT_IMAGE)
 					# set min & max_size to prevent pychan to expand this dynamic widget (icon)
 					button.min_size = button.max_size = ImageFillStatusButton.ICON_SIZE

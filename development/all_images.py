@@ -48,7 +48,7 @@ assert os.path.exists('content'), 'Content dir not found.'
 
 base_url = 'file://localhost/' + os.path.abspath(os.getcwd()) + '/'
 
-for root, dirs, files in sorted(os.walk(where)):
+for root, _dirs, files in sorted(os.walk(where)):
 	for f in sorted(files):
 		if not f.endswith(('.png', '.jpg')):
 			continue

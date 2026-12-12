@@ -134,7 +134,7 @@ def parse_token(token, token_klass):
 def list_all_files():
 	result = []
 	for folder in locations_to_translate:
-		for directory, subdirs, files in os.walk(folder):
+		for directory, _subdirs, files in os.walk(folder):
 			for filename in files:
 				if filename.endswith('.yaml') and filename not in files_to_skip:
 					result.append(os.path.join(directory, filename))

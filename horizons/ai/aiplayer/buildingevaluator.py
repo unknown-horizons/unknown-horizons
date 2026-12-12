@@ -56,7 +56,7 @@ class BuildingEvaluator:
 		"""
 
 		others = 0.0
-		for weight, value in other_components:
+		for weight, _value in other_components:
 			others += weight
 		result = (1 - others) * (main_component if main_component is not None else none_value)
 		for weight, value in other_components:

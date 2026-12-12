@@ -75,7 +75,7 @@ class BuildingInfluencingDisaster(Disaster):
 
 	def load(self, db, worldid):
 		super().load(db, worldid)
-		for building_id, ticks in db("SELECT building, remaining_ticks_havoc FROM building_influencing_disaster WHERE disaster = ?", worldid):
+		for building_id, _ticks in db("SELECT building, remaining_ticks_havoc FROM building_influencing_disaster WHERE disaster = ?", worldid):
 			# do half of infect()
 			building = WorldObject.get_object_by_id(building_id)
 			self.log.debug("%s loading disaster %s", self, building)

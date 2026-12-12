@@ -235,7 +235,7 @@ class BehaviorRegular(BehaviorComponent):
 		if self.session.world.diplomacy.are_enemies(self.owner, pirates[0].owner):
 			# Let each ship attack it's closest enemy to maximize dps (in a way)
 			ship_pairs = UnitManager.get_closest_ships_for_each(ship_group, pirates)
-			for ship, pirate in ship_pairs:
+			for ship, _pirate in ship_pairs:
 				ship.attack(pirates[0])
 			BehaviorComponent.log.info('%s: Attacked pirate ship', self.__class__.__name__)
 		else:

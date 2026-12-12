@@ -93,7 +93,7 @@ class Entities:
 			return
 		cls.buildings = _EntitiesLazyDict()
 		from horizons.world.building import BuildingClass
-		for root, dirnames, filenames in os.walk('content/objects/buildings'):
+		for root, _dirnames, filenames in os.walk('content/objects/buildings'):
 			for filename in fnmatch.filter(filenames, '*.yaml'):
 				cls.log.debug("Loading: " + filename)
 				# This is needed for dict lookups! Do not convert to os.join!
@@ -119,7 +119,7 @@ class Entities:
 		cls.units = _EntitiesLazyDict()
 
 		from horizons.world.units import UnitClass
-		for root, dirnames, filenames in os.walk('content/objects/units'):
+		for root, _dirnames, filenames in os.walk('content/objects/units'):
 			for filename in fnmatch.filter(filenames, '*.yaml'):
 				full_file = os.path.join(root, filename)
 				result = YamlCache.get_file(full_file, game_data=True)

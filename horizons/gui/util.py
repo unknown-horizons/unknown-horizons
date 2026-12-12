@@ -40,7 +40,7 @@ def get_gui_files_map():
 	for all xml gui files in content/gui
 	"""
 	xml_files = {}
-	for root, dirs, files in os.walk('content/gui/xml'):
+	for root, _dirs, files in os.walk('content/gui/xml'):
 		for f in files:
 			if not f.endswith('.xml'):
 				continue

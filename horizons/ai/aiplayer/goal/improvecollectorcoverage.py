@@ -158,7 +158,7 @@ class ImproveCollectorCoverageGoal(SettlementGoal):
 		storage_class = Entities.buildings[BUILDINGS.STORAGE]
 		storage_spots = self.island.terrain_cache.get_buildability_intersection(storage_class.terrain_type,
 		    storage_class.size, self.settlement.buildability_cache, self.production_builder.buildability_cache)
-		for coords, building_distances in reachable.items():
+		for coords, _building_distances in reachable.items():
 			if coords not in storage_spots:
 				continue
 			builder = BasicBuilder.create(BUILDINGS.STORAGE, coords, 0)

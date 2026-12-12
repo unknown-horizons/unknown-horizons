@@ -575,7 +575,7 @@ class ShipProducer(QueueProducer):
 			assert isinstance(production, UnitProduction)
 			self.on_production_finished(production.get_produced_units())
 			for unit, amount in production.get_produced_units().items():
-				for i in range(amount):
+				for _i in range(amount):
 					self._place_unit(unit)
 
 	def _place_unit(self, unit):

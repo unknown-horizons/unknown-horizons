@@ -210,7 +210,7 @@ def test_tree_wood_production(s, p):
 
 	inv = tree.get_component(StorageComponent).inventory
 
-	for i in range(20):  # we want to produce 20 tons of wood
+	for _i in range(20):  # we want to produce 20 tons of wood
 
 		# wait for a ton of wood to get produced
 		while inv[RES.TREES] < 1:
@@ -234,7 +234,7 @@ def test_tree_wildanimalfood_production(s, p):
 
 	inv = tree.get_component(StorageComponent).inventory
 
-	for i in range(20):  # we want to produce 20 units of food
+	for _i in range(20):  # we want to produce 20 units of food
 
 		# wait for a unit of food to get produced
 		while inv[RES.WILDANIMALFOOD] < 1:

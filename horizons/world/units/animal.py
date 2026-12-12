@@ -195,7 +195,7 @@ class WildAnimal(CollectorAnimal, Collector):
 		pos = self.position.to_tuple()
 
 		# try to get away with a random job (with normal forest density this works > 99% of the time)
-		for i in range(min(5, self._building_index.get_num_buildings_in_range(pos))):
+		for _i in range(min(5, self._building_index.get_num_buildings_in_range(pos))):
 			provider = self._building_index.get_random_building_in_range(pos)
 			if provider is not None and self.check_possible_job_target(provider):
 				# animals only collect one resource

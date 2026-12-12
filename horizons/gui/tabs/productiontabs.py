@@ -216,12 +216,12 @@ class ProductionOverviewTab(OverviewTab):
 				parent_container.insertChild(up_connector, 0)
 
 	def _set_resource_amounts(self, container, production):
-		for res, amount in production.get_consumed_resources().items():
+		for _res, amount in production.get_consumed_resources().items():
 			# consumed resources are negative!
 			label = Label(text=str(-amount), margins=(0, 16))
 			container.findChild(name='input_box').addChild(label)
 
-		for res, amount in production.get_produced_resources().items():
+		for _res, amount in production.get_produced_resources().items():
 			label = Label(text=str(amount).rjust(2), margins=(0, 16))
 			container.findChild(name='output_box').addChild(label)
 

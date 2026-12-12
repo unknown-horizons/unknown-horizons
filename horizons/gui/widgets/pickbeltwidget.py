@@ -40,7 +40,7 @@ class PickBeltWidget:
 		# Lists holding pickbelt ImageButtons, placed to the left/right of the book
 		self.buttons = {'left': [], 'right': []}
 
-		for i, (name, text) in enumerate(self.sections):
+		for i, (name, _text) in enumerate(self.sections):
 			self.page_widgets[i] = self.widget.findChild(name=name)
 
 		# Create the required pickbelts
