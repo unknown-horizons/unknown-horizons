@@ -466,7 +466,7 @@ class Fife:
 	def get_locale(self):
 		langname = self.get_uh_setting('Language')
 		locale_code = LANGUAGENAMES.get_by_value(langname)
-		if not langname == 'System default':
+		if langname != 'System default':
 				return locale_code
 		try:
 			default_locale, default_encoding = locale.getdefaultlocale()

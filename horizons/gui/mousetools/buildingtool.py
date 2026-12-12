@@ -543,7 +543,7 @@ class BuildingTool(NavigationTool):
 
 			# check how to continue: either build again or escape
 			shift = evt.isShiftPressed() or horizons.globals.fife.get_uh_setting('UninterruptedBuilding')
-			if ((shift and not self._class.id == BUILDINGS.WAREHOUSE)
+			if ((shift and self._class.id != BUILDINGS.WAREHOUSE)
 			    or not found_buildable
 			    or self._class.class_package == 'path'):
 				# build once more
