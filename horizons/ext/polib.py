@@ -674,9 +674,7 @@ class POFile(_BaseFile):
             object POFile, the reference catalog.
         """
         # Store entries in dict/set for faster access
-        self_entries = dict(
-            (entry.msgid_with_context, entry) for entry in self
-        )
+        self_entries = {entry.msgid_with_context: entry for entry in self}
         refpot_msgids = {entry.msgid_with_context for entry in refpot}
         # Merge entries that are in the refpot
         for entry in refpot:
@@ -1704,8 +1702,8 @@ class _MOFileParser(object):
                 entry = self._build_entry(
                     msgid=msgid_tokens[0],
                     msgid_plural=msgid_tokens[1],
-                    msgstr_plural=dict((k, v) for k, v in
-                                       enumerate(msgstr.split(b('\0'))))
+                    msgstr_plural={k: v for k, v in
+                                   enumerate(msgstr.split(b('\0')))}
                 )
             else:
                 entry = self._build_entry(msgid=msgid, msgstr=msgstr)
