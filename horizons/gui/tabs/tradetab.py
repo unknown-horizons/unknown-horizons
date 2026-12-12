@@ -61,7 +61,7 @@ class TradeTab(TabInterface):
 		@param instance: ship instance used for trading
 		"""
 		self.instance = instance
-		super(TradeTab, self).__init__()
+		super().__init__()
 
 	def init_widget(self):
 		events = {}
@@ -73,7 +73,7 @@ class TradeTab(TabInterface):
 		self.set_exchange(GUI.DEFAULT_EXCHANGE_AMOUNT, initial=True)
 
 	def refresh(self):
-		super(TradeTab, self).refresh()
+		super().refresh()
 		self.draw_widget()
 
 	def draw_widget(self):

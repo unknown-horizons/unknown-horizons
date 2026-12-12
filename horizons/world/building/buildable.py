@@ -507,7 +507,7 @@ class BuildableSingleOnOcean(BuildableSingleOnCoast):
 	@classmethod
 	def _check_island(cls, session, position, island=None):
 		# this might raise, just let it through
-		super(BuildableSingleOnOcean, cls)._check_island(session, position, island)
+		super()._check_island(session, position, island)
 		if island is None:
 			island = session.world.get_island(position.center)
 			if island is None:

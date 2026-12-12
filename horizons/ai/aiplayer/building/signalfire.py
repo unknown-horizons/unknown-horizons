@@ -30,7 +30,7 @@ from horizons.entities import Entities
 class AbstractSignalFire(AbstractBuilding):
 	@classmethod
 	def _get_buildability_intersection(cls, settlement_manager, size, terrain_type, need_collector_connection):
-		coords_set = super(AbstractSignalFire, cls)._get_buildability_intersection(settlement_manager, size, terrain_type, need_collector_connection)
+		coords_set = super()._get_buildability_intersection(settlement_manager, size, terrain_type, need_collector_connection)
 		radius = Entities.buildings[BUILDINGS.SIGNAL_FIRE].radius
 		return coords_set.intersection(set(settlement_manager.settlement.warehouse.position.get_radius_coordinates(radius)))
 

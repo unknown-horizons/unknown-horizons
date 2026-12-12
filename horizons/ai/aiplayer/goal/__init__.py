@@ -30,7 +30,7 @@ class Goal:
 	log = logging.getLogger("ai.aiplayer.goal")
 
 	def __init__(self, owner):
-		super(Goal, self).__init__()
+		super().__init__()
 		self.owner = owner
 		self.personality = self.owner.personality_manager.get(self.get_personality_name())
 

@@ -69,7 +69,7 @@ class ResourceHandler(ResourceTransferHandler):
 
 	## INIT/DESTRUCT
 	def __init__(self, **kwargs):
-		super(ResourceHandler, self).__init__(**kwargs)
+		super().__init__(**kwargs)
 
 	def __init(self):
 		# list of collectors that are on the way here
@@ -77,18 +77,18 @@ class ResourceHandler(ResourceTransferHandler):
 		self.provided_resources = self._load_provided_resources()
 
 	def initialize(self):
-		super(ResourceHandler, self).initialize()
+		super().initialize()
 		self.__init()
 
 	def save(self, db):
-		super(ResourceHandler, self).save(db)
+		super().save(db)
 
 	def load(self, db, worldid):
-		super(ResourceHandler, self).load(db, worldid)
+		super().load(db, worldid)
 		self.__init()
 
 	def remove(self):
-		super(ResourceHandler, self).remove()
+		super().remove()
 		while self.__incoming_collectors: # safe list remove here
 			self.__incoming_collectors[0].cancel()
 
