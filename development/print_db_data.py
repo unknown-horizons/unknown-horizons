@@ -266,7 +266,7 @@ def print_names():
 		sql = "SELECT name FROM {}names WHERE for_{} = 1".format(table, type)
 		names = db(sql)
 		text += '\n' + "{} {} names[list]\n".format(type, table)
-		for name in map(lambda x: x[0], names):
+		for name in (x[0] for x in names):
 			text += '[*] {}\n'.format(name)
 		text += '[/list]' + '\n'
 	print(text)
