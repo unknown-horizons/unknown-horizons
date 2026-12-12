@@ -119,4 +119,4 @@ def test_failing(gui):
 	NOTE: We're using XFAIL here, since the failure of the test is expected. If suddenly this
 	test passes, the test suite will fail.
 	"""
-	1 / 0
+	pytest.fail("intentional failure to verify the test harness detects failures")

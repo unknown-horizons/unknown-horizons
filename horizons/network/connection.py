@@ -226,11 +226,7 @@ class Connection:
 
 			packet = packets.unserialize(event.packet.data)
 		except Exception as e:
-			try:
-				event
-			except NameError:
-				pass
-			else:
+			if 'event' in locals():
 				self.log.error("Unknown packet from %s!", event.peer.address)
 			errstr = "Pickle/Security: {}".format(e)
 			print("[FATAL] {}".format(errstr)) # print that even when no logger is enabled!
