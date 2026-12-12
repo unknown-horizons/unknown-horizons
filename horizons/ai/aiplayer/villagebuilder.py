@@ -270,13 +270,13 @@ class VillageBuilder(AreaBuilder):
 		road_connections = [(-1, 0), (-1, 1), (0, -1), (0, 2), (1, -1), (1, 2), (2, 0), (2, 1)]
 		tent_radius_sq = Entities.buildings[BUILDINGS.RESIDENTIAL].radius ** 2
 
-		xs = set(x for (x, _) in section_coords_set)
+		xs = {x for (x, _) in section_coords_set}
 		for x in vertical_roads:
 			if x - 1 in xs or x + 1 in xs:
 				xs.add(x)
 		xs = sorted(xs)
 
-		ys = set(y for (_, y) in section_coords_set)
+		ys = {y for (_, y) in section_coords_set}
 		for y in horizontal_roads:
 			if y - 1 in ys or y + 1 in ys:
 				ys.add(y)

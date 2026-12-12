@@ -677,7 +677,7 @@ class POFile(_BaseFile):
         self_entries = dict(
             (entry.msgid_with_context, entry) for entry in self
         )
-        refpot_msgids = set(entry.msgid_with_context for entry in refpot)
+        refpot_msgids = {entry.msgid_with_context for entry in refpot}
         # Merge entries that are in the refpot
         for entry in refpot:
             e = self_entries.get(entry.msgid_with_context)

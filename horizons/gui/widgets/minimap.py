@@ -584,7 +584,7 @@ class Minimap:
 		# draw settlement warehouses if something has changed
 		settlements = self.world.settlements
 		# save only worldids as to not introduce actual coupling
-		cur_settlements = set(i.worldid for i in settlements)
+		cur_settlements = {i.worldid for i in settlements}
 		if force or \
 		   (not hasattr(self, "_last_settlements") or cur_settlements != self._last_settlements):
 			# update necessary
