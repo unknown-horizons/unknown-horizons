@@ -332,7 +332,7 @@ class RandomMapWidget:
 			self._set_map_preview_status("An unknown error occurred while generating the map preview")
 			return
 
-		with open(self._preview_output, 'r') as f:
+		with open(self._preview_output) as f:
 			data = f.read()
 			# Sometimes the subprocess outputs more then the minimap data, e.g. debug
 			# information. Since we just read from its stdout, parse out the data that

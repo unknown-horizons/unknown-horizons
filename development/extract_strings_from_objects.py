@@ -142,7 +142,7 @@ def list_all_files():
 
 
 def content_from_file(filename):
-	with open(filename, 'r') as f:
+	with open(filename) as f:
 		parsed = load(f, Loader=Loader)
 	object_strings = []
 	if not parsed:

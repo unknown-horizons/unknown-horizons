@@ -261,7 +261,7 @@ def main():
 	generator = os.path.join('development', os.path.basename(__file__))
 
 	with open(yaml_output, 'w') as out:
-		with open(scenario_path, 'r') as f:
+		with open(scenario_path) as f:
 			english_scenario = f.readlines()
 		write_translated_yaml(english_scenario, out, metadata, generator)
 

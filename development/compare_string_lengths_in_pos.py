@@ -32,7 +32,7 @@ if len(sys.argv) < 2:
 
 filename = sys.argv[1]
 
-readfile = open(filename, "r")
+readfile = open(filename)
 
 i = 0
 translations = {}

@@ -295,5 +295,5 @@ class UhDbAccessor(DbReader):
 
 
 def read_savegame_template(db):
-	with open(PATHS.SAVEGAME_TEMPLATE, "r") as f:
+	with open(PATHS.SAVEGAME_TEMPLATE) as f:
 		db.execute_script(f.read())

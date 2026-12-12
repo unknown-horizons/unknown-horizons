@@ -108,7 +108,7 @@ class YamlCache:
 		@param filename: path to the file
 		@param game_data: Whether this file contains data like BUILDINGS.LUMBERJACK to resolve
 		"""
-		with open(filename, 'r', encoding="utf-8") as f:
+		with open(filename, encoding="utf-8") as f:
 			filedata = f.read()
 
 		# calc the hash
