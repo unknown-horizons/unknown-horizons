@@ -743,7 +743,7 @@ class ShipBuildingToolLogic:
 	def on_escape(self, session):
 		for selected in session.selected_instances:
 			selected.get_component(SelectableComponent).deselect()
-		session.selected_instances = set([self.ship])
+		session.selected_instances = {self.ship}
 		self.ship.get_component(SelectableComponent).select()
 		self.ship.get_component(SelectableComponent).show_menu()
 

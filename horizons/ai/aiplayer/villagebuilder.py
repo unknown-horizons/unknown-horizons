@@ -521,7 +521,7 @@ class VillageBuilder(AreaBuilder):
 			best_pos = None
 
 			for replaced_pos in possible_positions:
-				positions = get_centroid_distance_pairs(planned_tents, set([replaced_pos]))
+				positions = get_centroid_distance_pairs(planned_tents, {replaced_pos})
 				score = 0
 				in_range = 0
 				for distance_to_centroid, position in positions:
@@ -534,7 +534,7 @@ class VillageBuilder(AreaBuilder):
 					best_pos = replaced_pos
 
 			in_range = 0
-			positions = list(zip(*get_centroid_distance_pairs(planned_tents, set([best_pos]))))[1]
+			positions = list(zip(*get_centroid_distance_pairs(planned_tents, {best_pos})))[1]
 			for position in positions:
 				if in_range < capacity and distance_rect_rect_sq(best_pos, position) <= tent_range_sq:
 					planned_tents.remove(position)
@@ -634,7 +634,7 @@ class VillageBuilder(AreaBuilder):
 
 			block_list = [coords]
 			queue = deque()
-			explored = set([coords])
+			explored = {coords}
 			queue.append(coords)
 			while queue:
 				(x, y) = queue.popleft()
