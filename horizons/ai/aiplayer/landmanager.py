@@ -193,10 +193,7 @@ class LandManager(WorldObject):
 
 	def legal_for_production(self, rect):
 		"""Return a boolean showing whether every tile in the Rect is either in the production area or on the coast."""
-		for coords in rect.tuple_iter():
-			if coords in self.village:
-				return False
-		return True
+		return all(coords not in self.village for coords in rect.tuple_iter())
 
 	def _get_usability_map(self, extra_space):
 		"""

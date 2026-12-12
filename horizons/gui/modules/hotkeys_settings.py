@@ -173,10 +173,7 @@ class HotkeyConfiguration:
 	def key_is_set(self, key):
 		key_name = self.key_name(key)
 		custom_key_actions = horizons.globals.fife.get_hotkey_settings()
-		for k in custom_key_actions.values():
-			if key_name in k:
-				return True
-		return False
+		return any(key_name in k for k in custom_key_actions.values())
 
 	def get_current_bindings(self):
 		""" Returns a dict mapping action -> list of keys """

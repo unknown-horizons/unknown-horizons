@@ -411,10 +411,7 @@ class AtlasGenerator:
 		db = DbReader(':memory:')
 		with open(PATHS.ATLAS_DB_PATH) as f:
 			db.execute_script(f.read())
-		for db_row in db("SELECT atlas_path FROM atlas"):
-			if not os.path.exists(db_row[0]):
-				return False
-		return True
+		return all(os.path.exists(db_row[0]) for db_row in db("SELECT atlas_path FROM atlas"))
 
 	@classmethod
 	def load(cls, max_size):
