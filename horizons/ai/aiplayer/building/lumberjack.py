@@ -56,7 +56,7 @@ class LumberjackEvaluator(BuildingEvaluator):
 				coords = (x + dx, y + dy)
 				if coords not in coords_list:
 					result.add(coords)
-		cls.__template_outline = sorted(list(result))
+		cls.__template_outline = sorted(result)
 		cls.__radius_offsets = sorted(position.get_radius_coordinates(Entities.buildings[BUILDINGS.LUMBERJACK].radius))
 
 	@classmethod
