@@ -138,7 +138,7 @@ class Fleet(WorldObject):
 		return self._ships.keys()
 
 	def destroy(self):
-		for ship in self._ships.keys():
+		for ship in self._ships:
 			ship.remove_remove_listener(self._lost_ship)
 		if self.destroy_callback:
 			self.destroy_callback()
@@ -191,7 +191,7 @@ class Fleet(WorldObject):
 		"""
 		self.log.debug("Fleet %s reached the destination", self.worldid)
 		self.state = self.fleetStates.idle
-		for ship in self._ships.keys():
+		for ship in self._ships:
 			self._ships[ship] = self.shipStates.idle
 
 		if self.callback:
@@ -247,7 +247,7 @@ class Fleet(WorldObject):
 		self.callback = callback
 
 		# This is a good place to do something fancier later like preserving ship formation instead sailing to the same point
-		for ship in self._ships.keys():
+		for ship in self._ships:
 			self._move_ship(ship, destination, Callback(self._ship_reached, ship))
 
 	def size(self):
@@ -257,7 +257,7 @@ class Fleet(WorldObject):
 		if hasattr(self, '_ships'):
 			ships_str = "\n   " + "\n   ".join(["{} (fleet state:{})".format(
 				ship.get_component(NamedComponent).name,
-				self._ships[ship]) for ship in self._ships.keys()])
+				self._ships[ship]) for ship in self._ships])
 		else:
 			ships_str = 'N/A'
 		return "Fleet: {} , state: {}, ships:{}".format(

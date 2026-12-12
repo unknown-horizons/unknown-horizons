@@ -132,7 +132,7 @@ class Collector(Unit):
 		if current_callback is not None:
 			calls = Scheduler().get_classinst_calls(self, current_callback)
 			assert len(calls) == 1, 'Collector should have callback {} scheduled, but has {}'.format(
-			        current_callback, [str(i) for i in Scheduler().get_classinst_calls(self).keys()])
+			        current_callback, [str(i) for i in Scheduler().get_classinst_calls(self)])
 			remaining_ticks = max(list(calls.values())[0], 1) # save a number > 0
 
 		db("INSERT INTO collector(rowid, state, remaining_ticks, start_hidden) VALUES(?, ?, ?, ?)",

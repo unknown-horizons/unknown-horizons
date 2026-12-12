@@ -232,7 +232,7 @@ class SavegameManager:
 		db = DbReader(savegamefile)
 
 		try:
-			for key in metadata.keys():
+			for key in metadata:
 				result = db("SELECT `value` FROM `metadata` WHERE `name` = ?", key)
 				if result:
 					assert len(result) == 1
