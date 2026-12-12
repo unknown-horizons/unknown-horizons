@@ -54,9 +54,7 @@ class AbstractVillageBuilding(AbstractBuilding):
 				continue
 			not_serviced += 1
 
-		if not_serviced > 0 and not_serviced >= total * settlement_manager.owner.personality_manager.get('AbstractVillageBuilding').fraction_of_assigned_residences_built:
-			return True
-		return False
+		return not_serviced > 0 and not_serviced >= total * settlement_manager.owner.personality_manager.get('AbstractVillageBuilding').fraction_of_assigned_residences_built
 
 	def build(self, settlement_manager, resource_id):
 		village_builder = settlement_manager.village_builder

@@ -49,12 +49,7 @@ class Callback:
 
 	def __eq__(self, other):
 		try:
-			if other.callback == self.callback and \
-				 other.args == self.args and \
-				 other.kwargs == self.kwargs:
-				return True
-			else:
-				return False
+			return other.callback == self.callback and other.args == self.args and other.kwargs == self.kwargs
 		except AttributeError:
 			return False
 

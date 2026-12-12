@@ -87,10 +87,7 @@ class SavegameUpgrader:
 	@classmethod
 	def can_upgrade(cls, from_savegame_version):
 		"""Checks whether a savegame can be upgraded from the current version"""
-		if from_savegame_version >= VERSION.SAVEGAME_LEAST_UPGRADABLE_REVISION:
-			return True
-		else:
-			return False
+		return from_savegame_version >= VERSION.SAVEGAME_LEAST_UPGRADABLE_REVISION
 
 	def get_path(self):
 		"""Return the path to the up-to-date version of the saved game."""

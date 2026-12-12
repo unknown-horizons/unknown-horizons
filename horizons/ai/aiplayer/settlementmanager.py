@@ -270,9 +270,7 @@ class SettlementManager(WorldObject):
 		for building in residences:
 			if building.level >= TIER.SETTLERS:
 				settler_houses += 1
-		if settler_houses > len(residences) * self.personality.new_settlement_settler_ratio:
-			return True
-		return False
+		return settler_houses > len(residences) * self.personality.new_settlement_settler_ratio
 
 	def get_resource_production(self, resource_id):
 		"""Return the current production capacity (including import) per tick of the given resource."""
