@@ -63,11 +63,13 @@ def create_map():
 	return map_file
 
 
-def new_settlement(session, pos=Point(30, 20)):
+def new_settlement(session, pos=None):
 	"""
 	Creates a settlement at the given position. It returns the settlement and the island
 	where it was created on, to avoid making function-baed tests too verbose.
 	"""
+	if pos is None:
+		pos = Point(30, 20)
 	island = session.world.get_island(pos)
 	assert island, "No island found at {}".format(pos)
 	player = session.world.player
