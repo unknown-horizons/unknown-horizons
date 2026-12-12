@@ -41,7 +41,7 @@ class _ExtCallbackObject:
 		self.loops = loops
 
 	def __str__(self):
-		return "ExtSchedCb(%s on %s)" % (self.callback, self.class_instance)
+		return f"ExtSchedCb({self.callback} on {self.class_instance})"
 
 	def __lt__(self, other):
 		# make sure that there is always some ordering
