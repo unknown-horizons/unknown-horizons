@@ -42,7 +42,7 @@ _KEY_NAME_ALIASES = {
 }
 
 
-class KeyConfig(object, metaclass=Singleton):
+class KeyConfig(metaclass=Singleton):
 	"""Class for storing key bindings.
 	The central function is translate().
 	"""

@@ -29,7 +29,7 @@ from horizons.util.python.singleton import Singleton
 BusCallback = Callable[[Any], None]
 
 
-class MessageBus(object, metaclass=Singleton):
+class MessageBus(metaclass=Singleton):
 	"""The MessageBus class is used to send Message instances from a sender to
 	one or multiple recipients."""
 

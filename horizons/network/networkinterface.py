@@ -58,7 +58,7 @@ class ClientData:
 			self.id = client_id.hex
 
 
-class NetworkInterface(object, metaclass=ManualConstructionSingleton):
+class NetworkInterface(metaclass=ManualConstructionSingleton):
 	"""Interface for low level networking"""
 
 	log = logging.getLogger("network")
