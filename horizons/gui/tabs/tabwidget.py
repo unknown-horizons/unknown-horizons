@@ -48,7 +48,7 @@ class TabWidget:
 		super().__init__() #TODO: check if this call is needed
 		self.name = name
 		self.ingame_gui = ingame_gui
-		self._tabs = [] if not tabs else tabs
+		self._tabs = tabs if tabs else []
 		self.current_tab = self._tabs[0] # Start with the first tab
 		self.current_tab.ensure_loaded() # loading current_tab widget
 		self.widget = load_uh_widget("tab_base.xml")
