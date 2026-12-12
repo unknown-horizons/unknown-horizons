@@ -382,7 +382,7 @@ class Session(LivingObject):
 
 	def remove_selected(self):
 		self.log.debug('Removing %s', self.selected_instances)
-		for instance in [inst for inst in self.selected_instances]:
+		for instance in list(self.selected_instances):
 			if instance.is_building:
 				if instance.tearable and instance.owner is self.world.player:
 					self.log.debug('Attempting to remove building %s', instance)

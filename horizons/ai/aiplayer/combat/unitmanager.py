@@ -64,7 +64,7 @@ class UnitManager:
 			not_in_fleet=self._ship_not_in_fleet, working=self._is_worker, pirate=self._is_pirate, fighting=self._is_fighter)
 
 	def get_ships(self, filtering_rules=None):
-		ships = [ship for ship in self.owner.ships]
+		ships = list(self.owner.ships)
 		if filtering_rules:
 			ships = self.filter_ships(ships, filtering_rules)
 		return ships

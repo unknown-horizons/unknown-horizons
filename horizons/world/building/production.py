@@ -46,7 +46,7 @@ class PastryShop(ProductionBuilding):
 		reach = RadiusRect(self.position, self.radius)
 		resources = self.get_consumed_resources(include_inactive=True)
 		providers = self.island.get_providers_in_range(reach, reslist=resources)
-		return [provider for provider in providers]
+		return list(providers)
 
 
 class Farm(ProductionBuilding):

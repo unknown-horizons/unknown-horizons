@@ -84,7 +84,7 @@ class TearingTool(NavigationTool):
 			if self.coords is None:
 				self.coords = coords
 			self._mark(self.coords, coords)
-			selection_list_copy = [building for building in self.selected]
+			selection_list_copy = list(self.selected)
 			if self.selected:
 				for building in selection_list_copy:
 					self.session.view.renderer['InstanceRenderer'].removeColored(building._instance)
