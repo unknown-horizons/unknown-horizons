@@ -27,7 +27,7 @@ but rather a generic enhancement of the programming language.
 import collections
 from typing import Any
 
-from .decorators import *
+from .decorators import *  # noqa: F403  # re-export facade for horizons.util.python
 
 
 class Const:
