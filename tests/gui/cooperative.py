@@ -74,7 +74,7 @@ def schedule():
 	global _current
 
 	if not _current.dead:
-		_scheduled.append((_current, tuple(), {}))
+		_scheduled.append((_current, (), {}))
 	else:
 		[l(_current) for l in _current.links]
 

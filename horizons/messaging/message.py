@@ -33,7 +33,7 @@ class Message:
 	additional expected arguments are defined on the class-level attribute `arguments`,
 	these will be stored on the instance.
 	"""
-	arguments = tuple() # type: tuple[str, ...]
+	arguments = () # type: tuple[str, ...]
 	bus = MessageBus
 
 	def __init__(self, sender, *args):
