@@ -163,7 +163,7 @@ class Server:
 				continue
 			try:
 				self.i18n[lang] = gettext.translation(domain, dir, [lang])
-			except IOError:
+			except OSError:
 				pass
 
 	@staticmethod
@@ -184,7 +184,7 @@ class Server:
 		try:
 			with open(self.statistic['file'], 'w') as f:
 				print_statistic(self.players.values(), self.games, f)
-		except IOError as e:
+		except OSError as e:
 			logging.error("[STATISTIC] Unable to open statistic file: {}".format(e))
 
 		self.statistic['timestamp'] = self.statistic['interval']
@@ -196,7 +196,7 @@ class Server:
 		logging.info("Starting up server on {0!s}:{1:d}".format(self.hostname, self.port))
 		try:
 			self.host = enet.Host(enet.Address(self.hostname, self.port), MAX_PEERS, 0, 0, 0)
-		except (IOError, MemoryError) as e:
+		except (OSError, MemoryError) as e:
 			# these exceptions do not provide any information.
 			raise network.NetworkException("Unable to create network structure: {0!s}".format(e))
 
@@ -253,7 +253,7 @@ class Server:
 				peer.disconnect_later()
 			else:
 				peer.disconnect()
-		except IOError:
+		except OSError:
 			peer.reset()
 
 	def error(self, player: Player, message: Text, _type=ErrorType.NotSet):

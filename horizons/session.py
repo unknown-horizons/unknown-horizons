@@ -411,7 +411,7 @@ class Session(LivingObject):
 			self.savecounter += 1
 
 			db = DbReader(savegame)
-		except IOError as e: # usually invalid filename
+		except OSError as e: # usually invalid filename
 			headline = T("Failed to create savegame file")
 			descr = T("There has been an error while creating your savegame file.")
 			advice = T("This usually means that the savegame name contains unsupported special characters.")

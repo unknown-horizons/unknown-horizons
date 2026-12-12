@@ -88,7 +88,7 @@ def setup_paths():
 def setup_gettext(scenario, language):
 	try:
 		translation = gettext.translation(scenario, MO_OUTPUT, [language])
-	except IOError:
+	except OSError:
 		# IOError: [Errno 2] No translation file found for domain
 		print('No compiled translation for domain `{}` and language `{}` in `{}`. '
 		      'Exiting.'.format(scenario, language, MO_OUTPUT))

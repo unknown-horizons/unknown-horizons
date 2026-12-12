@@ -84,7 +84,7 @@ def load_uh_widget(filename, style=None, center_widget=False):
 	# load widget
 	try:
 		widget = loadXML(BytesIO(get_widget_xml(filename)))
-	except (IOError, ValueError) as error:
+	except (OSError, ValueError) as error:
 		log = logging.getLogger('gui')
 		log.error('PLEASE REPORT: invalid path %s in translation!\n> %s', filename, error)
 		raise
