@@ -393,9 +393,9 @@ class VillageBuilder(AreaBuilder):
 
 		for coords, purpose in sorted(section_plan.items()):
 			if purpose == BUILDING_PURPOSE.MAIN_SQUARE:
-				for coords in self._get_position(coords, BUILDINGS.MAIN_SQUARE).tuple_iter():
-					distance[coords] = 0
-					queue.append(coords)
+				for position in self._get_position(coords, BUILDINGS.MAIN_SQUARE).tuple_iter():
+					distance[position] = 0
+					queue.append(position)
 
 		while queue:
 			(x, y) = queue.popleft()
