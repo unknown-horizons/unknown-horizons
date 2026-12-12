@@ -22,7 +22,6 @@
 import itertools
 import math
 from math import cos, sin
-from typing import List
 
 from fife import fife
 
@@ -130,7 +129,7 @@ class Minimap:
 	__minimap_id_counter = itertools.count()
 	__ship_route_counter = itertools.count()
 	# all active instances
-	_instances = [] # type: List[Minimap]
+	_instances = [] # type: list[Minimap]
 
 	_dummy_fife_point = fife.Point(0, 0) # use when you quickly need a temporary point
 
@@ -585,7 +584,7 @@ class Minimap:
 		# draw settlement warehouses if something has changed
 		settlements = self.world.settlements
 		# save only worldids as to not introduce actual coupling
-		cur_settlements = set(i.worldid for i in settlements)
+		cur_settlements = {i.worldid for i in settlements}
 		if force or \
 		   (not hasattr(self, "_last_settlements") or cur_settlements != self._last_settlements):
 			# update necessary

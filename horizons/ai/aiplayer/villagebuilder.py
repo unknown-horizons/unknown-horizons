@@ -167,14 +167,14 @@ class VillageBuilder(AreaBuilder):
 		"""
 
 		self.plan = {}
-		ys = set(list(zip(*self.land_manager.village.keys()))[1])
+		ys = set(list(zip(*self.land_manager.village.keys(), strict=True))[1])
 		for road_x in vertical_roads:
 			for road_y in ys:
 				coords = (road_x, road_y)
 				if self.land_manager.coords_usable(coords):
 					self.plan[coords] = (BUILDING_PURPOSE.ROAD, (0, None))
 
-		xs = set(list(zip(*self.land_manager.village.keys()))[0])
+		xs = set(list(zip(*self.land_manager.village.keys(), strict=True))[0])
 		for road_y in horizontal_roads:
 			for road_x in xs:
 				coords = (road_x, road_y)
@@ -270,13 +270,13 @@ class VillageBuilder(AreaBuilder):
 		road_connections = [(-1, 0), (-1, 1), (0, -1), (0, 2), (1, -1), (1, 2), (2, 0), (2, 1)]
 		tent_radius_sq = Entities.buildings[BUILDINGS.RESIDENTIAL].radius ** 2
 
-		xs = set(x for (x, _) in section_coords_set)
+		xs = {x for (x, _) in section_coords_set}
 		for x in vertical_roads:
 			if x - 1 in xs or x + 1 in xs:
 				xs.add(x)
 		xs = sorted(xs)
 
-		ys = set(y for (_, y) in section_coords_set)
+		ys = {y for (_, y) in section_coords_set}
 		for y in horizontal_roads:
 			if y - 1 in ys or y + 1 in ys:
 				ys.add(y)
@@ -393,9 +393,9 @@ class VillageBuilder(AreaBuilder):
 
 		for coords, purpose in sorted(section_plan.items()):
 			if purpose == BUILDING_PURPOSE.MAIN_SQUARE:
-				for coords in self._get_position(coords, BUILDINGS.MAIN_SQUARE).tuple_iter():
-					distance[coords] = 0
-					queue.append(coords)
+				for position in self._get_position(coords, BUILDINGS.MAIN_SQUARE).tuple_iter():
+					distance[position] = 0
+					queue.append(position)
 
 		while queue:
 			(x, y) = queue.popleft()
@@ -521,7 +521,7 @@ class VillageBuilder(AreaBuilder):
 			best_pos = None
 
 			for replaced_pos in possible_positions:
-				positions = get_centroid_distance_pairs(planned_tents, set([replaced_pos]))
+				positions = get_centroid_distance_pairs(planned_tents, {replaced_pos})
 				score = 0
 				in_range = 0
 				for distance_to_centroid, position in positions:
@@ -534,7 +534,7 @@ class VillageBuilder(AreaBuilder):
 					best_pos = replaced_pos
 
 			in_range = 0
-			positions = list(zip(*get_centroid_distance_pairs(planned_tents, set([best_pos]))))[1]
+			positions = list(zip(*get_centroid_distance_pairs(planned_tents, {best_pos}), strict=True))[1]
 			for position in positions:
 				if in_range < capacity and distance_rect_rect_sq(best_pos, position) <= tent_range_sq:
 					planned_tents.remove(position)
@@ -634,7 +634,7 @@ class VillageBuilder(AreaBuilder):
 
 			block_list = [coords]
 			queue = deque()
-			explored = set([coords])
+			explored = {coords}
 			queue.append(coords)
 			while queue:
 				(x, y) = queue.popleft()
@@ -662,7 +662,7 @@ class VillageBuilder(AreaBuilder):
 		# form the sorted tent queue
 		result = defaultdict(lambda: None)
 		if block_distances:
-			for block in list(zip(*sorted(block_distances)))[1]:
+			for block in list(zip(*sorted(block_distances), strict=True))[1]:
 				for coords in sorted(block):
 					result[coords] = len(self.tent_queue)
 					self.tent_queue.append(coords)
@@ -677,7 +677,7 @@ class VillageBuilder(AreaBuilder):
 				if object is None or object.id != BUILDINGS.RESIDENTIAL or removal_location == coords:
 					queue.append((seq_no, coords))
 		if queue:
-			self.tent_queue = deque(list(zip(*sorted(queue)))[1])
+			self.tent_queue = deque(list(zip(*sorted(queue), strict=True))[1])
 		else:
 			self.tent_queue = deque()
 

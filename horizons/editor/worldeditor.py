@@ -56,10 +56,10 @@ class WorldEditor:
 			RemoveUnit(ship).execute(self.session)
 
 	def _center_view(self):
-		min_x = min(list(zip(*self.world.full_map.keys()))[0])
-		max_x = max(list(zip(*self.world.full_map.keys()))[0])
-		min_y = min(list(zip(*self.world.full_map.keys()))[1])
-		max_y = max(list(zip(*self.world.full_map.keys()))[1])
+		min_x = min(list(zip(*self.world.full_map.keys(), strict=True))[0])
+		max_x = max(list(zip(*self.world.full_map.keys(), strict=True))[0])
+		min_y = min(list(zip(*self.world.full_map.keys(), strict=True))[1])
+		max_y = max(list(zip(*self.world.full_map.keys(), strict=True))[1])
 		self.session.view.center((min_x + max_x) // 2, (min_y + max_y) // 2)
 
 	def _iter_islands(self):

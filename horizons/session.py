@@ -382,7 +382,7 @@ class Session(LivingObject):
 
 	def remove_selected(self):
 		self.log.debug('Removing %s', self.selected_instances)
-		for instance in [inst for inst in self.selected_instances]:
+		for instance in list(self.selected_instances):
 			if instance.is_building:
 				if instance.tearable and instance.owner is self.world.player:
 					self.log.debug('Attempting to remove building %s', instance)
@@ -411,7 +411,7 @@ class Session(LivingObject):
 			self.savecounter += 1
 
 			db = DbReader(savegame)
-		except IOError as e: # usually invalid filename
+		except OSError as e: # usually invalid filename
 			headline = T("Failed to create savegame file")
 			descr = T("There has been an error while creating your savegame file.")
 			advice = T("This usually means that the savegame name contains unsupported special characters.")

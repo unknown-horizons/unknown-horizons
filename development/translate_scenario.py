@@ -88,7 +88,7 @@ def setup_paths():
 def setup_gettext(scenario, language):
 	try:
 		translation = gettext.translation(scenario, MO_OUTPUT, [language])
-	except IOError:
+	except OSError:
 		# IOError: [Errno 2] No translation file found for domain
 		print('No compiled translation for domain `{}` and language `{}` in `{}`. '
 		      'Exiting.'.format(scenario, language, MO_OUTPUT))
@@ -261,7 +261,7 @@ def main():
 	generator = os.path.join('development', os.path.basename(__file__))
 
 	with open(yaml_output, 'w') as out:
-		with open(scenario_path, 'r') as f:
+		with open(scenario_path) as f:
 			english_scenario = f.readlines()
 		write_translated_yaml(english_scenario, out, metadata, generator)
 

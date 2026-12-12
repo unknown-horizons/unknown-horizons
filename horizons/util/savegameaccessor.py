@@ -189,8 +189,6 @@ class SavegameAccessor(DbReader):
 			else:
 				self._production_lines_by_owner[owner].append(line)
 
-			self._production_lines_by_owner[owner].append
-
 		self._production_state_history = defaultdict(deque)
 		for object_id, production_id, tick, state in self("SELECT object_id, production, tick, state FROM production_state_history ORDER BY object_id, production, tick"):
 			self._production_state_history[int(object_id), int(production_id)].append((tick, state))

@@ -20,7 +20,7 @@
 # ###################################################
 
 import logging
-from typing import Dict, Sequence
+from collections.abc import Sequence
 
 from fife import fife
 
@@ -36,7 +36,7 @@ class UnitClass(IngameType):
 	basepackage = 'horizons.world.units.'
 	classstring = 'Unit[{id}]'
 
-	_action_load_callbacks = {} # type: Dict[str, Dict[str, Sequence[Callback]]]
+	_action_load_callbacks = {} # type: dict[str, dict[str, Sequence[Callback]]]
 
 	def __init__(self, id, yaml_data):
 		"""

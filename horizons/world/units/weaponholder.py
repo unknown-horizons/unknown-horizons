@@ -311,7 +311,7 @@ class WeaponHolder:
 		"""
 		Returns True if the WeaponHolder is trying to attack a target
 		"""
-		return True if self._target else False
+		return bool(self._target)
 
 	def remove_target(self):
 		"""

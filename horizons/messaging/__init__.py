@@ -19,4 +19,4 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.messaging.message import *
+from horizons.messaging.message import *  # noqa: F403  # re-export facade for the messaging API

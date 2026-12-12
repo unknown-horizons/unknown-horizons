@@ -140,6 +140,6 @@ class GeneralLoader:
 		"""Returns directories that are important for loading action sets.
 		Discards everything else that we found living there in the past.
 		"""
-		junk = set(('.DS_Store', ))
+		junk = {'.DS_Store', }
 		return [d for d in sorted(os.listdir(directory))
 		          if d not in junk]

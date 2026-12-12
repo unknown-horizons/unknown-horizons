@@ -22,7 +22,7 @@
 import logging
 import random
 import weakref
-from typing import TYPE_CHECKING, List
+from typing import TYPE_CHECKING
 
 from fife import fife
 
@@ -99,7 +99,7 @@ class BuildingTool(NavigationTool):
 	nearby_objects_radius = 4
 
 	# archive the last roads built, for possible user notification
-	_last_road_built = [] # type: List[int]
+	_last_road_built = [] # type: list[int]
 
 	send_hover_instances_update = False
 
@@ -224,10 +224,10 @@ class BuildingTool(NavigationTool):
 		# remove references to this object
 		self._related_buildings.discard(message.sender)
 		self._transparencified_instances = \
-		  set(i for i in self._transparencified_instances if
-		      i() is not None and int(i().getName()) != message.worldid)
+		  {i for i in self._transparencified_instances if
+		      i() is not None and int(i().getName()) != message.worldid}
 		check_building = lambda b: b.worldid != message.worldid
-		self._highlighted_buildings = set(tup for tup in self._highlighted_buildings if check_building(tup[0]))
+		self._highlighted_buildings = {tup for tup in self._highlighted_buildings if check_building(tup[0])}
 		self._related_buildings = set(filter(check_building, self._related_buildings))
 
 	def load_gui(self):
@@ -468,7 +468,7 @@ class BuildingTool(NavigationTool):
 				self.renderer.addColored(inst, *self.selectable_comp.selection_color)
 			self.renderer.removeOutlined(inst)
 			modified_tiles.extend(
-			  (self.session.world.get_tile(point) for point in building.position)
+			  self.session.world.get_tile(point) for point in building.position
 			)
 		self._highlighted_buildings.clear()
 		self.highlight_buildable(modified_tiles)
@@ -543,7 +543,7 @@ class BuildingTool(NavigationTool):
 
 			# check how to continue: either build again or escape
 			shift = evt.isShiftPressed() or horizons.globals.fife.get_uh_setting('UninterruptedBuilding')
-			if ((shift and not self._class.id == BUILDINGS.WAREHOUSE)
+			if ((shift and self._class.id != BUILDINGS.WAREHOUSE)
 			    or not found_buildable
 			    or self._class.class_package == 'path'):
 				# build once more
@@ -743,7 +743,7 @@ class ShipBuildingToolLogic:
 	def on_escape(self, session):
 		for selected in session.selected_instances:
 			selected.get_component(SelectableComponent).deselect()
-		session.selected_instances = set([self.ship])
+		session.selected_instances = {self.ship}
 		self.ship.get_component(SelectableComponent).select()
 		self.ship.get_component(SelectableComponent).show_menu()
 

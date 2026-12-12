@@ -19,7 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Callable, Dict
+from collections.abc import Callable
 
 
 class Registry:
@@ -43,7 +43,7 @@ class Registry:
 	See the Scenario system or the unit tests for further usage examples.
 	"""
 	def __init__(self):
-		self.registry = {} # type: Dict[str, Callable]
+		self.registry = {} # type: dict[str, Callable]
 
 	def register(self, **kwargs):
 		"""Returns a decorator to register functions, all arguments are passed through

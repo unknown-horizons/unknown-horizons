@@ -66,8 +66,8 @@ ExtScheduler.create_instance(Dummy()) # sometimes needed by entities in subseque
 Entities.load_buildings(db, load_now=True)
 Entities.load_units(load_now=True)
 
-building_name_mapping = dict((b.id, b.name) for b in Entities.buildings.values())
-unit_name_mapping = dict((u.id, u.name) for u in Entities.units.values())
+building_name_mapping = {b.id: b.name for b in Entities.buildings.values()}
+unit_name_mapping = {u.id: u.name for u in Entities.units.values()}
 
 
 def get_obj_name(obj):
@@ -266,7 +266,7 @@ def print_names():
 		sql = "SELECT name FROM {}names WHERE for_{} = 1".format(table, type)
 		names = db(sql)
 		text += '\n' + "{} {} names[list]\n".format(type, table)
-		for name in map(lambda x: x[0], names):
+		for name in (x[0] for x in names):
 			text += '[*] {}\n'.format(name)
 		text += '[/list]' + '\n'
 	print(text)
@@ -281,7 +281,7 @@ def print_settler_needs():
 		level = line_data.get("level", [-1])
 		for l in level:
 			per_level[l].extend([res for (res, num) in line_data['consumes']])
-	data = dict((k, sorted(db.get_res_name(i) for i in v)) for k, v in per_level.items())
+	data = {k: sorted(db.get_res_name(i) for i in v) for k, v in per_level.items()}
 	print("Needed resources per tier")
 	pprint.pprint(data)
 	print('\nChanges per level:')

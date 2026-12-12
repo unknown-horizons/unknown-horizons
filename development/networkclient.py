@@ -133,7 +133,7 @@ def onleave(*args):
 
 def onchat(*args):
 	global client
-	client.chat(u' '.join(args))
+	client.chat(' '.join(args))
 
 
 def cb_onchat(game, player, msg):
@@ -171,8 +171,8 @@ def cb_ongamedata(data):
 
 def onauto(*args):
 	global client
-	mapname = u"autocreated"
-	gamename = u"mygame"
+	mapname = "autocreated"
+	gamename = "mygame"
 	maxplayers = 4
 	if len(args) >= 1:
 		mapname = str(args[0])
@@ -200,7 +200,7 @@ def ongamedata(*args):
 	if client.mode is not ClientMode.Game:
 		print("[ERROR] Client not in game mode")
 		return
-	client.send(u' '.join(args))
+	client.send(' '.join(args))
 
 
 def onname(*args):
@@ -284,8 +284,8 @@ logging.getLogger().addHandler(logging.StreamHandler(sys.stderr))
 logging.getLogger("network").setLevel(logging.DEBUG)
 
 client = None
-version = u"0.512a"
-name = u"client-{}".format(os.getpid())
+version = "0.512a"
+name = "client-{}".format(os.getpid())
 onname()
 client = Client(name, version, [host, port], None)
 client.register_callback("lobbygame_chat", cb_onchat)

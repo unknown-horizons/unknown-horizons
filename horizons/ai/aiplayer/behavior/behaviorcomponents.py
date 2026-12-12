@@ -382,9 +382,7 @@ class BehaviorAggressive(BehaviorComponent):
 	def _certainty_neutral_player(self, **environment):
 		idle_ships = environment['idle_ships']
 
-		if len(idle_ships) >= self.minimal_fleet_size:
-			return self.default_certainty
-		elif self.owner.count_buildings(BUILDINGS.BOAT_BUILDER):
+		if len(idle_ships) >= self.minimal_fleet_size or self.owner.count_buildings(BUILDINGS.BOAT_BUILDER):
 			return self.default_certainty
 		else:
 			return 0.0
@@ -569,7 +567,7 @@ class BehaviorDiplomatic(BehaviorComponent):
 		"""
 		Choose random action from tuple of (name, value)
 		"""
-		total_probability = sum((item[1] for item in tuple))
+		total_probability = sum(item[1] for item in tuple)
 		random_value = self.session.random.random() * total_probability
 		counter = 0.0
 		for item in tuple:
@@ -592,7 +590,7 @@ class BehaviorDiplomatic(BehaviorComponent):
 			neutral_params = parameters['neutral']
 			possible_actions.append((self.actions.neutral, self.get_neutral_function(**neutral_params)(relationship_score), ))
 
-		max_probability = max((item[1] for item in possible_actions))
+		max_probability = max(item[1] for item in possible_actions)
 		random_value = self.session.random.random() * self.upper_boundary
 		if random_value < max_probability: #do something
 			return self._choose_random_from_tuple(possible_actions)

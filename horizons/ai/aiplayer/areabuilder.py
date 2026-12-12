@@ -72,7 +72,7 @@ class AreaBuilder(WorldObject):
 	def iter_possible_road_coords(self, rect, blocked_rect):
 		"""Iterate over the possible road tiles that share a side with
 		the given Rect and are not in the blocked Rect."""
-		blocked_coords_set = {coords for coords in blocked_rect.tuple_iter()}
+		blocked_coords_set = set(blocked_rect.tuple_iter())
 		for tile in self.iter_neighbor_tiles(rect):
 			if tile is None:
 				continue
@@ -91,7 +91,7 @@ class AreaBuilder(WorldObject):
 		"""
 
 		moves = [(-1, 0), (0, -1), (0, 1), (1, 0)]
-		queue = deque([item for item in distance.items()])
+		queue = deque(list(distance.items()))
 
 		while queue:
 			(coords, dist) = queue.popleft()
@@ -176,7 +176,7 @@ class AreaBuilder(WorldObject):
 			if not self.settlement_manager.production_builder.road_connectivity_cache.is_connection_possible(collector_coords, destination_coords):
 				return None
 
-		blocked_coords = {coords for coords in builder.position.tuple_iter()}.union(self.land_manager.coastline)
+		blocked_coords = set(builder.position.tuple_iter()).union(self.land_manager.coastline)
 		beacon = Rect.init_from_borders(loading_area.left - 1, loading_area.top - 1,
 		                                loading_area.right + 1, loading_area.bottom + 1)
 

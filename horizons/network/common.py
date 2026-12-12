@@ -49,7 +49,7 @@ class Address:
 		return NotImplemented
 
 	def __ne__(self, other):
-		if isinstance(other, Address) or isinstance(other, enet.Address):
+		if isinstance(other, (Address, enet.Address)):
 			return not self.__eq__(other)
 		return NotImplemented
 
@@ -95,7 +95,7 @@ class Player:
 			}
 
 	def __hash__(self):
-		return hash((self.address))
+		return hash(self.address)
 
 	def __eq__(self, other):
 		if not isinstance(other, Player):
@@ -119,8 +119,7 @@ class Player:
 
 	def join(self, game, packet):
 		""" assigns player data sent by create/join-command to the player """
-		assert (isinstance(packet, packets.client.cmd_creategame)
-		        or isinstance(packet, packets.client.cmd_joingame))
+		assert (isinstance(packet, (packets.client.cmd_creategame, packets.client.cmd_joingame)))
 		self.game = game
 		self.version = packet.clientversion
 		self.name = packet.playername
@@ -212,7 +211,7 @@ class Game:
 		player.game = None
 		return player
 
-	def find_player_by_sid(self, sid: str) -> Optional[Player]:
+	def find_player_by_sid(self, sid: str) -> Player | None:
 		for player in self.players:
 			if player.sid == sid:
 				return player

@@ -21,7 +21,6 @@
 
 import logging
 import weakref
-from typing import List, Tuple
 
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.pathfinding.pathfinding import FindPath
@@ -55,7 +54,7 @@ class AbstractPather:
 		self.destination_in_building = False
 		self.source_in_building = False
 
-		self.path = None # type: List[Tuple[int, int]]
+		self.path = None # type: list[tuple[int, int]]
 		self.cur = None # type: int
 
 	@property

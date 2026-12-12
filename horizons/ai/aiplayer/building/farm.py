@@ -20,7 +20,6 @@
 # ###################################################
 
 from collections import defaultdict
-from typing import Dict, List, Tuple
 
 from horizons.ai.aiplayer.basicbuilder import BasicBuilder
 from horizons.ai.aiplayer.building import AbstractBuilding
@@ -215,7 +214,7 @@ class AbstractFarm(AbstractBuilding):
 					options.append(evaluator)
 		return options
 
-	__cache = {} # type: Dict[int, Tuple[Tuple[int, int], FarmOptionCache]]
+	__cache = {} # type: dict[int, tuple[tuple[int, int], FarmOptionCache]]
 
 	def _get_option_cache(self, settlement_manager):
 		production_builder = settlement_manager.production_builder
@@ -244,7 +243,7 @@ class AbstractFarm(AbstractBuilding):
 class FarmEvaluator(BuildingEvaluator):
 	__field_pos_offsets = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
 	__moves = [(-1, 0), (0, -1), (0, 1), (1, 0)]
-	__field_offsets = None # type: List[Tuple[int, int]]
+	__field_offsets = None # type: list[tuple[int, int]]
 
 	__slots__ = ('farm_plan', 'field_purpose')
 

@@ -22,7 +22,7 @@
 import gettext
 import logging
 import uuid
-from typing import Dict, List, Optional, Text
+from typing import Optional, Text
 
 from horizons import network
 from horizons.i18n import find_available_languages
@@ -148,9 +148,9 @@ class Server:
 		for event_name, callback in callbacks.items():
 			self.events.subscribe(event_name, callback)
 
-		self.games = [] # type: List[Game]
-		self.players = {} # type: Dict[bytes, Player]
-		self.i18n = {} # type: Dict[str, gettext.GNUTranslations]
+		self.games = [] # type: list[Game]
+		self.players = {} # type: dict[bytes, Player]
+		self.i18n = {} # type: dict[str, gettext.GNUTranslations]
 		self.setup_i18n()
 
 	def setup_i18n(self):
@@ -163,7 +163,7 @@ class Server:
 				continue
 			try:
 				self.i18n[lang] = gettext.translation(domain, dir, [lang])
-			except IOError:
+			except OSError:
 				pass
 
 	@staticmethod
@@ -184,7 +184,7 @@ class Server:
 		try:
 			with open(self.statistic['file'], 'w') as f:
 				print_statistic(self.players.values(), self.games, f)
-		except IOError as e:
+		except OSError as e:
 			logging.error("[STATISTIC] Unable to open statistic file: {}".format(e))
 
 		self.statistic['timestamp'] = self.statistic['interval']
@@ -196,9 +196,9 @@ class Server:
 		logging.info("Starting up server on {0!s}:{1:d}".format(self.hostname, self.port))
 		try:
 			self.host = enet.Host(enet.Address(self.hostname, self.port), MAX_PEERS, 0, 0, 0)
-		except (IOError, MemoryError) as e:
+		except (OSError, MemoryError) as e:
 			# these exceptions do not provide any information.
-			raise network.NetworkException("Unable to create network structure: {0!s}".format((e)))
+			raise network.NetworkException("Unable to create network structure: {0!s}".format(e))
 
 		logging.debug("Entering the main loop...")
 		while True:
@@ -253,28 +253,28 @@ class Server:
 				peer.disconnect_later()
 			else:
 				peer.disconnect()
-		except IOError:
+		except OSError:
 			peer.reset()
 
-	def error(self, player: Player, message: Text, _type=ErrorType.NotSet):
+	def error(self, player: Player, message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a player.
 		"""
 		self._error(player.peer, player.gettext(message), _type)
 
-	def _error(self, peer: 'enet.Peer', message: Text, _type=ErrorType.NotSet):
+	def _error(self, peer: 'enet.Peer', message: str, _type=ErrorType.NotSet):
 		"""
 		Send an error message to a client.
 		"""
 		self.send(peer, packets.cmd_error(message, _type))
 
-	def fatal_error(self, player: Player, message: Text):
+	def fatal_error(self, player: Player, message: str):
 		"""
 		Send an error message to a player and disconnect.
 		"""
 		self._fatal_error(player.peer, player.gettext(message))
 
-	def _fatal_error(self, peer: 'enet.Peer', message: Text):
+	def _fatal_error(self, peer: 'enet.Peer', message: str):
 		"""
 		Send an error message to a client and disconnect.
 		"""
@@ -661,7 +661,7 @@ class Server:
 			if _player.sid == packet.psid:
 				self.send(_player.peer, packets.server.savegame_data(packet.data, player.sid, game.mapname))
 
-	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Optional[Game]:
+	def _find_game_from_uuid(self, uuid: str, client_version: str) -> Game | None:
 		"""
 		Returns a game with a given uuid.
 		"""

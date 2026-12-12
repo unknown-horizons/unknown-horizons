@@ -22,7 +22,6 @@
 import logging
 import math
 import operator
-from typing import Dict
 
 from horizons.ai.aiplayer.constants import BUILD_RESULT
 from horizons.constants import GAME_SPEED, RES
@@ -56,8 +55,8 @@ class AbstractBuilding:
 			self.__init_production_lines()
 
 	__loaded = False
-	buildings = {} # type: Dict[int, AbstractBuilding]
-	_available_buildings = {} # type: Dict[int, AbstractBuilding]
+	buildings = {} # type: dict[int, AbstractBuilding]
+	_available_buildings = {} # type: dict[int, AbstractBuilding]
 
 	def __init_production_lines(self):
 		production_lines = self._get_producer_building().get_component_template(Producer)['productionlines']

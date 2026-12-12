@@ -66,7 +66,7 @@ def generate_atlases():
 		window.deiconify()
 		window.attributes("-topmost", 0)
 		while process.poll() is None:
-			if not window.state() == "iconic":
+			if window.state() != "iconic":
 				window.update()
 			time.sleep(0.1)
 		window.destroy()

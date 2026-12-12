@@ -86,11 +86,13 @@ class SPTestSession(SPSession):
 		"""
 		# SavegameManager._write_screenshot tries to create a screenshot and breaks when
 		# accessing fife properties
-		with mock.patch('horizons.session.SavegameManager._write_screenshot'):
+		with (
+			mock.patch('horizons.session.SavegameManager._write_screenshot'),
+			_dbreader_convert_dummy_objects(),
+		):
 			# We need to convert Dummy() objects to a sensible value that can be stored
 			# in the database
-			with _dbreader_convert_dummy_objects():
-				return super().save(*args, **kwargs)
+			return super().save(*args, **kwargs)
 
 	def load(self, savegame, players, is_ai_test, is_map):
 		# keep a reference on the savegame, so we can cleanup in `end`

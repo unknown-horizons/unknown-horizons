@@ -181,11 +181,11 @@ class ResourceHandler(ResourceTransferHandler):
 		if res not in self.provided_resources:
 			return 0 # we don't provide this, and give nothing away because we need it ourselves.
 		else:
-			amount_from_collectors = sum((entry.amount
+			amount_from_collectors = sum(entry.amount
 			                              for c in self.__incoming_collectors
 			                              for entry in c.job.reslist
 			                              if c is not collector and
-			                              entry.res == res))
+			                              entry.res == res)
 			amount = self.get_component(StorageComponent).inventory[res] - amount_from_collectors
 			# the user can take away res, even if a collector registered for them
 			# if this happens, a negative number would be returned. Use 0 instead.

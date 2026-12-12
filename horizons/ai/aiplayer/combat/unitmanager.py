@@ -64,7 +64,7 @@ class UnitManager:
 			not_in_fleet=self._ship_not_in_fleet, working=self._is_worker, pirate=self._is_pirate, fighting=self._is_fighter)
 
 	def get_ships(self, filtering_rules=None):
-		ships = [ship for ship in self.owner.ships]
+		ships = list(self.owner.ships)
 		if filtering_rules:
 			ships = self.filter_ships(ships, filtering_rules)
 		return ships
@@ -180,7 +180,7 @@ class UnitManager:
 		"""
 		if not isinstance(rules, collections.abc.Iterable):
 			rules = (rules,)
-		return [ship for ship in ships if all((rule(ship) for rule in rules))]
+		return [ship for ship in ships if all(rule(ship) for rule in rules)]
 
 	@classmethod
 	def get_lowest_hp_ship(cls, ship_group):
@@ -228,8 +228,8 @@ class UnitManager:
 		# dps_multiplier - 4vs2 ships equal 2 times more DPS. Multiply that factor when calculating power balance.
 		dps_multiplier = len(ship_group) / float(len(enemy_ship_group))
 
-		self_hp = float(sum((ship.get_component(HealthComponent).health for ship in ship_group)))
-		enemy_hp = float(sum((ship.get_component(HealthComponent).health for ship in enemy_ship_group)))
+		self_hp = float(sum(ship.get_component(HealthComponent).health for ship in ship_group))
+		enemy_hp = float(sum(ship.get_component(HealthComponent).health for ship in enemy_ship_group))
 
 		return (self_hp / enemy_hp) * dps_multiplier
 

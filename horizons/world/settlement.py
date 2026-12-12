@@ -226,7 +226,7 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 			finished = self.settlement_building_production_finished
 			building.get_component(Producer).add_production_finished_listener(finished)
 		if not load and not building.buildable_upon and self.buildability_cache:
-			self.buildability_cache.modify_area([coords for coords in building.position.tuple_iter()])
+			self.buildability_cache.modify_area(list(building.position.tuple_iter()))
 		if hasattr(self.owner, 'add_building'):
 			# notify interested players of added building
 			self.owner.add_building(building)
@@ -243,7 +243,7 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 			finished = self.settlement_building_production_finished
 			building.get_component(Producer).remove_production_finished_listener(finished)
 		if not building.buildable_upon and self.buildability_cache:
-			self.buildability_cache.add_area([coords for coords in building.position.tuple_iter()])
+			self.buildability_cache.add_area(list(building.position.tuple_iter()))
 		if hasattr(self.owner, 'remove_building'):
 			# notify interested players of removed building
 			self.owner.remove_building(building)

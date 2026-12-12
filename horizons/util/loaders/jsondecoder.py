@@ -36,5 +36,5 @@ class JsonDecoder:
 				newdict[k] = v
 			return newdict
 
-		with open(path, "r") as f:
+		with open(path) as f:
 			return json.load(f, object_hook=_decode_dict)

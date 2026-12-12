@@ -42,7 +42,7 @@ if len(sys.argv) != 2:
 	print('Error: Provide a file to write strings to as argument. Exiting.')
 	sys.exit(1)
 
-header = u'''\
+header = '''\
 # Encoding: utf-8
 # ###################################################
 # Copyright (C) 2008-2017 The Unknown Horizons Team
@@ -98,16 +98,16 @@ def set_translations():
 	text_translations = {
 '''
 
-FOOTER = u'''
+FOOTER = '''
 	}
 '''
 
-FILE = u'''
+FILE = '''
 	{filename!r} : {{
 {entries}		}},
 '''
 
-ENTRY = u'''\
+ENTRY = '''\
 		({widget!r:<31}, {attribute!r:<10}): {text},
 '''
 
@@ -141,9 +141,9 @@ def content_from_element(element_name, parse_tree, attribute):
 	attribute: usually 'text' or 'helptext'
 	"""
 	default_names = {
-		'OkButton': u'okButton',
-		'CancelButton': u'cancelButton',
-		'DeleteButton': u'deleteButton',
+		'OkButton': 'okButton',
+		'CancelButton': 'cancelButton',
+		'DeleteButton': 'deleteButton',
 	}
 	element_strings = []
 	element_list = parse_tree.getElementsByTagName(element_name)

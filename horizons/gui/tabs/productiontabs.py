@@ -238,7 +238,7 @@ class ProductionOverviewTab(OverviewTab):
 	def _add_resource_icons(self, container, resources, marker=False):
 		for res in resources:
 			inventory = self.instance.get_component(StorageComponent).inventory
-			calculate_position = lambda amount: (amount * 100) // inventory.get_limit(res)
+			calculate_position = lambda amount, inventory=inventory, res=res: (amount * 100) // inventory.get_limit(res)
 
 			filled = calculate_position(inventory[res])
 			marker_level = calculate_position(-resources[res]) if marker else 0

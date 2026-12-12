@@ -49,7 +49,7 @@ def test_message_additional_arguments():
 
 
 def test_wrong_arguments():
-	with pytest.raises(Exception):
+	with pytest.raises(TypeError):
 		FooMessage(None, 1)
 
 

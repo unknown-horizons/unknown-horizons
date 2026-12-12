@@ -113,7 +113,7 @@ class SelectionTool(NavigationTool):
 
 			# If there is at least one player unit, we don't select any enemies.
 			# This applies to both buildings and ships.
-			if any((self.is_owned_by_player(instance) for instance in instances)):
+			if any(self.is_owned_by_player(instance) for instance in instances):
 				instances = self.filter_owner(instances)
 
 			self._update_selection(instances, do_multi)

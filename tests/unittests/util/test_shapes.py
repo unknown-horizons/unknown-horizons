@@ -48,7 +48,7 @@ def test_circle():
 	c1 = Circle(Point(0, 0), 1)
 	c2 = Circle(Point(0, 0), 2)
 	c3 = Circle(Point(0, 0), 0)
-	assert not (c1 == c2)
+	assert c1 != c2
 	assert c1 != c2
 	assert c1.get_coordinates() == [(-1, 0), (0, -1), (0, 0), (0, 1), (1, 0)]
 	assert c3.get_coordinates() == [(0, 0)]

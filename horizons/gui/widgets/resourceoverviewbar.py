@@ -404,7 +404,7 @@ class ResourceOverviewBar:
 		return self.resource_configurations.get(self.current_instance(), default)
 
 	def _get_current_inventory(self):
-		if not (self.current_instance() in (None, self)): # alive and set
+		if self.current_instance() not in (None, self): # alive and set
 			return self.current_instance().get_component(StorageComponent).inventory
 		else:
 			return None

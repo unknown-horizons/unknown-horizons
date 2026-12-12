@@ -87,7 +87,7 @@ class ChaseShipsAndAttack(FleetMission):
 
 	def was_reached(self):
 		if self.target_ship.in_ship_map:
-			if any((ship.position.distance(self.target_ship.position) <= self.target_range + 1 for ship in self.fleet.get_ships())):
+			if any(ship.position.distance(self.target_ship.position) <= self.target_range + 1 for ship in self.fleet.get_ships()):
 				# target ship reached: execute combat
 				self.state = self.missionStates.in_combat
 				self.in_combat()

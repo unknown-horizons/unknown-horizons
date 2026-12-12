@@ -216,7 +216,7 @@ class LandManager(WorldObject):
 			if tile.settlement is None or tile.settlement.owner == self.owner:
 				map[coords] = 1
 
-		xs, ys = list(zip(*map.keys()))
+		xs, ys = list(zip(*map.keys(), strict=True))
 		min_x = min(xs) - extra_space
 		max_x = max(xs)
 		min_y = min(ys) - extra_space

@@ -75,7 +75,7 @@ class TestScheduler:
 
         self.scheduler.before_ticking()
 
-        with pytest.raises(Exception):
+        with pytest.raises(AssertionError):
             tick()
 
     def test_fail_when_same_tick_twice(self):
@@ -85,7 +85,7 @@ class TestScheduler:
         self.scheduler.before_ticking()
         self.scheduler.tick(Scheduler.FIRST_TICK_ID)
 
-        with pytest.raises(Exception):
+        with pytest.raises(AssertionError):
             tick()
 
     def test_add_callback_before_first_tick(self):

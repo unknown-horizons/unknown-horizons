@@ -21,7 +21,6 @@
 
 import logging
 import os
-from typing import Dict, List
 
 import horizons.globals
 from horizons.constants import PATHS
@@ -40,7 +39,7 @@ class TileSetLoader:
 
 	log = logging.getLogger("util.loaders.tilesetloader")
 
-	tile_sets = {} # type: Dict[str, Dict[str, Dict[int, Dict[str, List[float]]]]]
+	tile_sets = {} # type: dict[str, dict[str, dict[int, dict[str, list[float]]]]]
 	_loaded = False
 
 	@classmethod

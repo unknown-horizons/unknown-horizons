@@ -100,7 +100,7 @@ class ProductionBuilder(AreaBuilder):
 			coords_set.add(coords)
 		for coords in self.land_manager.roads:
 			coords_set.add(coords)
-		self.road_connectivity_cache.modify_area(list(sorted(coords_set)))
+		self.road_connectivity_cache.modify_area(sorted(coords_set))
 
 	def save(self, db):
 		super().save(db)

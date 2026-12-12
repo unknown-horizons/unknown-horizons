@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Dict, Tuple
 
 from fife import fife
 
@@ -35,7 +34,7 @@ class TileLayingTool(NavigationTool):
 	"""Tool to lay ground tiles."""
 	HIGHLIGHT_COLOR = (0, 200, 90)
 
-	tile_images = {} # type: Dict[Tuple[int, str, int], fife.SharedImagePointer]
+	tile_images = {} # type: dict[tuple[int, str, int], fife.SharedImagePointer]
 
 	def __init__(self, session, tile_details):
 		super().__init__(session)

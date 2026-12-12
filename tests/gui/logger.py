@@ -28,7 +28,7 @@ The results are formatted as code that can be used for writing GUI tests.
 
 import logging
 from functools import wraps
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Optional
 
 from fife import fife
 from fife.extensions.pychan import tools, widgets
@@ -166,7 +166,7 @@ class GuiHooks:
 			mousetools.TearingTool: ('mousePressed', 'mouseReleased', 'mouseDragged', ),
 			mousetools.PipetteTool: ('mousePressed', ),
 			mousetools.TileLayingTool: ('mousePressed', 'mouseReleased', 'mouseDragged', ),
-		} # type: dict[Any, Tuple[str, ...]]
+		} # type: dict[Any, tuple[str, ...]]
 
 		for tool, events in targets.items():
 			for event in events:
@@ -198,15 +198,15 @@ class TestCodeGenerator:
 	def __init__(self):
 		# Keep a list of events to detect mouse clicks (pressed and released)
 		# Clicks are what we're interested in, we don't support mouseMoved
-		self._mousetool_events = [] # type: List[Tuple[str, int, int, str]]
+		self._mousetool_events = [] # type: list[tuple[str, int, int, str]]
 
 		self._dialog_active = False
-		self._dialog_opener = [] # type: List[str] # the code that triggered the dialog
+		self._dialog_opener = [] # type: list[str] # the code that triggered the dialog
 
 		# The generator will not print out new code immediately, because the event might
 		# have triggered a dialog (and we don't know yet). Therefore we need to store it
 		# until we either receive a new event or know that a dialog was opened.
-		self._last_command = [] # type: List[str]
+		self._last_command = [] # type: list[str]
 		self._handler_count = 1
 
 		# Keep track of the last slider event. When moving the slider, many events are

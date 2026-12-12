@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Dict
 
 from horizons.constants import BUILDINGS
 
@@ -78,8 +77,8 @@ class BUILDING_PURPOSE:
 	STONE_PIT = 34
 	STONEMASON = 35
 
-	purpose_to_building = {} # type: Dict[int, int]
-	building_to_purpose = {} # type: Dict[int, int]
+	purpose_to_building = {} # type: dict[int, int]
+	building_to_purpose = {} # type: dict[int, int]
 
 	@classmethod
 	def init_translation(cls):

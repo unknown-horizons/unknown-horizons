@@ -52,7 +52,7 @@ class Connection:
 				client_address = enet.Address(*client_address)
 
 			self.host = enet.Host(client_address, MAX_PEERS, 0, 0, 0)
-		except (IOError, MemoryError):
+		except (OSError, MemoryError):
 			# these exceptions do not provide any information.
 			raise network.NetworkException("Unable to create network structure."
 			                               "Maybe invalid or irresolvable client address.")
@@ -84,7 +84,7 @@ class Connection:
 				# can only construct address now, as it resolves the target and requires internet connection
 				self.server_address = enet.Address(*self.server_address_parameters)
 			self.server_peer = self.host.connect(self.server_address, 1, SERVER_PROTOCOL)
-		except (IOError, MemoryError):
+		except (OSError, MemoryError):
 			raise network.NetworkException(T("Unable to connect to server.") + " " +
 			                               T("Maybe invalid or irresolvable server address."))
 
@@ -110,9 +110,7 @@ class Connection:
 			if server_may_disconnect:
 				while True:
 					event = self.host.service(SERVER_TIMEOUT)
-					if event.type == enet.EVENT_TYPE_DISCONNECT:
-						break
-					elif event.type == enet.EVENT_TYPE_NONE:
+					if event.type == enet.EVENT_TYPE_DISCONNECT or event.type == enet.EVENT_TYPE_NONE:
 						break
 
 			# disconnect from server if we're still connected
@@ -123,8 +121,8 @@ class Connection:
 					if event.type == enet.EVENT_TYPE_DISCONNECT:
 						break
 					elif event.type == enet.EVENT_TYPE_NONE:
-						raise IOError("No packet from server")
-		except IOError:
+						raise OSError("No packet from server")
+		except OSError:
 			self.log.debug("[DISCONNECT] Error while disconnecting from server. Maybe server isn't answering any more")
 
 		self._reset()
@@ -214,7 +212,7 @@ class Connection:
 				raise network.CommandError("Unexpected connection from {}".format(event.peer.address))
 
 			return event
-		except IOError as e:
+		except OSError as e:
 			raise network.FatalError(e)
 
 	def _receive(self, timeout=SERVER_TIMEOUT):
@@ -226,11 +224,7 @@ class Connection:
 
 			packet = packets.unserialize(event.packet.data)
 		except Exception as e:
-			try:
-				event
-			except NameError:
-				pass
-			else:
+			if 'event' in locals():
 				self.log.error("Unknown packet from %s!", event.peer.address)
 			errstr = "Pickle/Security: {}".format(e)
 			print("[FATAL] {}".format(errstr)) # print that even when no logger is enabled!

@@ -21,7 +21,8 @@
 
 import logging
 from collections import defaultdict
-from typing import Any, Callable, DefaultDict, List, Tuple
+from collections.abc import Callable
+from typing import Any
 
 from horizons.util.python.singleton import Singleton
 
@@ -36,9 +37,9 @@ class MessageBus(object, metaclass=Singleton):
 
 	def __init__(self):
 		# Register for a specific messagetype
-		self.global_receivers = defaultdict(list) # type: DefaultDict[str, List[BusCallback]]
+		self.global_receivers = defaultdict(list) # type: defaultdict[str, list[BusCallback]]
 		# Register for messages from a specific object
-		self.local_receivers = defaultdict(list) # type: DefaultDict[Tuple[str, Any], List[BusCallback]]
+		self.local_receivers = defaultdict(list) # type: defaultdict[tuple[str, Any], list[BusCallback]]
 
 	def subscribe_globally(self, messagetype, callback: BusCallback):
 		"""Register for a certain message type."""

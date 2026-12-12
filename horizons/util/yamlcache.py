@@ -72,7 +72,7 @@ def convert_game_data(data):
 	if isinstance(data, dict):
 		return dict([convert_game_data(i) for i in data.items()])
 	elif isinstance(data, (tuple, list)):
-		return type(data)((convert_game_data(i) for i in data))
+		return type(data)(convert_game_data(i) for i in data)
 	else: # leaf
 		data = parse_token(data, "TIER")
 		data = parse_token(data, "RES")
@@ -108,7 +108,7 @@ class YamlCache:
 		@param filename: path to the file
 		@param game_data: Whether this file contains data like BUILDINGS.LUMBERJACK to resolve
 		"""
-		with open(filename, 'r', encoding="utf-8") as f:
+		with open(filename, encoding="utf-8") as f:
 			filedata = f.read()
 
 		# calc the hash
