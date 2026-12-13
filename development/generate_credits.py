@@ -36,17 +36,17 @@ huge_pages = ['UH-Team-2016-2018', 'UH-Team-2015', 'Patchers', 'Translators']
 INPUT = 'doc/AUTHORS.md'
 OUTPUT = 'content/gui/xml/mainmenu/credits.xml'
 
-HEADER = r'''<?xml version="1.0"?>
+HEADER = rf'''<?xml version="1.0"?>
 
 <!--  /!\ WARNING /!\
-This document was auto-generated from {}.
-Please edit {} instead if you need to change something,
-afterwards run {} to refresh this file.
+This document was auto-generated from {INPUT}.
+Please edit {INPUT} instead if you need to change something,
+afterwards run {__file__} to refresh this file.
 -->
 
 <Container name="credits_window" size="1000,580">
 	<Icon image="content/gui/images/background/book.png" position="100,0" />
-	<Container name="left_pickbelts" size="170,580" position="30,0" />'''.format(INPUT, INPUT, __file__)
+	<Container name="left_pickbelts" size="170,580" position="30,0" />'''
 FOOTER = r'''
 <OkButton position="800,500" helptext="Exit to main menu" />
 
@@ -67,7 +67,7 @@ def write(f, level, text, newline=True):
 
 
 def close_box(box, level):
-	write(f, level, '</{}Box>'.format(box))
+	write(f, level, f'</{box}Box>')
 
 
 def close_vbox(level):
@@ -121,8 +121,8 @@ def parse_markdown(infile):
 def write_page(heading, content):
 	def write_page_header():
 		if heading in huge_pages:
-			write(f, 1, '<ScrollArea name="{}" '
-			      'max_size="310,500" min_size="310,500">'.format(heading.lower()))
+			write(f, 1, f'<ScrollArea name="{heading.lower()}" '
+			      'max_size="310,500" min_size="310,500">')
 			# Make sure there is no max_size set in this case!
 			write(f, 1, '<VBox min_size="310,500">')
 		else:
@@ -133,11 +133,11 @@ def write_page(heading, content):
 		if heading in huge_pages:
 			write(f, 1, '</ScrollArea>')
 
-	write(f, 0, '\n<HBox name="{}" position="185,45">'.format(section_widgets[heading]))
+	write(f, 0, f'\n<HBox name="{section_widgets[heading]}" position="185,45">')
 
 	write_page_header()
 
-	write(f, 2, '<Label text="{}" name="headline" />'.format(heading))
+	write(f, 2, f'<Label text="{heading}" name="headline" />')
 	write(f, 2, '<hr />')
 
 	for h3, lines in content.items():
@@ -153,7 +153,7 @@ def write_page(heading, content):
 
 
 def write_subsection(subheading, subcontent):
-	write(f, 2, '<VBox> <Label text="{}" name="headline" />'.format(subheading))
+	write(f, 2, f'<VBox> <Label text="{subheading}" name="headline" />')
 	write(f, 3, '<VBox name="box">')
 	for line in subcontent['items']:  # finally, names
 		if set(line) == set('- '):
@@ -161,7 +161,7 @@ def write_subsection(subheading, subcontent):
 			close_vbox(2)
 			raise PageBreak
 		else:
-			write(f, 4, '<Label text="{}" />'.format(line))
+			write(f, 4, f'<Label text="{line}" />')
 	close_vbox(3)
 	close_vbox(2)
 

@@ -120,7 +120,7 @@ files_to_skip = [
 
 def print_n_no_name(n, text):
 	print('\tWarning: ', end=' ')
-	print('{} without name. Add unique name if desired: text="{}"'.format(n, text))
+	print(f'{n} without name. Add unique name if desired: text="{text}"')
 
 
 def list_all_files():
@@ -129,7 +129,7 @@ def list_all_files():
 	for root, _dirs, files in walker:
 		for filename in files:
 			if filename.endswith('.xml'):
-				result.append(('{}/{}'.format(root, filename), filename not in files_to_skip))
+				result.append((f'{root}/{filename}', filename not in files_to_skip))
 	return sorted(result)
 
 
@@ -156,7 +156,7 @@ def content_from_element(element_name, parse_tree, attribute):
 			# comment='noi18n' in widgets where translation is not desired
 			continue
 
-		if i18n == 'noi18n_{}'.format(attribute):
+		if i18n == f'noi18n_{attribute}':
 			# comment='noi18n_tooltip' in widgets where tooltip translation is not
 			# desired, but text should be translated.
 			continue
@@ -168,7 +168,7 @@ def content_from_element(element_name, parse_tree, attribute):
 				print_n_no_name(element_name, text)
 
 		if text and name:
-			text = 'VERSION.string()' if name == 'version_label' else 'T("{}")'.format(text)
+			text = 'VERSION.string()' if name == 'version_label' else f'T("{text}")'
 			newline = ENTRY.format(attribute=attribute, widget=name, text=text)
 			element_strings.append(newline)
 
@@ -206,7 +206,7 @@ def content_from_file(filename, parse=True):
 filesnippets = (content_from_file(filename, parse) for (filename, parse) in list_all_files())
 filesnippets = ''.join(content for content in filesnippets if content)
 
-output = '{}{}{}'.format(header, filesnippets, FOOTER)
+output = f'{header}{filesnippets}{FOOTER}'
 
 with open(sys.argv[1], 'w') as f:
 	f.write(output)

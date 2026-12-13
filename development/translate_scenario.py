@@ -74,7 +74,7 @@ def setup_paths():
 		language_path = PO_INPUT_PATH.format(scenario=scenario, language=language)
 
 	yaml_output = YAML_PATH.format(path_prefix=path_prefix, scenario=scenario, language=language)
-	msgfmt_output = MSGFMT_PATH.format(MO_OUTPUT=MO_OUTPUT, language=language) + '{}.mo'.format(scenario)
+	msgfmt_output = MSGFMT_PATH.format(MO_OUTPUT=MO_OUTPUT, language=language) + f'{scenario}.mo'
 
 	# If path for compiled translations does not exist yet, create it
 	subprocess.call(['mkdir', '-p', MSGFMT_PATH.format(MO_OUTPUT=MO_OUTPUT, language=language)])
@@ -90,8 +90,8 @@ def setup_gettext(scenario, language):
 		translation = gettext.translation(scenario, MO_OUTPUT, [language])
 	except OSError:
 		# IOError: [Errno 2] No translation file found for domain
-		print('No compiled translation for domain `{}` and language `{}` in `{}`. '
-		      'Exiting.'.format(scenario, language, MO_OUTPUT))
+		print(f'No compiled translation for domain `{scenario}` and language `{language}` in `{MO_OUTPUT}`. '
+		      'Exiting.')
 		sys.exit(1)
 	else:
 		translation.install()
@@ -100,7 +100,7 @@ def setup_gettext(scenario, language):
 def compile_scenario_po(output_mo):
 	input_po = sys.argv[1]
 	if not os.path.exists(input_po):
-		print('Input file does not exist: {}'.format(input_po))
+		print(f'Input file does not exist: {input_po}')
 		sys.exit(1)
 	try:
 		stats = subprocess.check_output([
@@ -112,8 +112,8 @@ def compile_scenario_po(output_mo):
 		], stderr=subprocess.STDOUT, universal_newlines=True)
 	except subprocess.CalledProcessError:
 		# TODO handle
-		print('Error while compiling translation `{}`, probably malformed `.po`. '
-		      'Exiting.'.format(input_po))
+		print(f'Error while compiling translation `{input_po}`, probably malformed `.po`. '
+		      'Exiting.')
 		sys.exit(1)
 	else:
 		return stats
@@ -267,7 +267,7 @@ def main():
 
 if __name__ == '__main__':
 	if len(sys.argv) != 2:
-		print('Usage: {} scenario_translation_file'.format(os.path.basename(__file__)))
+		print(f'Usage: {os.path.basename(__file__)} scenario_translation_file')
 		print('\tscenario_translation_file: `po/scenarios/sv/tutorial.po`')
 		print('Run from main UH directory!')
 		sys.exit(1)

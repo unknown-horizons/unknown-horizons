@@ -53,4 +53,4 @@ for root, _dirs, files in sorted(os.walk(where)):
 		if not f.endswith(('.png', '.jpg')):
 			continue
 		url = base_url + '/' + root + '/' + f
-		print('<a href="{url}"><img src="{url}" /></a>'.format(url=url))
+		print(f'<a href="{url}"><img src="{url}" /></a>')

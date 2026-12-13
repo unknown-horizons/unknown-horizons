@@ -127,9 +127,9 @@ def parse_token(token, token_klass):
 		return getattr(classes[token_klass], token.split(".", 2)[1])
 	except AttributeError as e: # token not defined here
 		err = "This means that you either have to add an entry in horizons/constants.py "\
-		      "in the class {} for {},\nor {} is actually a typo." \
-		      .format(token_klass, token, token)
-		raise Exception("{}\n\n{}\n".format(str(e), err)) from e
+		      f"in the class {token_klass} for {token},\nor {token} is actually a typo." \
+		      
+		raise Exception(f"{str(e)}\n\n{err}\n") from e
 
 
 def list_all_files():
@@ -151,11 +151,11 @@ def content_from_file(filename):
 
 	def add_line(value, component, sep, key, filename):
 		if value.startswith('_ '):
-			text = 'T("{value}")'.format(value=value[2:])
+			text = f'T("{value[2:]}")'
 			component = component + sep + str(parse_token(key, 'TIER'))
 			filename = filename.rsplit('.yaml')[0].split(OBJECT_PATH)[1].replace('/', ':')
-			comment = '{} of {}'.format(component, filename)
-			object_strings.append('# {}\n{}'.format(comment, text))
+			comment = f'{component} of {filename}'
+			object_strings.append(f'# {comment}\n{text}')
 
 	for component, value in parsed.items():
 		if isinstance(value, str):

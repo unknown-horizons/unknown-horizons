@@ -48,7 +48,7 @@ for filename in files:
 				docstub = [(indent + '"""\n')]
 				for i in params:
 					if i[0] != 'self' and i[0] != 'cls':
-						docstub.append("{}@param {}:\n".format(indent, i[0]))
+						docstub.append(f"{indent}@param {i[0]}:\n")
 				docstub.append(indent + '"""\n')
 				if funk_reg.group(2) == '__init__':
 					newfile.extend(docstub)

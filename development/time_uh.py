@@ -97,7 +97,7 @@ def show_data(games):
 		s %= 3600
 		m = s // 60
 		s %= 60
-		print(game.name, '{:d}:{:02d}:{:06.3f}s'.format(h, m, s), game.returncode)
+		print(game.name, f'{h:d}:{m:02d}:{s:06.3f}s', game.returncode)
 
 
 if __name__ == '__main__':
