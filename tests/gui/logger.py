@@ -252,13 +252,13 @@ class TestCodeGenerator:
 
 		if container.name == '__unnamed__':
 			print('# FIXME this container needs a name to identify it!')
-			print('# Path: {}'.format(path))
+			print(f'# Path: {path}')
 		elif event_name == 'action' and group_name == 'action_listener':
 			# this is a custom event defined in engine.pychan_util to play click sounds
 			# for widgets
 			pass
 		else:
-			log.debug('# {}'.format(path))
+			log.debug(f'# {path}')
 			code = None
 
 			# Emit code for the last slider that was manipulated, but only if the current
@@ -267,26 +267,24 @@ class TestCodeGenerator:
 			if self._last_slider_event:
 				w = self._last_slider_event
 				if w.name != widget.name:
-					self._add(["gui.find('{}').slide({:f})".format(w.name, w.value), ""])
+					self._add([f"gui.find('{w.name}').slide({w.value:f})", ""])
 					self._last_slider_event = None
 
 			if isinstance(widget, widgets.ListBox):
 				selection = widget.items[widget.selected]
-				code = "gui.find('{}').select(u'{}')".format(widget.name, selection)
+				code = f"gui.find('{widget.name}').select(u'{selection}')"
 			elif isinstance(widget, widgets.TextField):
-				code = "gui.find('{}').write(TODO)".format(widget.name)
+				code = f"gui.find('{widget.name}').write(TODO)"
 			elif isinstance(widget, widgets.Slider):
 				self._last_slider_event = widget
 			else:
 				if group_name == 'default':
 					if event_name in ('action', 'mouseClicked'):
-						code = "gui.trigger('{}/{}')".format(container.name, widget.name)
+						code = f"gui.trigger('{container.name}/{widget.name}')"
 					else:
-						code = "gui.trigger('{}/{}', '{}')".format(
-							container.name, widget.name, event_name)
+						code = f"gui.trigger('{container.name}/{widget.name}', '{event_name}')"
 				else:
-					code = "gui.trigger('{}/{}', '{}/{}')".format(
-						container.name, widget.name, event_name, group_name)
+					code = f"gui.trigger('{container.name}/{widget.name}', '{event_name}/{group_name}')"
 
 			if code:
 				self._add([code, ''])
@@ -297,7 +295,7 @@ class TestCodeGenerator:
 		Output test code to press the key.
 		"""
 		try:
-			args = ['gui.Key.{}'.format(KEY_NAME_LOOKUP[keycode])]
+			args = [f'gui.Key.{KEY_NAME_LOOKUP[keycode]}']
 			if shift:
 				args.append('shift=True')
 			if ctrl:
@@ -305,7 +303,7 @@ class TestCodeGenerator:
 
 			code = 'gui.press_key({})'.format(', '.join(args))
 		except KeyError:
-			code = '# Unknown key (code {})'.format(keycode)
+			code = f'# Unknown key (code {keycode})'
 
 		self._add([code, ''])
 
@@ -318,15 +316,13 @@ class TestCodeGenerator:
 			last_event = self._mousetool_events[-1]
 			# simple click
 			if last_event == ('mousePressed', x, y, button):
-				self._add(["gui.cursor_click({}, {}, '{}')".format(x, y, button)])
+				self._add([f"gui.cursor_click({x}, {y}, '{button}')"])
 				self._mousetool_events.pop()
 			# mouse dragged
 			elif (last_event[0], last_event[-1]) == ('mousePressed', button):
 				start = last_event[1], last_event[2]
 				end = x, y
-				self._add(["gui.cursor_drag(({}, {}), ({}, {}), '{}')".format(
-					start[0], start[1], end[0], end[1], button
-				)])
+				self._add([f"gui.cursor_drag(({start[0]}, {start[1]}), ({end[0]}, {end[1]}), '{button}')"])
 		elif event_name == 'mousePressed':
 			self._mousetool_events.append((event_name, x, y, button))
 		elif event_name == 'mouseDragged':
@@ -335,15 +331,13 @@ class TestCodeGenerator:
 			# drage event
 			pass
 		else:
-			raise Exception("Event '{}' not supported.".format(event_name))
+			raise Exception(f"Event '{event_name}' not supported.")
 
 		# Output debug information, no test code yet
 		if button:
-			log.debug("# {}.{}({:d}, {:d}, '{}')".format(
-				tool_name, event_name, x, y, button))
+			log.debug(f"# {tool_name}.{event_name}({x:d}, {y:d}, '{button}')")
 		else:
-			log.debug("# {}.{}({:d}, {:d})".format(
-				tool_name, event_name, x, y))
+			log.debug(f"# {tool_name}.{event_name}({x:d}, {y:d})")
 
 	def dialog_opened(self):
 		"""
@@ -354,7 +348,7 @@ class TestCodeGenerator:
 		"""
 		self._dialog_opener = self._last_command
 		self._last_command = []
-		self._emit(['def func{:d}():'.format(self._handler_count)])
+		self._emit([f'def func{self._handler_count:d}():'])
 		self._dialog_active = True
 
 	def dialog_closed(self):
@@ -368,7 +362,7 @@ class TestCodeGenerator:
 				gui.cursor_click(2, 3, 'left')
 		"""
 		self._dialog_active = False
-		self._emit(['with gui.handler(func{:d}):'.format(self._handler_count)])
+		self._emit([f'with gui.handler(func{self._handler_count:d}):'])
 		for line in self._dialog_opener:
 			self._emit(['\t' + line])
 		self._last_command = []

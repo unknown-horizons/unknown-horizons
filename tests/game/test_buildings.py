@@ -41,17 +41,17 @@ def _build_farm(x, y, island, settlement, owner, *field_type):
 	F F F
 	"""
 	farm = Build(BUILDINGS.FARM, x, y, island, settlement=settlement)(owner)
-	assert farm, "Failed to build a farm at ({:d}, {:d})".format(x, y)
+	assert farm, f"Failed to build a farm at ({x:d}, {y:d})"
 
 	field_offsets = ((-3, -3), (-3, 0), (-3, 3), (0, 3), (3, 3), (3, 0), (3, -3), (0, -3))
 
-	assert len(field_type) <= 8, "Too many field types supplied {:d}.".format(len(field_type))
+	assert len(field_type) <= 8, f"Too many field types supplied {len(field_type):d}."
 
 	for (x_off, y_off), field_t in zip(field_offsets, field_type, strict=False):
 		fx = x + x_off
 		fy = x + y_off
 		field = Build(field_t, fx, fy, island, settlement=settlement)(owner)
-		assert field, "Failed to build a field ({:d}) at ({:d}, {:d})".format(field_type, x, y)
+		assert field, f"Failed to build a field ({field_type:d}) at ({x:d}, {y:d})"
 
 	return farm
 

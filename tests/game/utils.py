@@ -68,7 +68,7 @@ def new_settlement(session, pos=None):
 	if pos is None:
 		pos = Point(30, 20)
 	island = session.world.get_island(pos)
-	assert island, "No island found at {}".format(pos)
+	assert island, f"No island found at {pos}"
 	player = session.world.player
 
 	ship = CreateUnit(player.worldid, UNITS.PLAYER_SHIP, pos.x, pos.y)(player)
@@ -76,7 +76,7 @@ def new_settlement(session, pos=None):
 		ship.get_component(StorageComponent).inventory.alter(res, amount)
 
 	building = Build(BUILDINGS.WAREHOUSE, pos.x, pos.y, island, ship=ship)(player)
-	assert building, "Could not build warehouse at {}".format(pos)
+	assert building, f"Could not build warehouse at {pos}"
 
 	return (building.settlement, island)
 

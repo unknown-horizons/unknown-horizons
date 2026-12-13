@@ -82,7 +82,7 @@ def test_traderoute(gui):
 
 	# Set the resources to be loaded from settlement on the left and the amount
 	gui.trigger('configure_route/container_1/slot_0/button', mouse='left') # Select the second warehouse's first slot
-	gui.trigger('configure_route/resources/resource_{:d}'.format(RES.FOOD))
+	gui.trigger(f'configure_route/resources/resource_{RES.FOOD:d}')
 	# the amount is capped per trade slot (STORAGE.ITEMS_PER_TRADE_SLOT)
 	slider = gui.find('configure_route/container_1/slot_0/slider')
 	amount = int(slider.scale_end)

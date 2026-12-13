@@ -151,7 +151,7 @@ def run_tutorial(gui, wait, stop_goal=None):
 	gui.cursor_click(11, 6, 'left')
 	gui.trigger('tab_base/2')
 	gui.trigger('slot_0/button', mouse='left')
-	gui.trigger('select_trade_resource/resource_{:d}'.format(RES.TOOLS))
+	gui.trigger(f'select_trade_resource/resource_{RES.TOOLS:d}')
 	gui.find('slot_0/slider').slide(30)
 
 	# Goal: Pavilion

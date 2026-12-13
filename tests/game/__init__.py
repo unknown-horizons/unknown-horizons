@@ -221,7 +221,7 @@ def game_test(timeout=15 * 60, mapgen=create_map, human_player=True, ai_players=
 	"""
 
 	def handler(signum, frame):
-		raise Exception('Test run exceeded {:d}s time limit'.format(timeout))
+		raise Exception(f'Test run exceeded {timeout:d}s time limit')
 
 	def deco(func):
 		def wrapped(*args):
@@ -230,7 +230,7 @@ def game_test(timeout=15 * 60, mapgen=create_map, human_player=True, ai_players=
 			elif use_fixture:
 				path = os.path.join(TEST_FIXTURES_DIR, use_fixture + '.sqlite')
 				if not os.path.exists(path):
-					raise Exception('Savegame {} not found'.format(path))
+					raise Exception(f'Savegame {path} not found')
 				s = load_session(path)
 
 			timelimit = Timer(handler)
