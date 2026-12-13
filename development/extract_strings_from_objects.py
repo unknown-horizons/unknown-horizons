@@ -127,8 +127,7 @@ def parse_token(token, token_klass):
 		return getattr(classes[token_klass], token.split(".", 2)[1])
 	except AttributeError as e: # token not defined here
 		err = "This means that you either have to add an entry in horizons/constants.py "\
-		      f"in the class {token_klass} for {token},\nor {token} is actually a typo." \
-		      
+		      f"in the class {token_klass} for {token},\nor {token} is actually a typo."
 		raise Exception(f"{str(e)}\n\n{err}\n") from e
 
 

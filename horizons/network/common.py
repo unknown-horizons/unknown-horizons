@@ -242,8 +242,7 @@ class Game:
 		self.playercnt = 0
 
 	def __str__(self):
-		return f"Game(uuid={self.uuid};maxpl={self.maxplayers:d};plcnt={self.playercnt:d};pw={self.has_password():d};state={Game.State(self.state)})" \
-			
+		return f"Game(uuid={self.uuid};maxpl={self.maxplayers:d};plcnt={self.playercnt:d};pw={self.has_password():d};state={Game.State(self.state)})"
 
 
 packets.SafeUnpickler.add('server', Game)

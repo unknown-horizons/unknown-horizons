@@ -260,8 +260,7 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 		@return int or possible None if not assert_present"""
 		calls = self.get_classinst_calls(instance, callback)
 		if assert_present:
-			assert len(calls) == 1, f'got {len(calls):d} calls for {instance} {callback}: {[str(i) for i in calls]}'\
-				
+			assert len(calls) == 1, f'got {len(calls):d} calls for {instance} {callback}: {[str(i) for i in calls]}'
 			return next(iter(calls.values()))
 		else:
 			return next(iter(calls.values())) if calls else None
