@@ -29,12 +29,12 @@ from horizons.util.yamlcachestorage import YamlCacheStorage
 
 @pytest.fixture
 def tmp_cache_file():
-    tmp_file = tempfile.NamedTemporaryFile(delete=False)
-    tmp_file.close()
+    with tempfile.NamedTemporaryFile(delete=False) as tmp_file:
+        name = tmp_file.name
 
-    yield tmp_file.name
+    yield name
 
-    os.unlink(tmp_file.name)
+    os.unlink(name)
 
 
 def test_save_and_reopen(tmp_cache_file):

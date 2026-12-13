@@ -308,7 +308,8 @@ class RandomMapWidget:
 
 		handle, self._preview_output = tempfile.mkstemp()
 		os.close(handle)
-		self._preview_process = subprocess.Popen(args=args, stdout=open(self._preview_output, "w"))
+		with open(self._preview_output, "w") as preview_output:
+			self._preview_process = subprocess.Popen(args=args, stdout=preview_output)
 		self._set_map_preview_status("Generating preview…")
 
 		ExtScheduler().add_new_object(self._poll_preview_process, self, 0.5)

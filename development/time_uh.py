@@ -58,7 +58,6 @@ def get_length(r):
 	return max(len(str(min(r))), len(str(max(r))))
 
 
-dev_null = open(os.devnull, 'w')
 
 
 class GameTimer:
@@ -71,7 +70,7 @@ class GameTimer:
 	def run(self):
 		start = time.time()
 		args = ' '.join([sys.executable, 'run_uh.py'] + self.args)
-		proc = subprocess.Popen(args, executable=sys.executable, stdin=dev_null, stdout=dev_null, stderr=dev_null)
+		proc = subprocess.Popen(args, executable=sys.executable, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 		proc.wait()
 		self.returncode = proc.returncode
 		self.time = time.time() - start

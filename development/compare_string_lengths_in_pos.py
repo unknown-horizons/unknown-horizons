@@ -32,58 +32,58 @@ if len(sys.argv) < 2:
 
 filename = sys.argv[1]
 
-readfile = open(filename)
+with open(filename) as readfile:
 
-i = 0
-translations = {}
+	i = 0
+	translations = {}
 
-state = 0
+	state = 0
 
-for line in readfile:
-	line = line.strip()
+	for line in readfile:
+		line = line.strip()
 
-	if state == 0:
-		if "msgid" not in line:
-			continue
-		translations[i] = {}
-		translations[i][0] = line
-		state += 1
-
-	elif state == 1:
-		if "msgstr" in line:
-			translations[i][1] = line
+		if state == 0:
+			if "msgid" not in line:
+				continue
+			translations[i] = {}
+			translations[i][0] = line
 			state += 1
-		else:
-			translations[i][0] += line
 
-	elif state == 2:
-		if line.startswith("#") or not line:
-			state = 0
-			i += 1
-		else:
-			translations[i][1] += line
+		elif state == 1:
+			if "msgstr" in line:
+				translations[i][1] = line
+				state += 1
+			else:
+				translations[i][0] += line
+
+		elif state == 2:
+			if line.startswith("#") or not line:
+				state = 0
+				i += 1
+			else:
+				translations[i][1] += line
 
 
-for t in translations:
-	orig = translations[t][0]
-	trans = translations[t][1]
+	for t in translations:
+		orig = translations[t][0]
+		trans = translations[t][1]
 
-	if orig.startswith("#") or trans.startswith("#"):
-		continue
+		if orig.startswith("#") or trans.startswith("#"):
+			continue
 
-	if orig.startswith("msgid"):
-		orig = orig[6:]
-	if trans.startswith("msgstr"):
-		trans = trans[7:]
+		if orig.startswith("msgid"):
+			orig = orig[6:]
+		if trans.startswith("msgstr"):
+			trans = trans[7:]
 
-	if trans == "\"\"":
-		continue
+		if trans == "\"\"":
+			continue
 
-	len_ratio = float(len(orig)) / len(trans)
+		len_ratio = float(len(orig)) / len(trans)
 
-	if len_ratio > 1.4 or len_ratio < 0.6 and \
-			abs(len(orig) - len(trans)) > 2:
-		print('string length ratio:', len_ratio)
-		print(orig)
-		print(trans)
-		print()
+		if len_ratio > 1.4 or len_ratio < 0.6 and \
+				abs(len(orig) - len(trans)) > 2:
+			print('string length ratio:', len_ratio)
+			print(orig)
+			print(trans)
+			print()

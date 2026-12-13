@@ -66,7 +66,8 @@ class StringPreviewWidget(Window):
 		date to logbook messages. Those are loaded after Load/Reload is clicked.
 		"""
 		scenario_file_path = self.scenarios[0][self.listbox.selected]
-		data = YamlCache.load_yaml_data(open(scenario_file_path))
+		with open(scenario_file_path) as scenario_file:
+			data = YamlCache.load_yaml_data(scenario_file)
 
 		if 'metadata' in data:
 			# no stats available => empty label
@@ -85,7 +86,8 @@ class StringPreviewWidget(Window):
 
 		# get logbook actions from scenario file and add them to our logbook
 		scenario_file_path = self.scenarios[0][self.listbox.selected]
-		data = YamlCache.load_yaml_data(open(scenario_file_path))
+		with open(scenario_file_path) as scenario_file:
+			data = YamlCache.load_yaml_data(scenario_file)
 		events = data['events']
 		for event in events:
 			for action in event['actions']:
