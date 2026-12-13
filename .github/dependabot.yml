@@ -16,4 +16,5 @@ updates:
       # ignore all updates for "https://github.com/actions/github-script"
       - dependency-name: "github-script"
       # ignore patch level updates, only update when major.minor changes
-      - update-types: ["version-update:semver-patch"]
+      - dependency-name: "*"
+        update-types: ["version-update:semver-patch"]
