@@ -27,6 +27,7 @@ from fife import fife
 import horizons.globals
 from horizons.util.shapes import Point
 
+
 # round half towards plus infinity
 # http://en.wikipedia.org/wiki/Rounding#Round_half_up
 def roundhalfplus(x):
