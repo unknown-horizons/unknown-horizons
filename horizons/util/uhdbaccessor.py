@@ -230,11 +230,11 @@ class UhDbAccessor(DbReader):
 		no unused names left, None is returned.
 		"""
 		used_names_placeholder = ', '.join(['?'] * len(used_names))
-		sql = "SELECT name FROM ainames \
-				WHERE name NOT IN ({}) AND \
+		sql = f"SELECT name FROM ainames \
+				WHERE name NOT IN ({used_names_placeholder}) AND \
 					  (locale IS NULL OR locale = ?) \
 				ORDER BY random() \
-				LIMIT 1".format(used_names_placeholder)
+				LIMIT 1"
 		params = used_names
 		params.append(locale)
 		return self(sql, *params)[0][0]

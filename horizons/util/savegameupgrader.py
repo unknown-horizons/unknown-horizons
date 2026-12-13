@@ -72,8 +72,8 @@ class SavegameUpgrader:
 			if not SavegameUpgrader.can_upgrade(rev):
 				raise SavegameTooOld(revision=rev)
 
-			self.log.warning('Discovered old savegame file, auto-upgrading: {} -> {}'
-						     .format(rev, VERSION.SAVEGAMEREVISION))
+			self.log.warning(f'Discovered old savegame file, auto-upgrading: {rev} -> {VERSION.SAVEGAMEREVISION}'
+						     )
 			db = DbReader(self.final_path)
 			db('BEGIN TRANSACTION')
 

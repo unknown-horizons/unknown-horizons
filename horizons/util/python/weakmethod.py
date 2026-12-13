@@ -40,8 +40,8 @@ class WeakMethod:
 		elif self.instance() is not None:
 			return self.function(self.instance(), *args, **kwargs)
 		else:
-			raise ReferenceError("Instance: {}  Function: {}  Function from module: {}"
-			                     .format(self.instance(), self.function, self.function.__module__))
+			raise ReferenceError(f"Instance: {self.instance()}  Function: {self.function}  Function from module: {self.function.__module__}"
+			                     )
 
 	def __eq__(self, other):
 		if isinstance(other, WeakMethod):

@@ -42,8 +42,8 @@ class Annulus(Shape):
 		return self.min_radius <= point.distance(self.center) <= self.max_radius
 
 	def __str__(self):
-		return ("Annulus(center={},min_radius={},max_radius={})"
-				.format(self.center, self.min_radius, self.max_radius))
+		return (f"Annulus(center={self.center},min_radius={self.min_radius},max_radius={self.max_radius})"
+				)
 
 	def __eq__(self, other):
 		try:

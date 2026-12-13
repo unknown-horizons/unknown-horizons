@@ -45,15 +45,15 @@ class Shape:
 		co1 = co1.replace('const', '')
 		co2 = co2.replace('const', '')
 
-		dist = getattr(distances, "distance_{}_{}".format(co1, co2), None)
+		dist = getattr(distances, f"distance_{co1}_{co2}", None)
 		if dist:
 			return dist(self, other)
 		else:
-			dist = getattr(distances, "distance_{}_{}".format(co2, co1), None)
+			dist = getattr(distances, f"distance_{co2}_{co1}", None)
 			if dist:
 				return dist(other, self)
 
-		raise TypeError("No distance defined between {} and {}".format(co1, co2))
+		raise TypeError(f"No distance defined between {co1} and {co2}")
 
 	def get_distance_function(self, other):
 		# TODO pre-build a dictionary for fast function lookup
@@ -64,15 +64,15 @@ class Shape:
 		co1 = co1.replace('const', '')
 		co2 = co2.replace('const', '')
 
-		dist_func = getattr(distances, "distance_{}_{}".format(co1, co2), None)
+		dist_func = getattr(distances, f"distance_{co1}_{co2}", None)
 		if dist_func:
 			return dist_func
 
-		dist_func = getattr(distances, "distance_{}_{}".format(co2, co1), None)
+		dist_func = getattr(distances, f"distance_{co2}_{co1}", None)
 		if dist_func:
 			return dist_func
 
-		raise TypeError("No distance defined between {} and {}".format(co1, co2))
+		raise TypeError(f"No distance defined between {co1} and {co2}")
 
 # Convenience methods so you can use 'from horizons.util.shapes import Circle, Rect'
 

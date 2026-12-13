@@ -55,7 +55,7 @@ class Point(Shape):
 
 	def __str__(self):
 		""" nice representation for debugging purposes """
-		return 'Point({}, {})'.format(self.x, self.y)
+		return f'Point({self.x}, {self.y})'
 
 	def __eq__(self, other):
 		if other is None:

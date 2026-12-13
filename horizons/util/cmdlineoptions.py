@@ -177,9 +177,9 @@ trade and diplomacy.
 		"""Format an option group.."""
 		if self.level == 0:
 			return ''
-		return r'''.TP
-\fB{}\fR
-'''.format(self._markup(text.upper()))
+		return rf'''.TP
+\fB{self._markup(text.upper())}\fR
+'''
 
 	def format_option(self, option, *args, **kwargs):
 		"""Format a single option.
@@ -188,12 +188,12 @@ trade and diplomacy.
 		result = []
 		opts = self.option_strings[option]
 		help_text = self.expand_default(option)
-		result.append(r'''\
+		result.append(rf'''\
 .TP
 .B
-{}
-{}
-'''.format(self.optmarkup(opts), self._markup(help_text)))
+{self.optmarkup(opts)}
+{self._markup(help_text)}
+''')
 
 		return ''.join(result)
 
