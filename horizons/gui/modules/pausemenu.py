@@ -92,7 +92,7 @@ class PauseMenu(Window):
 
 	def _do_quit(self):
 		message = T("Are you sure you want to abort the running session?")
-		if self._windows.open_popup(T("Quit Session"), message, show_cancel_button=True):
+		if self._windows.open_popup(T("Quit Session"), message, show_cancel_button=True, size=1):
 			self._session.quit()
 
 	def _save_game(self):
