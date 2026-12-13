@@ -385,7 +385,8 @@ def get_screen_resolutions(selected_default, display_index=0):
 		# Return default resolutions if engine not initialized or error occurs
 		pass
 
-	by_width = lambda res: int(res.split('x')[0])
+	def by_width(res):
+		return int(res.split('x')[0])
 	return sorted(possible_resolutions, key=by_width)
 
 

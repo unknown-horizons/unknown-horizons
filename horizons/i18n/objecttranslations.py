@@ -40,7 +40,8 @@
 #
 ###############################################################################
 
-T = lambda s: s
+def T(s):
+	return s
 
 """content/objects/buildings/bakery.yaml"""
 # name of buildings:bakery

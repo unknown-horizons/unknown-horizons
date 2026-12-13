@@ -121,9 +121,13 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 								hasattr(building, 'last_tax_payed')])
 
 	def get_residentials_of_lvl_for_happiness(self, level, min_happiness=0, max_happiness=101):
-		is_valid_residential = lambda building: (hasattr(building, 'happiness') and
-		                                         min_happiness <= building.happiness < max_happiness) and \
-		                                        (hasattr(building, 'level') and building.level == level)
+		def is_valid_residential(building):
+			return (
+				hasattr(building, 'happiness')
+				and min_happiness <= building.happiness < max_happiness
+				and hasattr(building, 'level')
+				and building.level == level
+			)
 		return len(list(filter(is_valid_residential, self.buildings)))
 
 	@property

@@ -226,7 +226,8 @@ class BuildingTool(NavigationTool):
 		self._transparencified_instances = \
 		  {i for i in self._transparencified_instances if
 		      i() is not None and int(i().getName()) != message.worldid}
-		check_building = lambda b: b.worldid != message.worldid
+		def check_building(b):
+			return b.worldid != message.worldid
 		self._highlighted_buildings = {tup for tup in self._highlighted_buildings if check_building(tup[0])}
 		self._related_buildings = set(filter(check_building, self._related_buildings))
 

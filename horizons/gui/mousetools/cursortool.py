@@ -29,7 +29,8 @@ from horizons.util.shapes import Point
 
 # round half towards plus infinity
 # http://en.wikipedia.org/wiki/Rounding#Round_half_up
-roundhalfplus = lambda x: int(round(math.floor(x + x) / 2.0 + 0.25))
+def roundhalfplus(x):
+	return int(round(math.floor(x + x) / 2.0 + 0.25))
 
 
 class CursorTool(fife.IMouseListener):

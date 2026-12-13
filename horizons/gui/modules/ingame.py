@@ -161,9 +161,11 @@ class CityInfo:
 			city_name_label.enable_cursor_change_on_hover()
 		else: # no name changes
 			if not horizons.globals.fife.get_uh_setting("MuteUISounds"):
-				cb = lambda: AmbientSoundComponent.play_special('error')
+				def cb():
+					AmbientSoundComponent.play_special('error')
 			else:
-				cb = lambda: None
+				def cb():
+					pass
 			helptext = ""
 			city_name_label.disable_cursor_change_on_hover()
 

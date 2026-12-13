@@ -218,7 +218,8 @@ class ResourceOverviewBar:
 		self.current_instance = weakref.ref(instance)
 
 		# construct new slots (fill values later)
-		load_entry = lambda: load_uh_widget(self.ENTRY_GUI_FILE, style=self.__class__.STYLE)
+		def load_entry():
+			return load_uh_widget(self.ENTRY_GUI_FILE, style=self.__class__.STYLE)
 		resources = self._get_current_resources()
 		addition = [-1] if self._do_show_dummy or not resources else [] # add dummy at end for adding stuff
 		for i, res in enumerate(resources + addition):
@@ -443,7 +444,8 @@ class ResourceOverviewBar:
 
 		on_click = functools.partial(self._set_resource_slot, slot_num)
 		cur_res = self._get_current_resources()
-		res_filter = lambda res_id: res_id not in cur_res
+		def res_filter(res_id):
+			return res_id not in cur_res
 		dlg = create_resource_selection_dialog(on_click, inv, self.session.db,
 		                                       widget='resbar_resource_selection.xml',
 		                                       res_filter=res_filter)

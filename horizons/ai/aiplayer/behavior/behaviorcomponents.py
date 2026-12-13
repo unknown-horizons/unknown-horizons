@@ -540,14 +540,16 @@ class BehaviorDiplomatic(BehaviorComponent):
 		# (-1. / (abs(mid - root) ** 2)) part is for stretching the parabola in X axis and flipping it upside down, we have to use
 		# abs(mid - root) because it's later moved by mid
 		# Note: Multiply by 1./abs(mid-root) to scale function in X (e.g. if mid is 1.0 and root is 1.5 -> make original x^2 function 2 times narrower
-		base = lambda x: (-1. / (abs(mid - root) ** 2)) * (x ** 2)
+		def base(x):
+			return (-1. / (abs(mid - root) ** 2)) * (x ** 2)
 
 		# we move the function so it looks like "distribution", i.e. move it far left (or right), and assume the peek is 1.0
 		moved = cls._move_f(base, mid, 1.0)
 
 		# in case of negative values of f(x) we want to have 0.0 instead
 		# we multiply by peek here in order to scale function in Y
-		final_function = lambda x: max(0.0, moved(x) * peek)
+		def final_function(x):
+			return max(0.0, moved(x) * peek)
 
 		return final_function
 

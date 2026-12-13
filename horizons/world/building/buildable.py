@@ -208,7 +208,8 @@ class Buildable:
 			return itertools.chain.from_iterable(iters)
 
 		# generate positions and check for matches
-		check_pos = lambda pos: cls.check_build(session, pos, *args, **kwargs)
+		def check_pos(pos):
+			return cls.check_build(session, pos, *args, **kwargs)
 		checked = map(check_pos,
 		              filter_duplicates(get_positions(), transform=lambda p: p.to_tuple()))
 

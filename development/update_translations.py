@@ -132,7 +132,8 @@ def main():
 
 	# Output data ready for AUTHORS.md copy/paste
 	print('-- New translation contributors since last update:')
-	sort_order = lambda e: LANGUAGENAMES.get_by_value(e[0], english=True)
+	def sort_order(e):
+		return LANGUAGENAMES.get_by_value(e[0], english=True)
 	for language, authors in sorted(language_authors.items(), key=sort_order):
 		print('\n####', language)
 		# TODO

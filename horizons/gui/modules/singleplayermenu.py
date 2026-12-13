@@ -487,7 +487,8 @@ class ScenarioMapWidget:
 		if not self.maps_display:
 			return
 
-		prefer_tutorial = lambda x: ('tutorial' not in x, x)
+		def prefer_tutorial(x):
+			return ('tutorial' not in x, x)
 		self.maps_display.sort(key=prefer_tutorial)
 
 		self._gui.distributeInitialData({'maplist': self.maps_display})
