@@ -211,8 +211,8 @@ class AbstractPather:
 class ShipPather(AbstractPather):
 	"""Pather for ships (units that move on water tiles)"""
 	def __init__(self, unit, *args, **kwargs):
-		super().__init__(unit, move_diagonal=True, make_target_walkable=False,
-		                                 *args, **kwargs)
+		super().__init__(unit, *args, move_diagonal=True, make_target_walkable=False,
+		                 **kwargs)
 
 	def _get_path_nodes(self):
 		return self.session.world.water
@@ -235,7 +235,7 @@ class BuildingCollectorPather(AbstractPather):
 	"""Pather for collectors, that move freely (without depending on roads)
 	within the radius of their home building such as farm animals."""
 	def __init__(self, unit, *args, **kwargs):
-		super().__init__(unit, move_diagonal=True, *args, **kwargs)
+		super().__init__(unit, *args, move_diagonal=True, **kwargs)
 
 	def _get_path_nodes(self):
 		from horizons.component.collectingcomponent import CollectingComponent
@@ -245,7 +245,7 @@ class BuildingCollectorPather(AbstractPather):
 class RoadPather(AbstractPather):
 	"""Pather for collectors, that depend on roads (e.g. the one used for the warehouse)"""
 	def __init__(self, unit, *args, **kwargs):
-		super().__init__(unit, move_diagonal=False, *args, **kwargs)
+		super().__init__(unit, *args, move_diagonal=False, **kwargs)
 		self.island = self.session.world.get_island(unit.position)
 
 	def _get_path_nodes(self):
@@ -256,8 +256,8 @@ class SoldierPather(AbstractPather):
 	"""Pather for units, that move absolutely freely (such as soldiers)
 	Their path list is maintained by IslandPathNodes"""
 	def __init__(self, unit, *args, **kwargs):
-		super().__init__(unit, move_diagonal=True,
-		                                    make_target_walkable=False, *args, **kwargs)
+		super().__init__(unit, *args, move_diagonal=True,
+		                 make_target_walkable=False, **kwargs)
 
 	def _get_path_nodes(self):
 		# island might change (e.g. when transported via ship), so reload every time

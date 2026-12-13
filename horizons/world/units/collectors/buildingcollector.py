@@ -348,7 +348,7 @@ class FisherShipCollector(BuildingCollector):
 		if not args:
 			# We haven't preset a home_building, so search for one!
 			home_building = self.get_smallest_fisher(kwargs['session'], kwargs['owner'])
-			super().__init__(home_building=home_building, *args, **kwargs)
+			super().__init__(*args, home_building=home_building, **kwargs)
 		else:
 			super().__init__(*args, **kwargs)
 
