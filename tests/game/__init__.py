@@ -129,6 +129,8 @@ class SPTestSession(SPSession):
 		Scheduler.destroy_instance()
 		ExtScheduler.destroy_instance()
 		SPSession._clear_caches()
+		from horizons.entities import Entities
+		Entities.reset()
 
 	def run(self, ticks=1, seconds=None):
 		"""

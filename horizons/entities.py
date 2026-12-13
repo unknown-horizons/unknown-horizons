@@ -67,6 +67,14 @@ class Entities:
 		cls.loaded = True
 
 	@classmethod
+	def reset(cls):
+		"""Drop the process-wide entity cache, e.g. between tests using different databases."""
+		cls.loaded = False
+		for attr in ("grounds", "buildings", "units"):
+			if hasattr(cls, attr):
+				delattr(cls, attr)
+
+	@classmethod
 	def load_grounds(cls, db, load_now=False):
 		cls.log.debug("Entities: loading grounds")
 		if hasattr(cls, "grounds"):
