@@ -395,7 +395,7 @@ def test_ticket_2500(gui):
 
 	ship = get_player_ship(gui.session)
 	gui.select([ship])
-	settlement = found_settlement(gui, (13, 64), (17, 62))
+	found_settlement(gui, (13, 64), (17, 62))
 
 	# Select lumberjack
 	gui.trigger('mainhud/build')

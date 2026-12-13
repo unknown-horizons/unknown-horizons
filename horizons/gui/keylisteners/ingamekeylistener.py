@@ -66,7 +66,6 @@ class IngameKeyListener(fife.IKeyListener, LivingObject):
 		self.session.view.autoscroll_keys(*self.key_scroll)
 
 	def keyPressed(self, evt):
-		keyval = evt.getKey().getValue()
 		action = self.keyconfig.translate(evt)
 
 		_Actions = KeyConfig._Actions
@@ -96,7 +95,6 @@ class IngameKeyListener(fife.IKeyListener, LivingObject):
 		self.last_evt['value'] = evt.getKey().getValue()
 
 	def keyReleased(self, evt):
-		keyval = evt.getKey().getValue()
 		_Actions = KeyConfig._Actions
 		action = self.keyconfig.translate(evt)
 

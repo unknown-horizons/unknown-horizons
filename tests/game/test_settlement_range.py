@@ -35,14 +35,12 @@ def test_settlement_decrease(s):
 	"""
 	settlement = s.world.player.settlements[0]
 	lo = settlement.buildings_by_id[BUILDINGS.LOOKOUT][0]
-	pos = lo.position.origin
 	owner = lo.owner
 	island = lo.island
 
 	starting_tents = settlement.buildings_by_id[BUILDINGS.RESIDENTIAL]
 	old_tents = len(starting_tents)
 
-	old_trees_owned = len(settlement.buildings_by_id[BUILDINGS.TREE])
 	old_trees = island.num_trees
 
 	# Mock the confirmation dialog to return True (user accepts)

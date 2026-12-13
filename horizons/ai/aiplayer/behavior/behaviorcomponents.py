@@ -229,7 +229,6 @@ class BehaviorRegular(BehaviorComponent):
 		"""
 		pirates = environment['enemies']
 		ship_group = environment['ship_group']
-		power_balance = environment['power_balance']
 
 		# It's enough to check if first pirate is hostile, since there is only one pirate player.
 		if self.session.world.diplomacy.are_enemies(self.owner, pirates[0].owner):
@@ -778,7 +777,6 @@ class BehaviorBreakDiplomacy(BehaviorComponent):
 
 	def fighting_ships_in_sight(self, **environment):
 		enemies = environment['enemies']
-		ship_group = environment['ship_group']
 
 		if not self.session.world.diplomacy.are_enemies(self.owner, enemies[0].owner):
 			AddEnemyPair(self.owner, enemies[0].owner).execute(self.session)
@@ -823,8 +821,6 @@ class BehaviorPirateHater(BehaviorComponent):
 		"""Breaks diplomacy and attacks pirates.
 		"""
 		enemies = environment['enemies']
-		ship_group = environment['ship_group']
-		power_balance = environment['power_balance']
 
 		if not self.session.world.diplomacy.are_enemies(self.owner, enemies[0].owner):
 				AddEnemyPair(self.owner, enemies[0].owner).execute(self.session)

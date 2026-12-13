@@ -289,7 +289,6 @@ class Server:
 		NOTE: We can't look at `event.peer.data` to figure out whether or not we know this
 		      client already since the access will segfault the interpreter.
 		"""
-		peer = event.peer
 		player = Player(event.peer, self.generate_session_id(), event.data)
 		logging.debug("[CONNECT] New Client: {}".format(player))
 

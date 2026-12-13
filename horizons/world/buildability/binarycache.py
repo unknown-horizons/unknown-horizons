@@ -140,10 +140,10 @@ class BinaryBuildabilityCache:
 		new_r2x2 = self._extend_set(self.cache[(2, 2)], self._row2, new_row2, 0, 1)
 
 		new_r2x3 = self._extend_set(self.cache[(2, 3)], self.cache[(2, 2)], new_r2x2, 0, 1)
-		new_r2x4 = self._extend_set(self.cache[(2, 4)], self.cache[(2, 3)], new_r2x3, 0, 1)
+		self._extend_set(self.cache[(2, 4)], self.cache[(2, 3)], new_r2x3, 0, 1)
 
 		new_r3x2 = self._extend_set(self.cache[(3, 2)], self.cache[(2, 2)], new_r2x2, 1, 0)
-		new_r4x2 = self._extend_set(self.cache[(4, 2)], self.cache[(3, 2)], new_r3x2, 1, 0)
+		self._extend_set(self.cache[(4, 2)], self.cache[(3, 2)], new_r3x2, 1, 0)
 
 		self._extend_set(self.cache[(3, 3)], self.cache[(3, 2)], new_r3x2, 0, 1)
 		self._reset_lazy_sets()
@@ -175,10 +175,10 @@ class BinaryBuildabilityCache:
 		removed_r2x2 = self._reduce_set(self.cache[(2, 2)], removed_row2, 0, 1)
 
 		removed_r2x3 = self._reduce_set(self.cache[(2, 3)], removed_r2x2, 0, 1)
-		removed_r2x4 = self._reduce_set(self.cache[(2, 4)], removed_r2x3, 0, 1)
+		self._reduce_set(self.cache[(2, 4)], removed_r2x3, 0, 1)
 
 		removed_r3x2 = self._reduce_set(self.cache[(3, 2)], removed_r2x2, 1, 0)
-		removed_r4x2 = self._reduce_set(self.cache[(4, 2)], removed_r3x2, 1, 0)
+		self._reduce_set(self.cache[(4, 2)], removed_r3x2, 1, 0)
 
 		self._reduce_set(self.cache[(3, 3)], removed_r3x2, 0, 1)
 		self._reset_lazy_sets()

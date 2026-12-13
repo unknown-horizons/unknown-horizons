@@ -61,7 +61,6 @@ get_neutral_function = BehaviorDiplomatic.get_neutral_function
 
 
 def diplomacy_graph():
-	header = "Diplomacy function"
 	x_label = "relationship_score"
 	y_label = "probability"
 
