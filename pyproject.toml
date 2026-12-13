@@ -75,6 +75,7 @@ extend-exclude = [
   "out",
   "content/gfx",                  # generated atlases
   "horizons/gui/translations.py", # generated
+  "horizons/ext"                  # third-party libs
 ]
 
 [tool.ruff.format]
