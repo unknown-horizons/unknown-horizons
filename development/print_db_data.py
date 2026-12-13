@@ -279,8 +279,8 @@ def print_settler_needs():
 	per_level = defaultdict(list)
 	for line_data in lines.values():
 		level = line_data.get("level", [-1])
-		for l in level:
-			per_level[l].extend([res for (res, num) in line_data['consumes']])
+		for level_id in level:
+			per_level[level_id].extend([res for (res, num) in line_data['consumes']])
 	data = {k: sorted(db.get_res_name(i) for i in v) for k, v in per_level.items()}
 	print("Needed resources per tier")
 	pprint.pprint(data)

@@ -300,7 +300,7 @@ class LogBook(PickBeltWidget, Window):
 			>>>> into [[['a', 'a'], ['b', 'b']], [['c', 'c'], ['d', 'd']]]
 			#TODO n successive pagebreaks should insert (n-1) blank pages (currently 0 are inserted)
 			"""
-			return [list(l[1]) for l in groupby(parameters, lambda x: x != ['Pagebreak']) if l[0]]
+			return [list(entry[1]) for entry in groupby(parameters, lambda x: x != ['Pagebreak']) if entry[0]]
 
 		# If a scenario goal has been completed, remove the corresponding message
 		for message in self._displayed_messages:

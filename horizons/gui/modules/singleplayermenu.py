@@ -612,7 +612,7 @@ class ScenarioMapWidget:
 	def get_available_languages(scenario):
 		# type: (list[tuple[str, str]]) -> list[str]
 		scenario_langs = {language for language, filename in scenario}
-		return [LANGUAGENAMES[l] for l in sorted(scenario_langs)]
+		return [LANGUAGENAMES[lang_code] for lang_code in sorted(scenario_langs)]
 
 	def _get_selected_map(self):
 		selection_index = self._gui.collectData('maplist')

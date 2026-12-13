@@ -298,11 +298,11 @@ class Production(ChangeListener):
 
 	def get_unstorable_produced_res(self) -> list[int]:
 		"""Returns all produced res for whose there is no space"""
-		l = []
+		unstorable_res = []
 		for res, amount in self._prod_line.produced_res.items():
 			if self.inventory.get_free_space_for(res) < amount:
-				l.append(res)
-		return l
+				unstorable_res.append(res)
+		return unstorable_res
 
 	## PROTECTED METHODS
 	def _get_producing_callback(self):

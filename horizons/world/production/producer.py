@@ -400,10 +400,10 @@ class Producer(Component):
 				del self._producer_status_icon
 
 	def get_status_icons(self):
-		l = super().get_status_icons()
+		status_icons = super().get_status_icons()
 		if self.capacity_utilization_below(ProductivityLowStatus.threshold):
-			l.append(ProductivityLowStatus())
-		return l
+			status_icons.append(ProductivityLowStatus())
+		return status_icons
 
 	def __str__(self):
 		return 'Producer(owner: ' + str(self.instance) + ')'

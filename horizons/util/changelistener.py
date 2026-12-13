@@ -88,7 +88,7 @@ class ChangeListener:
 
 		if self.__event_call_number == 0:
 			self.__hard_remove = True
-			listener_list[:] = [l for l in listener_list if l]
+			listener_list[:] = [listener for listener in listener_list if listener]
 
 	## Normal change listener
 	def add_change_listener(

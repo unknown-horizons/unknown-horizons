@@ -169,11 +169,11 @@ class ResourceOverviewBar:
 		from horizons.util.worldobject import WorldObject
 		for obj in db("SELECT DISTINCT object FROM resource_overview_bar"):
 			obj = obj[0]
-			l = []
+			entries = []
 			for pos, res in db("SELECT position, resource FROM resource_overview_bar where object=?", obj):
-				l.append((pos, res))
+				entries.append((pos, res))
 			obj = WorldObject.get_object_by_id(obj)
-			self.resource_configurations[obj] = [i[1] for i in sorted(l)]
+			self.resource_configurations[obj] = [i[1] for i in sorted(entries)]
 
 		# called when any game (also new ones) start
 		# register at player inventory for gold updates

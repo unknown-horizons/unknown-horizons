@@ -33,7 +33,7 @@ def make_tiles(tiles):
 	function to access tiles with `Point` instances.
 	"""
 	lines = dedent(tiles).strip().splitlines()
-	tiles = [l.split(' ') for l in lines]
+	tiles = [line.split(' ') for line in lines]
 
 	def accessor(point):
 		tile = tiles[point.y + 1][point.x + 1]
