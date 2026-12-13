@@ -90,7 +90,7 @@ class HealthWidget(Container):
 		health_component = self.instance.get_component(HealthComponent)
 		max_health = int(health_component.max_health)
 		health = int(health_component.health)
-		self.findChild(name='health_label').text = "{health}/{max_health}".format(health=health, max_health=max_health)
+		self.findChild(name='health_label').text = f"{health}/{max_health}"
 		self.findChild(name='health_bar').progress = int(health * 100. / max_health)
 
 	def remove(self, caller=None):

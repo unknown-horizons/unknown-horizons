@@ -220,7 +220,7 @@ class RouteConfig(Window):
 		slider = slot.findChild(name="slider")
 		amount_lbl = slot.findChild(name="amount")
 		amount = int(slider.value)
-		amount_lbl.text = '{amount}t'.format(amount=amount)
+		amount_lbl.text = f'{amount}t'
 		if slot.action == "unload":
 			amount = -amount
 		self._route_cmd("add_to_resource_list", position, res_id, amount)
@@ -321,7 +321,7 @@ class RouteConfig(Window):
 		self.slots[entry] = {}
 		for num in range(slot_amount):
 			slot = load_uh_widget('trade_single_slot.xml')
-			slot.name = 'slot_{:d}'.format(num)
+			slot.name = f'slot_{num:d}'
 			slot.position = (x_position, y_position)
 
 			slot.action = "load"
@@ -352,7 +352,7 @@ class RouteConfig(Window):
 	def add_gui_entry(self, warehouse, resource_list=None):
 		vbox = self._gui.findChild(name="left_vbox")
 		entry = load_uh_widget("route_entry.xml")
-		entry.name = 'container_{:d}'.format(len(self.widgets))
+		entry.name = f'container_{len(self.widgets):d}'
 		entry.settlement = weakref.ref(warehouse.settlement)
 		self.widgets.append(entry)
 

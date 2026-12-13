@@ -272,7 +272,7 @@ class LogBook(PickBeltWidget, Window):
 		@param parameters: parameter list, cf. docstring of add_captainslog_entry
 		@param page: 'left' or 'right'
 		"""
-		parameterbox = self._gui.findChild(name="custom_widgets_{page}".format(page=page))
+		parameterbox = self._gui.findChild(name=f"custom_widgets_{page}")
 		parameterbox.removeAllChildren()
 		for parameter_definition in parameters:
 			add = self.parse_logbook_item(parameter_definition)
@@ -375,7 +375,7 @@ class LogBook(PickBeltWidget, Window):
 			self.update_view(self.statistics_index)
 		self._hide_statswidgets()
 		if widget:
-			getattr(self, '_show_{widget}'.format(widget=widget))()
+			getattr(self, f'_show_{widget}')()
 			self.stats_visible = widget
 			self.last_stats_widget = widget
 

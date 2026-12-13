@@ -344,6 +344,6 @@ class _IngameMessage:
 
 	def __repr__(self):
 		return "{:4d}: {} {} {}{}".format(self.created, self.id,
-			'({},{}) '.format(self.x, self.y) if self.x and self.y else '',
+			f'({self.x},{self.y}) ' if self.x and self.y else '',
 			'R' if self.read else ' ',
 			'D' if self.display else ' ')

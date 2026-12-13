@@ -45,8 +45,8 @@ def get_gui_files_map():
 			if not f.endswith('.xml'):
 				continue
 			if f in xml_files:
-				raise Exception('Another file by the name {name} already exists. '
-								'Please use unique names!'.format(name=f))
+				raise Exception(f'Another file by the name {f} already exists. '
+								'Please use unique names!')
 			xml_files[f] = os.path.join(root, f)
 	return xml_files
 
@@ -114,19 +114,19 @@ def get_res_icon_path(res, size=32, greyscale=False, full_path=True):
 	@param res: resource id. Pass 'placeholder' to get placeholder path.
 	@param full_path: whether to return full icon path or a stub path suitable for ImageButton path=
 	"""
-	icon_path = 'content/gui/icons/resources/{size}/'.format(size=size)
+	icon_path = f'content/gui/icons/resources/{size}/'
 	if greyscale:
 		icon_path = icon_path + 'greyscale/'
 	if res == 'placeholder':
 		icon_path = icon_path + 'placeholder.png'
 	else:
-		icon_path = icon_path + '{res:03d}.png'.format(res=res)
+		icon_path = icon_path + f'{res:03d}.png'
 
 	try:
 		Icon(image=icon_path).hide()
 	except fife.NotFound: # ImageManager: image not found, use placeholder or die
 		if res == 'placeholder':
-			raise Exception('Image not found: {icon_path}'.format(icon_path=icon_path)) from None
+			raise Exception(f'Image not found: {icon_path}') from None
 		else:
 			log = logging.getLogger('gui')
 			log.warning('Image not found: %s', icon_path)
@@ -194,7 +194,7 @@ def create_resource_selection_dialog(on_click, inventory, db,
 			# capture a mouse click on the container. It's possible to click on the
 			# image itself or into the empty area (below or to the right of the image)
 			button.capture(cb, event_name="mouseClicked")
-			button.name = "resource_{:d}".format(res_id)
+			button.name = f"resource_{res_id:d}"
 		else:
 			amount = inventory[res_id]
 			filled = int(inventory[res_id] / inventory.get_limit(res_id) * 100)
@@ -202,13 +202,13 @@ def create_resource_selection_dialog(on_click, inventory, db,
 						                                amount=amount, filled=filled, uncached=True,
 						                                use_inactive_icon=False, showprice=True)
 			button.capture(cb, event_name="mouseClicked")
-			button.name = "resource_{:d}".format(res_id)
+			button.name = f"resource_{res_id:d}"
 
 		current_hbox.addChild(button)
 		if index % amount_per_line == 0:
 			vbox.addChild(current_hbox)
 			box_id = index // amount_per_line
-			current_hbox = HBox(name="hbox_{}".format(box_id), padding=0)
+			current_hbox = HBox(name=f"hbox_{box_id}", padding=0)
 		index += 1
 	vbox.addChild(current_hbox)
 	vbox.adaptLayout()

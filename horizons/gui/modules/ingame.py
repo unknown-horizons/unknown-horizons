@@ -147,7 +147,7 @@ class CityInfo:
 		"""Update display of inhabitants count."""
 		foundlabel = self._child_finder('city_inhabitants')
 		old_amount = int(foundlabel.text) if foundlabel.text else 0
-		foundlabel.text = ' {amount:>4d}'.format(amount=old_amount + message.change)
+		foundlabel.text = f' {old_amount + message.change:>4d}'
 		foundlabel.resizeToContent()
 
 	def _update_settlement(self):
@@ -175,8 +175,7 @@ class CityInfo:
 		city_name_label.helptext = helptext
 
 		foundlabel = self._child_finder('owner_emblem')
-		foundlabel.image = 'content/gui/icons/widgets/cityinfo/settlement_{}.png'.format(
-			self._settlement.owner.color.name)
+		foundlabel.image = f'content/gui/icons/widgets/cityinfo/settlement_{self._settlement.owner.color.name}.png'
 		foundlabel.helptext = self._settlement.owner.name
 
 		foundlabel = self._child_finder('city_name')
@@ -184,7 +183,7 @@ class CityInfo:
 		foundlabel.resizeToContent()
 
 		foundlabel = self._child_finder('city_inhabitants')
-		foundlabel.text = ' {amount:>4d}'.format(amount=self._settlement.inhabitants)
+		foundlabel.text = f' {self._settlement.inhabitants:>4d}'
 		foundlabel.resizeToContent()
 
 		self._update_position()
@@ -221,9 +220,7 @@ class CityInfo:
 			yoff = 15
 
 		self._widget.offset = (xoff, yoff)
-		self._widget.position_technique = "{pos[0]}{off[0]:+d}:{pos[1]}{off[1]:+d}".format(
-				pos=self._widget.pos,
-				off=self._widget.offset)
+		self._widget.position_technique = f"{self._widget.pos[0]}{self._widget.offset[0]:+d}:{self._widget.pos[1]}{self._widget.offset[1]:+d}"
 		self._widget.hide()
 		self._widget.show()
 

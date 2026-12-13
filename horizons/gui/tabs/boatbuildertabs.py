@@ -178,9 +178,9 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 		for i, (res, amount) in enumerate(needed_res):
 			icon = create_resource_icon(res, self.instance.session.db)
 			icon.max_size = icon.min_size = icon.size = (16, 16)
-			label = Label(name="needed_res_lbl_{}".format(i))
-			label.text = '{amount}t'.format(amount=amount)
-			new_hbox = HBox(name="needed_res_box_{}".format(i))
+			label = Label(name=f"needed_res_lbl_{i}")
+			label.text = f'{amount}t'
+			new_hbox = HBox(name=f"needed_res_box_{i}")
 			new_hbox.addChildren(icon, label)
 			needed_res_container.addChild(new_hbox)
 
@@ -190,7 +190,7 @@ class UnitbuilderTabBase(ProducerOverviewTabBase):
 		progress = math.floor(self.producer.get_production_progress() * 100)
 		self.widget.findChild(name='progress').progress = progress
 		progress_perc = self.widget.findChild(name='UB_progress_perc')
-		progress_perc.text = '{progress}%'.format(progress=progress)
+		progress_perc.text = f'{progress}%'
 
 
 class BoatbuilderTab(UnitbuilderTabBase):
@@ -224,14 +224,14 @@ class BoatbuilderSelectTab(ProducerOverviewTabBase):
 
 	def build_ship_info(self, index, ship, prodline):
 		size = (260, 90)
-		widget = Container(name='showcase_{}'.format(index), position=(0, 20 + index * 90),
+		widget = Container(name=f'showcase_{index}', position=(0, 20 + index * 90),
 		                   min_size=size, max_size=size, size=size)
-		bg_icon = Icon(image='content/gui/images/background/square_80.png', name='bg_{}'.format(index))
+		bg_icon = Icon(image='content/gui/images/background/square_80.png', name=f'bg_{index}')
 		widget.addChild(bg_icon)
 
-		image = 'content/gui/images/objects/ships/76/{unit_id}.png'.format(unit_id=ship)
+		image = f'content/gui/images/objects/ships/76/{ship}.png'
 		helptext = self.instance.session.db.get_unit_tooltip(ship)
-		unit_icon = Icon(image=image, name='icon_{}'.format(index), position=(2, 2),
+		unit_icon = Icon(image=image, name=f'icon_{index}', position=(2, 2),
 		                 helptext=helptext)
 		widget.addChild(unit_icon)
 
@@ -239,10 +239,10 @@ class BoatbuilderSelectTab(ProducerOverviewTabBase):
 		#ship_unbuildable = self.is_ship_unbuildable(ship)
 		ship_unbuildable = False
 		if not ship_unbuildable:
-			button = OkButton(position=(60, 50), name='ok_{}'.format(index), helptext=T('Build this ship!'))
+			button = OkButton(position=(60, 50), name=f'ok_{index}', helptext=T('Build this ship!'))
 			button.capture(Callback(self.start_production, prodline))
 		else:
-			button = CancelButton(position=(60, 50), name='ok_{}'.format(index),
+			button = CancelButton(position=(60, 50), name=f'ok_{index}',
 			helptext=ship_unbuildable)
 
 		widget.addChild(button)
@@ -257,11 +257,11 @@ class BoatbuilderSelectTab(ProducerOverviewTabBase):
 			icon = create_resource_icon(res, self.instance.session.db)
 			icon.max_size = icon.min_size = icon.size = (16, 16)
 			icon.position = (xoffset, yoffset)
-			label = Label(name='cost_{}_{}'.format(index, i))
+			label = Label(name=f'cost_{index}_{i}')
 			if res == RES.GOLD:
 				label.text = str(-amount)
 			else:
-				label.text = '{amount:02}t'.format(amount=-amount)
+				label.text = f'{-amount:02}t'
 			label.position = (22 + xoffset, yoffset)
 			widget.addChild(icon)
 			widget.addChild(label)

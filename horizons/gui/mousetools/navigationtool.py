@@ -100,7 +100,7 @@ class NavigationTool(CursorTool):
 							self.icon.hide_tooltip()
 						return
 					x, y = self.cursor_tool.get_world_location(evt).to_tuple()
-					self.icon.helptext = '{:d}, {:d} '.format(x, y) + T("Press H to remove this hint")
+					self.icon.helptext = f'{x:d}, {y:d} ' + T("Press H to remove this hint")
 					self.icon.position_tooltip(evt)
 					self.icon.show_tooltip()
 

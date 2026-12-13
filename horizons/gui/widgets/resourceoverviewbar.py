@@ -365,7 +365,7 @@ class ResourceOverviewBar:
 		"""Updates balance info below gold icon"""
 		balance = self.session.world.player.get_balance_estimation()
 		balance_lbl = self.gold_gui.child_finder("balance")
-		balance_lbl.text = "{balance:+}".format(balance=balance)
+		balance_lbl.text = f"{balance:+}"
 		balance_lbl.resizeToContent()
 		# 38
 		balance_lbl.position = (70 - balance_lbl.size[0],  74) # see _update_gold
@@ -590,8 +590,8 @@ class ResourceOverviewBar:
 			data.balance
 		]
 		for (i, numbers) in enumerate(figures):
-			label = self.stats_gui.child_finder("resbar_stats_entry_{}".format(i))
-			label.text = "{:+d}".format(numbers)
+			label = self.stats_gui.child_finder(f"resbar_stats_entry_{i}")
+			label.text = f"{numbers:+d}"
 
 	def _hide_stats(self):
 		"""Inverse of show_stats"""
@@ -622,15 +622,15 @@ class ResourceOverviewBar:
 			# Keep in sync with comment there until we can use that data:
 			# ./content/gui/xml/ingame/hud/resource_overview_bar_stats.xml
 			box = HBox(padding=0, min_size=(70, 0))
-			box.name = "resbar_stats_line_{}".format(num)
+			box.name = f"resbar_stats_line_{num}"
 			box.helptext = helptext
 			#TODO Fix icon size; looks like not 16x16 a surprising amount of times.
 			box.addChild(Icon(image=image))
 			box.addChild(Spacer())
-			box.addChild(Label(name="resbar_stats_entry_{}".format(num)))
+			box.addChild(Label(name=f"resbar_stats_entry_{num}"))
 			#TODO This label is a workaround for some fife font bug,
 			# probably http://github.com/fifengine/fifengine/issues/666.
-			templabel = Label(name="resbar_stats_whatever_{}".format(num))
+			templabel = Label(name=f"resbar_stats_whatever_{num}")
 			box.addChild(templabel)
 			if num == len(images) - 1:
 				# The balance line (last one) gets bold font.

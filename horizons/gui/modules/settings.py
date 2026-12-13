@@ -242,13 +242,13 @@ class SettingsDialog(PickBeltWidget, Window):
 		a '%' suffix."""
 		value_label = self.widget.findChild(name=widget.name + '_value')
 		value = {
-			'volume_music': lambda x: '{:d}%'.format(int(500 * x)),
-			'volume_effects': lambda x: '{:d}%'.format(int(200 * x)),
-			'mousesensitivity': lambda x: '{:.1f}x'.format(10 * x),
-			'autosaveinterval': lambda x: '{:.1f}'.format(x),
-			'autosavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'quicksavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'scrollspeed': lambda x: '{:.1f}'.format(x),
+			'volume_music': lambda x: f'{int(500 * x):d}%',
+			'volume_effects': lambda x: f'{int(200 * x):d}%',
+			'mousesensitivity': lambda x: f'{10 * x:.1f}x',
+			'autosaveinterval': lambda x: f'{x:.1f}',
+			'autosavemaxcount': lambda x: f'{int(x):d}',
+			'quicksavemaxcount': lambda x: f'{int(x):d}',
+			'scrollspeed': lambda x: f'{x:.1f}',
 		}[widget.name](widget.value)
 		value_label.text = value
 

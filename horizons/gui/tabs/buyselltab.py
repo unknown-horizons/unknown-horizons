@@ -147,7 +147,7 @@ class BuySellTab(TabInterface):
 			slot.id = i
 			slot.action = 'buy'
 			slot.res = None
-			slot.name = "slot_{:d}".format(i)
+			slot.name = f"slot_{i:d}"
 			slot.findChild(name='button').capture(self.handle_click, event_name='mouseClicked')
 			slot.findChild(name='button').path = self.dummy_icon_path
 			slider = slot.findChild(name="slider")
@@ -225,7 +225,7 @@ class BuySellTab(TabInterface):
 			# use some python magic to assign a res attribute to the slot to
 			# save which resource_id it stores
 			slider.capture(Callback(self.slider_adjust, resource_id, slot.id))
-			slot.findChild(name="amount").text = "{amount:-5d}t".format(amount=value)
+			slot.findChild(name="amount").text = f"{value:-5d}t"
 			icon = slot.findChild(name="icon")
 			inventory = self.trade_post.get_inventory()
 			filled = (100 * inventory[resource_id]) // inventory.get_limit(resource_id)
@@ -273,7 +273,7 @@ class BuySellTab(TabInterface):
 		slider = self.slot_widgets[slot_id].findChild(name="slider")
 		limit = int(slider.value)
 		self.set_slot_info(slot_id, resource_id, self.slot_widgets[slot_id].action == "sell", limit)
-		self.slot_widgets[slot_id].findChild(name="amount").text = "{amount:-5d}t".format(amount=limit)
+		self.slot_widgets[slot_id].findChild(name="amount").text = f"{limit:-5d}t"
 		self.slot_widgets[slot_id].adaptLayout()
 		self._update_hint(slot_id)
 
