@@ -59,7 +59,7 @@ class BehaviorComponent:
 	def certainty(self, action_name, **environment):
 		certainty = self._certainty[action_name](**environment)
 		assert certainty is not None, "Certainty function returned None " \
-			"instead of a float. Certainty in {0!s} for {1!s}". \
+			"instead of a float. Certainty in {!s} for {!s}". \
 			format(self.__class__.__name__, action_name)
 		return certainty
 
@@ -120,14 +120,14 @@ class BehaviorPirateRoutine(BehaviorComponent):
 				else:
 					self._sail_random(ship)
 
-			self.log.debug('BehaviorPirateRoutine: Ship:{0!s} no_one_in_sight'.
+			self.log.debug('BehaviorPirateRoutine: Ship:{!s} no_one_in_sight'.
 				format(ship.get_component(NamedComponent).name))
 
 	def trading_ships_in_sight(self, **environment):
 		ship_group = environment['ship_group']
 		for ship in ship_group:
 			self._chase_closest_ship(ship)
-			self.log.debug('BehaviorPirateRoutine: Ship:{0!s} trading_ships_in_sight'.
+			self.log.debug('BehaviorPirateRoutine: Ship:{!s} trading_ships_in_sight'.
 				format(ship.get_component(NamedComponent).name))
 
 	def _arrived(self, ship):
@@ -136,7 +136,7 @@ class BehaviorPirateRoutine(BehaviorComponent):
 		Practically only changes ship state to idle.
 		"""
 		owner = ship.owner
-		self.log.debug('Player {0!s}: Ship {1!s}: arrived at destination after "{2!s}"'.
+		self.log.debug('Player {!s}: Ship {!s}: arrived at destination after "{!s}"'.
 			format(owner.name, ship.get_component(NamedComponent).name, owner.ships[ship]))
 		owner.ships[ship] = owner.shipStates.idle
 
@@ -148,7 +148,7 @@ class BehaviorPirateRoutine(BehaviorComponent):
 
 			# if ship was caught
 			if ship.position.distance(pirate_ship.position) <= self.pirate_caught_ship_radius:
-				self.log.debug('Pirate {0!s}: Ship {1!s}({2!s}) caught {3!s}'.
+				self.log.debug('Pirate {!s}: Ship {!s}({!s}) caught {!s}'.
 					format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 						owner.ships[pirate_ship], ship))
 				self._sail_home(pirate_ship)
@@ -156,11 +156,11 @@ class BehaviorPirateRoutine(BehaviorComponent):
 				try:
 					pirate_ship.move(Circle(ship.position, self.pirate_caught_ship_radius - 1), Callback(self._sail_home, pirate_ship))
 					owner.ships[pirate_ship] = owner.shipStates.chasing_ship
-					self.log.debug('Pirate {0!s}: Ship {1!s}({2!s}) chasing {3!s}'.
+					self.log.debug('Pirate {!s}: Ship {!s}({!s}) chasing {!s}'.
 						format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 							owner.ships[pirate_ship], ship.get_component(NamedComponent).name))
 				except MoveNotPossible:
-					self.log.debug('Pirate {0!s}: Ship {1!s}({2!s}) unable to chase the closest ship {3!s}'.
+					self.log.debug('Pirate {!s}: Ship {!s}({!s}) unable to chase the closest ship {!s}'.
 						format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 							owner.ships[pirate_ship], ship.get_component(NamedComponent).name))
 					owner.ships[pirate_ship] = owner.shipStates.idle
@@ -170,12 +170,12 @@ class BehaviorPirateRoutine(BehaviorComponent):
 		try:
 			pirate_ship.move(Circle(owner.home_point, self.pirate_home_radius), Callback(self._arrived, pirate_ship))
 			owner.ships[pirate_ship] = owner.shipStates.going_home
-			self.log.debug('Pirate {0!s}: Ship {1!s}({2!s}): sailing home at {3!s}'.
+			self.log.debug('Pirate {!s}: Ship {!s}({!s}): sailing home at {!s}'.
 				format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 					owner.ships[pirate_ship], owner.home_point))
 		except MoveNotPossible:
 			owner.ships[pirate_ship] = owner.shipStates.idle
-			self.log.debug('Pirate {0!s}: Ship {1!s}: unable to move home at {2!s}'.
+			self.log.debug('Pirate {!s}: Ship {!s}: unable to move home at {!s}'.
 				format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 					owner.home_point))
 
@@ -187,12 +187,12 @@ class BehaviorPirateRoutine(BehaviorComponent):
 		try:
 			pirate_ship.move(point, Callback(self._arrived, pirate_ship))
 			owner.ships[pirate_ship] = owner.shipStates.moving_random
-			self.log.debug('Pirate {0!s}: Ship {1!s}({2!s}): moving random at {3!s}'.
+			self.log.debug('Pirate {!s}: Ship {!s}({!s}): moving random at {!s}'.
 				format(owner.worldid, pirate_ship.get_component(NamedComponent).name,
 					owner.ships[pirate_ship], point))
 		except MoveNotPossible:
 			owner.ships[pirate_ship] = owner.shipStates.idle
-			self.log.debug('Pirate {0!s}: Ship {1!s}: unable to move random at {2!s}'.
+			self.log.debug('Pirate {!s}: Ship {!s}: unable to move random at {!s}'.
 				format(owner.worldid, pirate_ship.get_component(NamedComponent).name, point))
 
 
@@ -502,7 +502,7 @@ class BehaviorDiplomatic(BehaviorComponent):
 		balance = self.owner.strategy_manager.calculate_player_balance(player)
 		relationship_score = self.calculate_relationship_score(balance, self.weights)
 		action = self._get_action(relationship_score, **parameters)
-		self.log.debug("{0!s} vs {1!s} | Dipomacy: balance:{2!s}, relationship_score:{3!s}, action:{4!s}".
+		self.log.debug("{!s} vs {!s} | Dipomacy: balance:{!s}, relationship_score:{!s}, action:{!s}".
 			format(self.owner.name, player.name, balance, relationship_score, action))
 		self._perform_action(action, **environment)
 
@@ -780,7 +780,7 @@ class BehaviorBreakDiplomacy(BehaviorComponent):
 
 		if not self.session.world.diplomacy.are_enemies(self.owner, enemies[0].owner):
 			AddEnemyPair(self.owner, enemies[0].owner).execute(self.session)
-		BehaviorComponent.log.info('Player:{0!s} broke diplomacy with {1!s}'
+		BehaviorComponent.log.info('Player:{!s} broke diplomacy with {!s}'
 			.format(self.owner.name, enemies[0].owner.name))
 
 

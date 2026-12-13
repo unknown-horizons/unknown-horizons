@@ -87,10 +87,10 @@ class SafeUnpickler:
 		if not (isinstance(obj, type) and obj.__name__ in allowed and isinstance(name, str)):
 			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute lookup')
 		if name.startswith('_'):
-			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{0}"'.format(name))
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{}"'.format(name))
 		attr = obj.__dict__.get(name)
 		if not (isinstance(attr, type) and attr.__module__ == obj.__module__):
-			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{0}"'.format(name))
+			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{}"'.format(name))
 		return attr
 
 	@staticmethod
@@ -114,12 +114,12 @@ class SafeUnpickler:
 			return cls._safe_encode
 		if module not in PICKLE_SAFE[PICKLE_RECIEVE_FROM]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe module "{0}" (class="{1}")'.
+				'Attempting to unpickle unsafe module "{}" (class="{}")'.
 				format(module, name))
 		mod = importlib.import_module(module)
 		if name not in PICKLE_SAFE[PICKLE_RECIEVE_FROM][module]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe class "{0}" (module="{1}")'.
+				'Attempting to unpickle unsafe class "{}" (module="{}")'.
 				format(name, module))
 		klass = getattr(mod, name)
 		return klass

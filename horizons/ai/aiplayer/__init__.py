@@ -492,7 +492,7 @@ class AIPlayer(GenericAI):
 		AbstractFarm.clear_cache()
 
 	def __str__(self):
-		return 'AI({0!s}/{1!s})'.format(getattr(self, 'name', 'unknown'),
+		return 'AI({!s}/{!s})'.format(getattr(self, 'name', 'unknown'),
 			getattr(self, 'worldid', 'none'))
 
 	def early_end(self) -> None:

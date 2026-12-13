@@ -231,7 +231,7 @@ class UhDbAccessor(DbReader):
 		"""
 		used_names_placeholder = ', '.join(['?'] * len(used_names))
 		sql = "SELECT name FROM ainames \
-				WHERE name NOT IN ({0}) AND \
+				WHERE name NOT IN ({}) AND \
 					  (locale IS NULL OR locale = ?) \
 				ORDER BY random() \
 				LIMIT 1".format(used_names_placeholder)

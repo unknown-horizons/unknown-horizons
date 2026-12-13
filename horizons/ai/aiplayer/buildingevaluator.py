@@ -183,7 +183,7 @@ class BuildingEvaluator:
 
 	def __str__(self):
 		point = self.builder.position.origin
-		return '{0!s} at {1:d}, {2:d} with value {3:f}'. \
+		return '{!s} at {:d}, {:d} with value {:f}'. \
 			format(self.__class__.__name__, point.x, point.y, self.value)
 
 	@classmethod

@@ -224,7 +224,7 @@ class UnitEntry:
 		try:
 			Icon(image=path)
 		except fife.NotFound:
-			self.log.warning('Missing unit thumbnail {0}'.format(path))
+			self.log.warning('Missing unit thumbnail {}'.format(path))
 			path = template.format(unit_id='unknown_unit')
 		return path
 

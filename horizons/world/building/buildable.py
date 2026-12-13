@@ -395,7 +395,7 @@ class BuildableLine(Buildable):
 			# build path
 			nodes = ChainMap(island.path_nodes.nodes, island.barrier_nodes.nodes)
 		else:
-			raise Exception('BuildableLine does not support building id {0}'.format(cls.id))
+			raise Exception('BuildableLine does not support building id {}'.format(cls.id))
 
 		path = a_star_find_path(point1.to_tuple(), point2.to_tuple(), nodes, rotation in (45, 225))
 		if path is None: # can't find a path between these points

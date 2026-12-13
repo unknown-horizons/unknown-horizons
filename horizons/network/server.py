@@ -192,12 +192,12 @@ class Server:
 		"""
 		Main loop of the server
 		"""
-		logging.info("Starting up server on {0!s}:{1:d}".format(self.hostname, self.port))
+		logging.info("Starting up server on {!s}:{:d}".format(self.hostname, self.port))
 		try:
 			self.host = enet.Host(enet.Address(self.hostname, self.port), MAX_PEERS, 0, 0, 0)
 		except (OSError, MemoryError) as e:
 			# these exceptions do not provide any information.
-			raise network.NetworkException("Unable to create network structure: {0!s}".format(e)) from e
+			raise network.NetworkException("Unable to create network structure: {!s}".format(e)) from e
 
 		logging.debug("Entering the main loop...")
 		while True:
@@ -213,7 +213,7 @@ class Server:
 			elif event.type == enet.EVENT_TYPE_RECEIVE:
 				self.events.broadcast("on_receive_data", event)
 			else:
-				logging.warning("Invalid packet ({0})".format(event.type))
+				logging.warning("Invalid packet ({})".format(event.type))
 
 	def send(self, peer: 'enet.Peer', packet: packets.packet):
 		"""
@@ -246,7 +246,7 @@ class Server:
 		"""
 		Disconnect a client.
 		"""
-		logging.debug("[DISCONNECT] Disconnecting client {0!s}".format(peer.address))
+		logging.debug("[DISCONNECT] Disconnecting client {!s}".format(peer.address))
 		try:
 			if later:
 				peer.disconnect_later()

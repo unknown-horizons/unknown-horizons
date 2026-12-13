@@ -546,9 +546,9 @@ class GuiHelper:
 		nested.
 		"""
 		def visitor(w, level):
-			print('  ' * level, '<{0} name="{1}">'.format(w.__class__.__name__, w.name))
+			print('  ' * level, '<{} name="{}">'.format(w.__class__.__name__, w.name))
 			for child in self._get_children(w):
 				visitor(child, level + 1)
-			print('  ' * level, '</{0}>'.format(w.__class__.__name__))
+			print('  ' * level, '</{}>'.format(w.__class__.__name__))
 
 		visitor(widget, 0)
