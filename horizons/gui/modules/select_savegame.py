@@ -258,7 +258,7 @@ class SelectSavegameDialog(Dialog):
 			try:
 				os.unlink(selected_file)
 				return True
-			except:
+			except OSError:
 				self._windows.open_popup(T("Error!"), T("Failed to delete savefile!"))
 				return False
 		else: # player cancelled deletion

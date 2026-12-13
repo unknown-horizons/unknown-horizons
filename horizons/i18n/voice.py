@@ -126,7 +126,7 @@ def eval_category_name(category):
 	cat_name = None
 	try:
 		cat_name = getattr(Speech, category)
-	except:
+	except AttributeError:
 		print("Incorrect name of speech category: {}".format(category))
 		print("You might want to add this here in voice.py.")
 	return cat_name

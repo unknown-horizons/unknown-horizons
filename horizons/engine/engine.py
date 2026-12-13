@@ -125,13 +125,13 @@ class Fife:
 		try:
 			self.engine_settings.setWindowTitle(self._finalSetting['WindowTitle'])
 			self.engine_settings.setWindowIcon(self._finalSetting['WindowIcon'])
-		except:
+		except Exception:
 			pass
 
 		try:
 			self.engine_settings.setFrameLimitEnabled(self._finalSetting['FrameLimitEnabled'])
 			self.engine_settings.setFrameLimit(self._finalSetting['FrameLimit'])
-		except:
+		except Exception:
 			pass
 
 		with contextlib.suppress(BaseException):

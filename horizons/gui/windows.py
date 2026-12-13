@@ -416,7 +416,7 @@ class WindowManager:
 			                 msg)
 		except SystemExit: # user really wants us to die
 			raise
-		except:
+		except Exception:
 			# could be another game error, try to be persistent in showing the error message
 			# else the game would be gone without the user being able to read the message.
 			if _first:
