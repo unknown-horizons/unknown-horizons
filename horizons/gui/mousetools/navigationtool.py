@@ -116,25 +116,22 @@ class NavigationTool(CursorTool):
 		super().remove()
 
 	def mousePressed(self, evt):
-		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				self._last_mmb_scroll_point = (evt.getX(), evt.getY())
-				self.middle_scroll_active = True
+		if evt.getButton() == fife.MouseEvent.MIDDLE and horizons.globals.fife.get_uh_setting("MiddleMousePan"):
+			self._last_mmb_scroll_point = (evt.getX(), evt.getY())
+			self.middle_scroll_active = True
 
 	def mouseReleased(self, evt):
-		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				self.middle_scroll_active = False
+		if evt.getButton() == fife.MouseEvent.MIDDLE and horizons.globals.fife.get_uh_setting("MiddleMousePan"):
+			self.middle_scroll_active = False
 
 	def mouseDragged(self, evt):
 		self.consumed_by_widgets = evt.isConsumedByWidgets()
 		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				if self.middle_scroll_active:
-					scroll_by = (self._last_mmb_scroll_point[0] - evt.getX(),
-					             self._last_mmb_scroll_point[1] - evt.getY())
-					self.session.view.scroll(*scroll_by)
-					self._last_mmb_scroll_point = (evt.getX(), evt.getY())
+			if horizons.globals.fife.get_uh_setting("MiddleMousePan") and self.middle_scroll_active:
+				scroll_by = (self._last_mmb_scroll_point[0] - evt.getX(),
+				             self._last_mmb_scroll_point[1] - evt.getY())
+				self.session.view.scroll(*scroll_by)
+				self._last_mmb_scroll_point = (evt.getX(), evt.getY())
 		else:
 			# Else the event will mistakenly be delegated if the left mouse button is hit while
 			# scrolling using the middle mouse button

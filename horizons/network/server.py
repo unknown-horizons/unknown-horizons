@@ -400,9 +400,8 @@ class Server:
 		language.
 		"""
 		logging.debug("[PROPS] {}".format(player))
-		if hasattr(packet, 'lang'):
-			if packet.lang in self.i18n:
-				player.gettext = self.i18n[packet.lang].gettext
+		if hasattr(packet, 'lang') and packet.lang in self.i18n:
+			player.gettext = self.i18n[packet.lang].gettext
 		self.send(player.peer, packets.cmd_ok())
 
 	def on_creategame(self, player: Player, packet: packets.client.cmd_creategame):

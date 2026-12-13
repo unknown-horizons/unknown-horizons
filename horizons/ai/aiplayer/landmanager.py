@@ -118,9 +118,8 @@ class LandManager(WorldObject):
 		for resource_id, building_ids in {RES.RAW_CLAY: [BUILDINGS.CLAY_DEPOSIT, BUILDINGS.CLAY_PIT], RES.RAW_IRON: [BUILDINGS.MOUNTAIN, BUILDINGS.MINE],
 											RES.STONE_DEPOSIT: [BUILDINGS.STONE_DEPOSIT, BUILDINGS.STONE_PIT]}.items():
 			for building in self.island.buildings:
-				if building.id in building_ids:
-					if building.get_component(StorageComponent).inventory[resource_id] > 0:
-						self.resource_deposits[resource_id].append(self.island.ground_map[building.position.origin.to_tuple()])
+				if building.id in building_ids and building.get_component(StorageComponent).inventory[resource_id] > 0:
+					self.resource_deposits[resource_id].append(self.island.ground_map[building.position.origin.to_tuple()])
 
 	def _divide_island(self):
 		"""Divide the whole island between the purposes. The proportions depend on the personality."""

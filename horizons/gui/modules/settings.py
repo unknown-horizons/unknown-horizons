@@ -200,10 +200,9 @@ class SettingsDialog(PickBeltWidget, Window):
 		self._settings.apply()
 		self._settings.save()
 
-		if restart_required:
-			if self.restart_promt():
-				horizons.globals.fife.engine.destroy()
-				os.execv(sys.executable, [sys.executable] + sys.argv)
+		if restart_required and self.restart_promt():
+			horizons.globals.fife.engine.destroy()
+			os.execv(sys.executable, [sys.executable] + sys.argv)
 
 		self._windows.close()
 

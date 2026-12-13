@@ -154,9 +154,8 @@ def write_translated_yaml(fileish, where, metadata, generator):
 		loaded_yaml = yaml.safe_load(''.join(yamlish))
 		all_events = []
 		for event in loaded_yaml:
-			if isinstance(event, str):
-				if event.strip():
-					event = translate(event)
+			if isinstance(event, str) and event.strip():
+				event = translate(event)
 			if isinstance(event, list):
 				widget = event[0]
 				if widget in ('Gallery', 'Image', 'Pagebreak'):

@@ -136,14 +136,13 @@ class SelectMultiTab(TabInterface):
 		self.instances.remove(instance)
 		instance.discard_remove_listener(Callback(self.on_instance_removed, instance))
 
-		if self.widget.isVisible():
-			if len(self.instances) < 2:
-				# hide the multi-selection tab
-				instance.session.ingame_gui.hide_menu()
-				# if one unit remains, show its menu
-				if len(self.instances) == 1:
-					self.instances[0].get_component(SelectableComponent).show_menu()
-				return
+		if self.widget.isVisible() and len(self.instances) < 2:
+			# hide the multi-selection tab
+			instance.session.ingame_gui.hide_menu()
+			# if one unit remains, show its menu
+			if len(self.instances) == 1:
+				self.instances[0].get_component(SelectableComponent).show_menu()
+			return
 
 		self.type_number[instance.id] -= 1
 		if self.type_number[instance.id] == 0:

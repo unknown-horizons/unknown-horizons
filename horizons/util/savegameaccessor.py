@@ -94,9 +94,8 @@ class SavegameAccessor(DbReader):
 			self('INSERT INTO metadata VALUES(?, ?)', 'random_island_sequence',
 				' '.join(random_island_sequence))
 
-		if options is not None:
-			if options.map_padding is not None:
-				self("INSERT INTO map_properties VALUES(?, ?)", 'padding', options.map_padding)
+		if options is not None and options.map_padding is not None:
+			self("INSERT INTO map_properties VALUES(?, ?)", 'padding', options.map_padding)
 
 		if not os.path.exists(self._map_path):
 			raise MapFileNotFound("Map file " + str(self._map_path) + " not found!")

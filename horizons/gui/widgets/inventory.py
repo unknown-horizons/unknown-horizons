@@ -159,15 +159,14 @@ class Inventory(Container):
 		height = ImageFillStatusButton.CELL_SIZE[1] * len(self._res_order) // self.items_per_line
 		self.min_size = (self.min_size[0], height)
 
-		if isinstance(self._inventory, TotalStorage):
-			# if it's full, the additional slots have to be marked as unusable (#1686)
-			# check for any res, the res type doesn't matter here
-			if not self._inventory.get_free_space_for(0):
-				for _i in range(index, self.items_per_line):
-					button = Icon(image=self.__class__.UNUSABLE_SLOT_IMAGE)
-					# set min & max_size to prevent pychan to expand this dynamic widget (icon)
-					button.min_size = button.max_size = ImageFillStatusButton.ICON_SIZE
-					current_hbox.addChild(button)
+		# if it's full, the additional slots have to be marked as unusable (#1686)
+		# check for any res, the res type doesn't matter here
+		if isinstance(self._inventory, TotalStorage) and not self._inventory.get_free_space_for(0):
+			for _i in range(index, self.items_per_line):
+				button = Icon(image=self.__class__.UNUSABLE_SLOT_IMAGE)
+				# set min & max_size to prevent pychan to expand this dynamic widget (icon)
+				button.min_size = button.max_size = ImageFillStatusButton.ICON_SIZE
+				current_hbox.addChild(button)
 
 		if self.display_legend:
 			limit = self._inventory.get_limit(None)
@@ -189,7 +188,6 @@ class Inventory(Container):
 		assert callable(action)
 
 		def _find_widget(widget):
-			if isinstance(widget, ImageFillStatusButton):
-				if filt is None or filt(widget):
-					action(widget)
+			if isinstance(widget, ImageFillStatusButton) and (filt is None or filt(widget)):
+				action(widget)
 		self.deepApply(_find_widget)

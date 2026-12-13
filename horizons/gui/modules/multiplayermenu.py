@@ -169,10 +169,9 @@ class MultiplayerMenu(Window):
 				self._windows.open_error_popup(headline, descr, advice, str(err))
 				return False
 
-		if NetworkInterface().is_joined:
-			if not NetworkInterface().leavegame():
-				self._windows.close()
-				return False
+		if NetworkInterface().is_joined and not NetworkInterface().leavegame():
+			self._windows.close()
+			return False
 
 		return True
 
@@ -205,9 +204,8 @@ class MultiplayerMenu(Window):
 		@param play_sound: whether to play the refresh sound
 		@return bool, whether refresh worked
 		"""
-		if play_sound:
-			if not horizons.globals.fife.get_uh_setting("MuteUISounds"):
-				AmbientSoundComponent.play_special('refresh')
+		if play_sound and not horizons.globals.fife.get_uh_setting("MuteUISounds"):
+			AmbientSoundComponent.play_special('refresh')
 
 		self._games = NetworkInterface().get_active_games()
 		if self._games is None:

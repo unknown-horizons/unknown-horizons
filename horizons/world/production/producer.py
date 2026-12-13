@@ -143,9 +143,8 @@ class Producer(Component):
 		owner_inventory = self.instance._get_owner_inventory()
 
 		# not really fancy way of selecting special production class
-		if self.settler_upgrade_lines:
-			if id == self.settler_upgrade_lines.get_production_line_id(self.instance.level + 1):
-				production_class = SingleUseProduction
+		if self.settler_upgrade_lines and id == self.settler_upgrade_lines.get_production_line_id(self.instance.level + 1):
+			production_class = SingleUseProduction
 
 		return production_class(inventory=self.instance.get_component(StorageComponent).inventory,
 		                        owner_inventory=owner_inventory, prod_id=id, prod_data=data,

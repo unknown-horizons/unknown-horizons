@@ -161,9 +161,8 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 
 	def _on_change_upgrade_permissions(self, message):
 		production = self._upgrade_production
-		if production is not None:
-			if production.is_paused() == self.upgrade_allowed:
-				ToggleActive(self.get_component(Producer), production).execute(self.session, True)
+		if production is not None and production.is_paused() == self.upgrade_allowed:
+			ToggleActive(self.get_component(Producer), production).execute(self.session, True)
 
 	@property
 	def happiness(self):
@@ -378,13 +377,12 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 		if not self.owner.is_local_player:
 			return # only check this for local player
 		for building in self.get_buildings_in_range():
-			if building.id == BUILDINGS.MAIN_SQUARE:
-				if StaticPather.get_path_on_roads(self.island, self, building) is not None:
-					# a main square is in range
-					if hasattr(self, "_main_square_status_icon"):
-						RemoveStatusIcon.broadcast(self, self, SettlerNotConnectedStatus)
-						del self._main_square_status_icon
-					return
+			if building.id == BUILDINGS.MAIN_SQUARE and StaticPather.get_path_on_roads(self.island, self, building) is not None:
+				# a main square is in range
+				if hasattr(self, "_main_square_status_icon"):
+					RemoveStatusIcon.broadcast(self, self, SettlerNotConnectedStatus)
+					del self._main_square_status_icon
+				return
 		if not hasattr(self, "_main_square_status_icon"):
 			self._main_square_status_icon = SettlerNotConnectedStatus(self) # save ref for removal later
 			AddStatusIcon.broadcast(self, self._main_square_status_icon)

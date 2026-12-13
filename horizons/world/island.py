@@ -302,9 +302,8 @@ class Island(BuildingOwner, WorldObject):
 		assert building not in buildings_to_abandon
 
 		# Confirm with user before abandoning buildings
-		if buildings_to_abandon:
-			if not self.confirm_dialog_to_abandon_buildings(buildings_to_abandon):
-				return  # User cancelled - don't abandon buildings, don't remove settlement range
+		if buildings_to_abandon and not self.confirm_dialog_to_abandon_buildings(buildings_to_abandon):
+			return  # User cancelled - don't abandon buildings, don't remove settlement range
 
 		self.abandon_buildings(buildings_to_abandon)
 

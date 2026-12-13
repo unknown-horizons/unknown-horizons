@@ -80,16 +80,15 @@ class DisasterManager:
 			return
 		for settlement in self.session.world.settlements:
 			for disaster in self.disasters:
-				if settlement not in self._active_disaster:
-					if self.session.random.random() <= disaster.SEED_CHANCE:
-						if disaster.can_breakout(settlement):
-							self.log.debug("Seeding disaster: %s", disaster)
-							cata = disaster(settlement, self)
-							cata.breakout()
-							self._active_disaster[settlement] = cata
-						else:
-							self.log.debug("Disaster %s would breakout apply but can't breakout",
-							               disaster)
+				if settlement not in self._active_disaster and self.session.random.random() <= disaster.SEED_CHANCE:
+					if disaster.can_breakout(settlement):
+						self.log.debug("Seeding disaster: %s", disaster)
+						cata = disaster(settlement, self)
+						cata.breakout()
+						self._active_disaster[settlement] = cata
+					else:
+						self.log.debug("Disaster %s would breakout apply but can't breakout",
+						               disaster)
 
 	def end_disaster(self, settlement):
 		# End the disaster

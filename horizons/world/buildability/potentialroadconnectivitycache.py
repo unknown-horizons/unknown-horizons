@@ -89,7 +89,6 @@ class PotentialRoadConnectivityCache:
 			if coords in self.area_numbers:
 				areas1.add(self.area_numbers[coords])
 		for coords in coords_set2:
-			if coords in self.area_numbers:
-				if self.area_numbers[coords] in areas1:
-					return True
+			if coords in self.area_numbers and self.area_numbers[coords] in areas1:
+				return True
 		return False

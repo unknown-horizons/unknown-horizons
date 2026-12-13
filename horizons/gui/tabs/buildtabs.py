@@ -112,9 +112,8 @@ class BuildTab(TabInterface):
 		self.tabindex = tabindex
 		self.build_callback = build_callback
 		self.unlocking_strategy = unlocking_strategy
-		if self.unlocking_strategy != self.__class__.unlocking_strategies.tab_per_tier:
-			if not helptext and not headline:
-				raise InvalidBuildMenuFileFormat("helptext definition is missing.")
+		if self.unlocking_strategy != self.__class__.unlocking_strategies.tab_per_tier and not helptext and not headline:
+			raise InvalidBuildMenuFileFormat("helptext definition is missing.")
 		self.row_definitions = rows
 		self.headline = T(headline) if headline else headline # don't translate None
 		self.helptext = T(helptext) if helptext else self.headline

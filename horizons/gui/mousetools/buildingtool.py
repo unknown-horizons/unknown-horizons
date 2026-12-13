@@ -334,11 +334,10 @@ class BuildingTool(NavigationTool):
 			if settlement is not None and settlement.owner != self.session.world.player:
 				settlement = None # no fraternizing with the enemy, else there would be peace
 
-			if self._class.id != BUILDINGS.WAREHOUSE:
-				# Player shouldn't be allowed to build in this case, else it can trigger
-				# a new_settlement notification
-				if settlement is None:
-					building.buildable = False
+			# Player shouldn't be allowed to build in this case, else it can trigger
+			# a new_settlement notification
+			if self._class.id != BUILDINGS.WAREHOUSE and settlement is None:
+				building.buildable = False
 
 			# check required resources
 			(enough_res, missing_res) = Build.check_resources(needed_resources, self._class.costs,
