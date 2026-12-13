@@ -290,9 +290,9 @@ class MPCheckupHashManager(MPPacketmanager):
 			if pkges[0].checkup_hash != pkg.checkup_hash:
 				if cb_diff is not None:
 					localplayerid = self.mpmanager.session.world.player.worldid
-					cb_diff("local" if pkges[0].player_id == localplayerid else "pl#{:02d}".format(pkges[0].player_id),
+					cb_diff("local" if pkges[0].player_id == localplayerid else f"pl#{pkges[0].player_id:02d}",
 						pkges[0].checkup_hash,
-						"local" if pkg.player_id == localplayerid else "pl#{:02d}".format(pkg.player_id),
+						"local" if pkg.player_id == localplayerid else f"pl#{pkg.player_id:02d}",
 						pkg.checkup_hash)
 				return False
 		return True

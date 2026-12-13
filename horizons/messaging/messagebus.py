@@ -85,10 +85,10 @@ class MessageBus(metaclass=Singleton):
 		# there shouldn't be anything left now, warn if there is
 		for messagetype, cb_list in self.global_receivers.items():
 			if cb_list:
-				self.log.debug("MessageBus: leftover global receivers {cb} for {messagetype}".format(cb=[str(i) for i in cb_list], messagetype=messagetype))
+				self.log.debug(f"MessageBus: leftover global receivers {[str(i) for i in cb_list]} for {messagetype}")
 		for messagetype, cb_list in self.local_receivers.items():
 			if cb_list:
-				self.log.debug("MessageBus: leftover local receivers {cb} for {messagetype}".format(cb=[str(i) for i in cb_list], messagetype=messagetype))
+				self.log.debug(f"MessageBus: leftover local receivers {[str(i) for i in cb_list]} for {messagetype}")
 
 		# suicide, next instance will be created on demand
 		self.__class__.destroy_instance()

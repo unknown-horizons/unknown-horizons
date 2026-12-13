@@ -39,8 +39,7 @@ class Message:
 	def __init__(self, sender, *args):
 		self.sender = sender
 		if len(self.arguments) != len(args):
-			raise TypeError('Unexpected number of arguments. Expected {:d}, received {:d}'.format(
-				len(self.arguments), len(args)))
+			raise TypeError(f'Unexpected number of arguments. Expected {len(self.arguments):d}, received {len(args):d}')
 
 		for arg, value in zip(self.arguments, args, strict=True):
 			setattr(self, arg, value)
