@@ -54,7 +54,7 @@ class Fleet(WorldObject):
 	def __init__(self, ships, destroy_callback=None):
 		super().__init__()
 
-		assert ships, "request to create a fleet from  {} ships".format(len(ships))
+		assert ships, f"request to create a fleet from  {len(ships)} ships"
 		self.__init(ships, destroy_callback)
 
 	def __init(self, ships, destroy_callback=None):
@@ -83,7 +83,7 @@ class Fleet(WorldObject):
 				x, y, radius = self.destination.center.x, self.destination.center.y, self.destination.radius
 				db("UPDATE fleet SET dest_x = ?, dest_y = ?, radius = ? WHERE fleet_id = ?", x, y, radius, self.worldid)
 			else:
-				raise AssertionError("destination is neither a Circle nor a Point: {}".format(self.destination.__class__.__name__))
+				raise AssertionError(f"destination is neither a Circle nor a Point: {self.destination.__class__.__name__}")
 
 		if hasattr(self, "ratio"):
 			db("UPDATE fleet SET ratio = ? WHERE fleet_id = ?", self.ratio, self.worldid)
@@ -254,9 +254,7 @@ class Fleet(WorldObject):
 
 	def __str__(self):
 		if hasattr(self, '_ships'):
-			ships_str = "\n   " + "\n   ".join(["{} (fleet state:{})".format(
-				ship.get_component(NamedComponent).name,
-				self._ships[ship]) for ship in self._ships])
+			ships_str = "\n   " + "\n   ".join([f"{ship.get_component(NamedComponent).name} (fleet state:{self._ships[ship]})" for ship in self._ships])
 		else:
 			ships_str = 'N/A'
 		return "Fleet: {} , state: {}, ships:{}".format(

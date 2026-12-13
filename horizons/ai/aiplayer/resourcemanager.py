@@ -335,8 +335,7 @@ class ResourceManager(WorldObject):
 	def __str__(self):
 		if not hasattr(self, "settlement_manager"):
 			return 'UninitializedResourceManager'
-		result = 'ResourceManager({}, {:d})'.format(
-			self.settlement_manager.settlement.get_component(NamedComponent).name, self.worldid)
+		result = f'ResourceManager({self.settlement_manager.settlement.get_component(NamedComponent).name}, {self.worldid:d})'
 		for resource_manager in self._data.values():
 			res = resource_manager.resource_id
 			if res not in [RES.FOOD, RES.TEXTILE, RES.BRICKS]:
@@ -489,8 +488,7 @@ class SingleResourceManager(WorldObject):
 	def __str__(self):
 		if not hasattr(self, "resource_id"):
 			return 'UninitializedSingleResourceManager'
-		result = 'Resource {:d} production {:.5f}/{:.5f} ({:.5f} low priority)'.format(
-			self.resource_id, self.available, self.total, self.low_priority)
+		result = f'Resource {self.resource_id:d} production {self.available:.5f}/{self.total:.5f} ({self.low_priority:.5f} low priority)'
 		for quota_holder, (quota, priority) in self.quotas.items():
 			result += '\n  {}quota assignment {:.5f} to {}'.format(
 				'priority ' if priority else '', quota, quota_holder)
@@ -536,7 +534,7 @@ class SimpleProductionChainSubtree:
 
 	def assign_identifier(self, prefix):
 		"""Recursively assign an identifier to this subtree to know which subtree owns which resource quota."""
-		self.identifier = '{}/{:d},{:d}'.format(prefix, self.resource_id, self.abstract_building.id)
+		self.identifier = f'{prefix}/{self.resource_id:d},{self.abstract_building.id:d}'
 		for child in self.children:
 			child.assign_identifier(self.identifier)
 

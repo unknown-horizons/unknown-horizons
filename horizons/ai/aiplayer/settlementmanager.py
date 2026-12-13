@@ -249,15 +249,15 @@ class SettlementManager(WorldObject):
 
 	def _set_taxes_and_permissions_prefix(self, prefix):
 		"""Set new tax settings and building permissions according to the prefix used in the personality file."""
-		sailor_taxes = getattr(self.personality, '{}_sailor_taxes'.format(prefix))
-		pioneer_taxes = getattr(self.personality, '{}_pioneer_taxes'.format(prefix))
-		settler_taxes = getattr(self.personality, '{}_settler_taxes'.format(prefix))
-		citizen_taxes = getattr(self.personality, '{}_citizen_taxes'.format(prefix))
-		merchants_taxes = getattr(self.personality, '{}_merchants_taxes'.format(prefix))
-		sailor_upgrades = getattr(self.personality, '{}_sailor_upgrades'.format(prefix))
-		pioneer_upgrades = getattr(self.personality, '{}_pioneer_upgrades'.format(prefix))
-		settler_upgrades = getattr(self.personality, '{}_settler_upgrades'.format(prefix))
-		citizen_upgrades = getattr(self.personality, '{}_citizen_upgrades'.format(prefix))
+		sailor_taxes = getattr(self.personality, f'{prefix}_sailor_taxes')
+		pioneer_taxes = getattr(self.personality, f'{prefix}_pioneer_taxes')
+		settler_taxes = getattr(self.personality, f'{prefix}_settler_taxes')
+		citizen_taxes = getattr(self.personality, f'{prefix}_citizen_taxes')
+		merchants_taxes = getattr(self.personality, f'{prefix}_merchants_taxes')
+		sailor_upgrades = getattr(self.personality, f'{prefix}_sailor_upgrades')
+		pioneer_upgrades = getattr(self.personality, f'{prefix}_pioneer_upgrades')
+		settler_upgrades = getattr(self.personality, f'{prefix}_settler_upgrades')
+		citizen_upgrades = getattr(self.personality, f'{prefix}_citizen_upgrades')
 		self._set_taxes_and_permissions(sailor_taxes, pioneer_taxes, settler_taxes, citizen_taxes, merchants_taxes,
 			sailor_upgrades, pioneer_upgrades, settler_upgrades, citizen_upgrades)
 

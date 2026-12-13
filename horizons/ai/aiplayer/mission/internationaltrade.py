@@ -95,8 +95,7 @@ class InternationalTrade(ShipMission):
 			self.settlement_manager.settlement.warehouse.position,
 			Callback(self._reached_my_settlement),
 			Callback(self._move_to_my_settlement),
-			'Unable to move to my settlement ({})'.format(
-				self.settlement_manager.settlement.get_component(NamedComponent).name))
+			f'Unable to move to my settlement ({self.settlement_manager.settlement.get_component(NamedComponent).name})')
 
 	def _get_max_sellable_amount(self, available_amount):
 		if self.sold_resource not in self.settlement.get_component(TradePostComponent).buy_list:
@@ -129,8 +128,7 @@ class InternationalTrade(ShipMission):
 			self.settlement.warehouse.position,
 			Callback(self._reached_other_settlement),
 			Callback(self._move_to_other_settlement),
-			'Unable to move to the other settlement ({})'.format(
-				self.settlement.get_component(NamedComponent).name))
+			f'Unable to move to the other settlement ({self.settlement.get_component(NamedComponent).name})')
 
 	def _get_max_buyable_amount(self):
 		if self.bought_resource is None:
@@ -154,7 +152,7 @@ class InternationalTrade(ShipMission):
 			if sellable_amount > 0:
 				BuyResource(self.settlement.get_component(TradePostComponent), self.ship, self.sold_resource, sellable_amount).execute(self.owner.session)
 				if self.bought_resource is None:
-					self.report_success('Sold {:d} of resource {:d}'.format(sellable_amount, self.sold_resource))
+					self.report_success(f'Sold {sellable_amount:d} of resource {self.sold_resource:d}')
 					return
 				else:
 					self.log.info('%s sold %d of resource %d', self, sellable_amount, self.sold_resource)
@@ -174,10 +172,8 @@ class InternationalTrade(ShipMission):
 			self.settlement_manager.settlement.warehouse.position,
 			Callback(self._returned_to_my_settlement),
 			Callback(self._return_to_my_settlement),
-			'Unable to return to {}'.format(
-				self.settlement_manager.settlement.get_component(NamedComponent).name))
+			f'Unable to return to {self.settlement_manager.settlement.get_component(NamedComponent).name}')
 
 	def _returned_to_my_settlement(self):
 		self._unload_all_resources(self.settlement_manager.settlement)
-		self.report_success('Unloaded the bought resources at {}'.format(
-			self.settlement_manager.settlement.get_component(NamedComponent).name))
+		self.report_success(f'Unloaded the bought resources at {self.settlement_manager.settlement.get_component(NamedComponent).name}')

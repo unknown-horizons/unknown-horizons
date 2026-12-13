@@ -224,7 +224,7 @@ class SingleResourceTradeManager(WorldObject):
 		self.resource_id = resource_id
 		self.quotas = {} # {quota_holder: amount, ...}
 		self.partners = {} # {settlement_manager_id: amount, ...}
-		self.identifier = '/{:d},{:d}/trade'.format(self.worldid, self.resource_id)
+		self.identifier = f'/{self.worldid:d},{self.resource_id:d}/trade'
 		self.building_ids = []
 		for abstract_building in AbstractBuilding.buildings.values():
 			if self.resource_id in abstract_building.lines:
@@ -343,15 +343,14 @@ class SingleResourceTradeManager(WorldObject):
 	def __str__(self):
 		if not hasattr(self, "resource_id"):
 			return "UninitializedSingleResourceTradeManager"
-		result = 'Resource {:d} import {:.5f}/{:.5f}'.format(
-			self.resource_id, self.available, self.total)
+		result = f'Resource {self.resource_id:d} import {self.available:.5f}/{self.total:.5f}'
 		for quota_holder, quota in self.quotas.items():
-			result += '\n  quota assignment {:.5f} to {}'.format(quota, quota_holder)
+			result += f'\n  quota assignment {quota:.5f} to {quota_holder}'
 		for settlement_manager_id, amount in self.partners.items():
 			try:
 				settlement = WorldObject.get_object_by_id(settlement_manager_id).settlement
 				settlement_name = settlement.get_component(NamedComponent).name
 			except WorldObjectNotFound:
 				settlement_name = 'unknown'
-			result += '\n  import {:.5f} from {}'.format(amount, settlement_name)
+			result += f'\n  import {amount:.5f} from {settlement_name}'
 		return result

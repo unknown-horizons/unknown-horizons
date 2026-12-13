@@ -74,7 +74,7 @@ class Goal:
 			return GOAL_RESULT.BLOCK_SETTLEMENT_RESOURCE_USAGE
 		elif result in [BUILD_RESULT.IMPOSSIBLE, BUILD_RESULT.UNKNOWN_ERROR, BUILD_RESULT.ALL_BUILT, BUILD_RESULT.SKIP]:
 			return GOAL_RESULT.SKIP
-		raise AssertionError('Unable to translate BUILD_RESULT {:d} to a GOAL_RESULT'.format(result))
+		raise AssertionError(f'Unable to translate BUILD_RESULT {result:d} to a GOAL_RESULT')
 
 	def __lt__(self, other):
 		if self.priority != other.priority:
@@ -82,5 +82,4 @@ class Goal:
 		return self.sequence_number < other.sequence_number
 
 	def __str__(self):
-		return 'Goal({:.2f}): {}({:d})'.format(
-			self.priority, self.__class__.__name__, self.sequence_number)
+		return f'Goal({self.priority:.2f}): {self.__class__.__name__}({self.sequence_number:d})'

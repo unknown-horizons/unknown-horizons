@@ -82,8 +82,7 @@ class SpecialDomesticTrade(ShipMission):
 			self.source_settlement_manager.settlement.warehouse.position,
 			Callback(self._reached_source_settlement),
 			Callback(self._move_to_source_settlement),
-			'Unable to move to the source settlement ({})'.format(
-				self.source_settlement_manager.settlement.get_component(NamedComponent).name))
+			f'Unable to move to the source settlement ({self.source_settlement_manager.settlement.get_component(NamedComponent).name})')
 
 	def _load_resources(self):
 		source_resource_manager = self.source_settlement_manager.resource_manager
@@ -126,8 +125,7 @@ class SpecialDomesticTrade(ShipMission):
 			self.destination_settlement_manager.settlement.warehouse.position,
 			Callback(self._reached_destination_settlement),
 			Callback(self._move_to_destination_settlement),
-			'Unable to move to the destination settlement ({})'.format(
-				self.destination_settlement_manager.settlement.get_component(NamedComponent).name))
+			f'Unable to move to the destination settlement ({self.destination_settlement_manager.settlement.get_component(NamedComponent).name})')
 
 	def _reached_destination_settlement(self):
 		self._unload_all_resources(self.destination_settlement_manager.settlement)

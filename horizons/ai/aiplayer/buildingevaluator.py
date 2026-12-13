@@ -183,8 +183,7 @@ class BuildingEvaluator:
 
 	def __str__(self):
 		point = self.builder.position.origin
-		return '{!s} at {:d}, {:d} with value {:f}'. \
-			format(self.__class__.__name__, point.x, point.y, self.value)
+		return f'{self.__class__.__name__!s} at {point.x:d}, {point.y:d} with value {self.value:f}'
 
 	@classmethod
 	def get_best_evaluator(cls, evaluators):
