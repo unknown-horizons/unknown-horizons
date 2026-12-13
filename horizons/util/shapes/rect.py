@@ -46,7 +46,7 @@ class Rect(Shape):
 			self.bottom = max(args[1], args[3])
 
 		else:
-			assert False
+			raise AssertionError()
 
 		# Convenience attributes (can be used to make code more easy to read/understand)
 		self.origin = Point(self.left, self.top)

@@ -65,7 +65,7 @@ class SQLiteAnimationLoader:
 			elif actionset.startswith("as_"):
 				loader = ActionSetLoader
 			else:
-				assert False, "Invalid set being loaded: " + actionset
+				raise AssertionError("Invalid set being loaded: " + actionset)
 			return loader
 
 	def load_image(self, f, actionset, action, rotation):

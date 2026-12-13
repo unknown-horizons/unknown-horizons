@@ -42,7 +42,7 @@ class WeakMethodList(list):
 			for i in callback:
 				self.append(i)
 		else:
-			assert False
+			raise AssertionError()
 
 	extend = append
 

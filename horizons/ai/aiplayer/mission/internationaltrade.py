@@ -78,7 +78,7 @@ class InternationalTrade(ShipMission):
 			self.ship.add_move_callback(Callback(self._returned_to_my_settlement))
 			self.ship.add_blocked_callback(Callback(self._return_to_my_settlement))
 		else:
-			assert False, 'invalid state'
+			raise AssertionError('invalid state')
 
 	def start(self):
 		if self.sold_resource is not None:

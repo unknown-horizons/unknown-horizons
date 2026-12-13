@@ -83,8 +83,7 @@ class Fleet(WorldObject):
 				x, y, radius = self.destination.center.x, self.destination.center.y, self.destination.radius
 				db("UPDATE fleet SET dest_x = ?, dest_y = ?, radius = ? WHERE fleet_id = ?", x, y, radius, self.worldid)
 			else:
-				assert False, "destination is neither a Circle nor a Point: {}".format(
-					self.destination.__class__.__name__)
+				raise AssertionError("destination is neither a Circle nor a Point: {}".format(self.destination.__class__.__name__))
 
 		if hasattr(self, "ratio"):
 			db("UPDATE fleet SET ratio = ? WHERE fleet_id = ?", self.ratio, self.worldid)

@@ -66,7 +66,7 @@ class PrepareFoundationShip(ShipMission):
 			self.ship.add_move_callback(Callback(self._reached_destination_area))
 			self.ship.add_blocked_callback(Callback(self._move_to_destination_area))
 		else:
-			assert False, 'invalid state'
+			raise AssertionError('invalid state')
 
 	def start(self):
 		self.state = self.missionStates.moving

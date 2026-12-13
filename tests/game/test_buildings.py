@@ -196,7 +196,7 @@ def test_build_tear(s, p):
 	except WorldObjectNotFound:
 		pass # should be gone
 	else:
-		assert False
+		raise AssertionError()
 
 
 @game_test(timeout=60)
