@@ -67,7 +67,7 @@ class ChangeListener:
 		except ValueError as e: # nicer error:
 			raise ValueError(str(e) +
 			                 "\nTried to remove: " + str(listener) + "\nat " + str(self) +
-			                 "\nList: " + str([str(i) for i in listener_list]))
+			                 "\nList: " + str([str(i) for i in listener_list])) from e
 
 	def __call_listeners(self, listener_list) -> None:
 		# instead of removing from list, switch the listener in position to None

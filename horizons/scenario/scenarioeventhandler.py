@@ -185,7 +185,7 @@ class ScenarioEventHandler(LivingObject):
 		try:
 			return YamlCache.load_yaml_data(string_or_stream)
 		except Exception as e: # catch anything yaml or functions that yaml calls might throw
-			raise InvalidScenarioFileFormat(str(e))
+			raise InvalidScenarioFileFormat(str(e)) from e
 
 	@classmethod
 	def _parse_yaml_file(cls, filename):
@@ -275,11 +275,11 @@ class _Action:
 		try:
 			self.action_type = action_dict['type']
 		except KeyError:
-			raise InvalidScenarioFileFormat('Encountered action without type\n{}'.format(str(action_dict)))
+			raise InvalidScenarioFileFormat('Encountered action without type\n{}'.format(str(action_dict))) from None
 		try:
 			self.callback = ACTIONS.get(self.action_type)
 		except KeyError:
-			raise InvalidScenarioFileFormat('Found invalid action type: {}'.format(self.action_type))
+			raise InvalidScenarioFileFormat('Found invalid action type: {}'.format(self.action_type)) from None
 
 		self.arguments = action_dict.get('arguments', [])
 
@@ -303,11 +303,11 @@ class _Condition:
 		try:
 			self.cond_type = cond_dict['type']
 		except KeyError:
-			raise InvalidScenarioFileFormat("Encountered condition without type\n{}".format(str(cond_dict)))
+			raise InvalidScenarioFileFormat("Encountered condition without type\n{}".format(str(cond_dict))) from None
 		try:
 			self.callback = CONDITIONS.get(self.cond_type)
 		except KeyError:
-			raise InvalidScenarioFileFormat('Found invalid condition type: {}'.format(self.cond_type))
+			raise InvalidScenarioFileFormat('Found invalid condition type: {}'.format(self.cond_type)) from None
 
 		self.arguments = cond_dict.get('arguments', [])
 

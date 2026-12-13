@@ -48,7 +48,7 @@ class cachedfunction:
 			self.cache[(args, kwargs_tuple)] = value = self.func(*args, **kwargs)
 			return value
 		except TypeError:
-			raise AssertionError("Supplied invalid argument to cache decorator")
+			raise AssertionError("Supplied invalid argument to cache decorator") from None
 
 
 class cachedmethod:
@@ -73,7 +73,7 @@ class cachedmethod:
 			self.cache[(instance, args, kwargs_tuple)] = value = self.func(instance, *args, **kwargs)
 			return value
 		except TypeError:
-			raise AssertionError("Supplied invalid argument to cache decorator")
+			raise AssertionError("Supplied invalid argument to cache decorator") from None
 
 
 def temporary_cachedmethod(timeout):

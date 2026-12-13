@@ -57,7 +57,7 @@ class Color:
 		try:
 			rgb = query[0]
 		except IndexError:
-			raise KeyError('No color defined for this name or id: {}'.format(key))
+			raise KeyError('No color defined for this name or id: {}'.format(key)) from None
 		else:
 			return cls(*rgb)
 

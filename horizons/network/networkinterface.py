@@ -113,7 +113,7 @@ class NetworkInterface(metaclass=ManualConstructionSingleton):
 		try:
 			self._connection = Connection(self.process_async_packet, server_address, client_address)
 		except NetworkException as e:
-			raise RuntimeError(e)
+			raise RuntimeError(e) from e
 
 	@property
 	def is_connected(self):
@@ -381,7 +381,7 @@ class NetworkInterface(metaclass=ManualConstructionSingleton):
 		except NetworkException as e:
 			self.log.debug("ping in receive_all failed: %s ", str(e))
 			self._handle_exception(e)
-			raise CommandError(e)
+			raise CommandError(e) from e
 		ret_list = self.received_packets
 		self.received_packets = []
 		return ret_list

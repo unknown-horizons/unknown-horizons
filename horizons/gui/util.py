@@ -126,7 +126,7 @@ def get_res_icon_path(res, size=32, greyscale=False, full_path=True):
 		Icon(image=icon_path).hide()
 	except fife.NotFound: # ImageManager: image not found, use placeholder or die
 		if res == 'placeholder':
-			raise Exception('Image not found: {icon_path}'.format(icon_path=icon_path))
+			raise Exception('Image not found: {icon_path}'.format(icon_path=icon_path)) from None
 		else:
 			log = logging.getLogger('gui')
 			log.warning('Image not found: %s', icon_path)

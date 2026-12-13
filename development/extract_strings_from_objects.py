@@ -129,7 +129,7 @@ def parse_token(token, token_klass):
 		err = "This means that you either have to add an entry in horizons/constants.py "\
 		      "in the class {} for {},\nor {} is actually a typo." \
 		      .format(token_klass, token, token)
-		raise Exception("{}\n\n{}\n".format(str(e), err))
+		raise Exception("{}\n\n{}\n".format(str(e), err)) from e
 
 
 def list_all_files():

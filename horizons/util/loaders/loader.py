@@ -78,7 +78,7 @@ class GeneralLoader:
 				rotations[int(dirname)] = cls._load_files(os.path.join(directory, dirname), time)
 			except Exception as e:
 				raise Exception("Failed to load action sets from {} with time {}: {}"
-							    .format(os.path.join(directory, dirname), time, e))
+							    .format(os.path.join(directory, dirname), time, e)) from e
 		return rotations
 
 	@classmethod

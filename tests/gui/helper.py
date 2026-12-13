@@ -350,7 +350,7 @@ class GuiHelper:
 			if can_fail:
 				return False
 			raise Exception("No callbacks for event group '{}' for event '{}'".format(
-							group_name, widget.name))
+							group_name, widget.name)) from None
 
 		# Unusual events are handled normally
 		if event_name not in ('action', 'mouseClicked'):
@@ -358,7 +358,7 @@ class GuiHelper:
 				callback = callbacks[event_name]
 			except KeyError:
 				raise Exception("No callback for event '{}/{}' registered for widget '{}'".format(
-								event_name, group_name, widget.name))
+								event_name, group_name, widget.name)) from None
 		# Treat action and mouseClicked as the same event. If a callback is not registered
 		# for one, try the other
 		else:

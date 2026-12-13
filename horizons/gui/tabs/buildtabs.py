@@ -276,7 +276,7 @@ class BuildTab(TabInterface):
 		try:
 			unlocking_strategy = cls.unlocking_strategies.get_item_for_string(metadata['unlocking_strategy'])
 		except KeyError:
-			raise InvalidBuildMenuFileFormat('Invalid entry for "unlocking_strategy"')
+			raise InvalidBuildMenuFileFormat('Invalid entry for "unlocking_strategy"') from None
 
 		# create tab instances
 		tabs = []
