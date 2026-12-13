@@ -33,7 +33,7 @@ cmd_folder = os.path.realpath(
 if cmd_folder not in sys.path:
     sys.path.insert(0, cmd_folder)
 
-from horizons.constants import LANGUAGENAMES
+from horizons.constants import LANGUAGENAMES  # noqa: E402  # import after sys.path setup
 
 LANG_RE = re.compile(r'.*/(.*).po')
 SCENARIO_LANG_RE = re.compile(r'.*/(.*)/[^/]*.po')

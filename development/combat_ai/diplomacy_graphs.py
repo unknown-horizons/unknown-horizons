@@ -49,8 +49,8 @@ from run_uh import init_environment
 
 init_environment(False)
 
-from horizons.ai.aiplayer.behavior.behaviorcomponents import BehaviorDiplomatic
-from horizons.ai.aiplayer.behavior.diplomacysettings import DiplomacySettings
+from horizons.ai.aiplayer.behavior.behaviorcomponents import BehaviorDiplomatic  # noqa: E402  # import after environment setup
+from horizons.ai.aiplayer.behavior.diplomacysettings import DiplomacySettings  # noqa: E402  # import after environment setup
 
 _move_f = BehaviorDiplomatic._move_f
 _get_quadratic_function = BehaviorDiplomatic._get_quadratic_function

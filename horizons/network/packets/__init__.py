@@ -200,5 +200,5 @@ def unserialize(data, validate=False, protocol=0):
 #-------------------------------------------------------------------------------
 
 
-import horizons.network.packets.client
-import horizons.network.packets.server  # noqa: F401  # expose submodule
+import horizons.network.packets.client  # noqa: E402  # imported last to avoid circular imports
+import horizons.network.packets.server  # noqa: F401, E402  # expose submodule

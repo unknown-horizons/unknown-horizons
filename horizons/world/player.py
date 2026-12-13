@@ -22,27 +22,25 @@
 import collections
 
 from horizons.component.componentholder import ComponentHolder
-from horizons.session import Session
-
-
-def _get_horizons_main():
-    """Lazy import to avoid circular dependency."""
-    import horizons.main
-    return horizons.main
-
-
 from horizons.component.storagecomponent import StorageComponent
 from horizons.component.tradepostcomponent import TradePostComponent
 from horizons.constants import PLAYER
 from horizons.messaging import PlayerInventoryUpdated, PlayerLevelUpgrade, SettlerUpdate
 from horizons.scenario import CONDITIONS
 from horizons.scheduler import Scheduler
+from horizons.session import Session
 from horizons.util.color import Color
 from horizons.util.difficultysettings import DifficultySettings
 from horizons.util.inventorychecker import InventoryChecker
 from horizons.util.python import decorators
 from horizons.util.worldobject import WorldObject
 from horizons.world.playerstats import PlayerStats
+
+
+def _get_horizons_main():
+    """Lazy import to avoid circular dependency."""
+    import horizons.main
+    return horizons.main
 
 
 class Player(ComponentHolder, WorldObject):

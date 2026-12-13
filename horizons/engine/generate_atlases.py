@@ -65,15 +65,15 @@ class DummyFife:
 #      See https://github.com/python/typeshed/commit/08ac3b7742f1fd55f801ac66d7517cf60aa471d6
 
 
-import horizons.globals
+import horizons.globals  # noqa: E402  # import after fife dummy setup
 
 horizons.globals.fife = DummyFife() # type: ignore
 
-from horizons.constants import PATHS
-from horizons.util.dbreader import DbReader
-from horizons.util.loaders.actionsetloader import ActionSetLoader
-from horizons.util.loaders.atlasconfig import ATLAS_GUTTER
-from horizons.util.loaders.tilesetloader import TileSetLoader
+from horizons.constants import PATHS  # noqa: E402  # import after fife dummy setup
+from horizons.util.dbreader import DbReader  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.actionsetloader import ActionSetLoader  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.atlasconfig import ATLAS_GUTTER  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.tilesetloader import TileSetLoader  # noqa: E402  # import after fife dummy setup
 
 
 class AtlasEntry:

@@ -95,18 +95,18 @@ files_to_skip = [
 	'usablefisher.yaml',
 ]
 
-import inspect
-import os
-import sys
+import inspect  # noqa: E402  # import after module data/path setup
+import os  # noqa: E402  # import after module data/path setup
+import sys  # noqa: E402  # import after module data/path setup
 
-from yaml import SafeLoader as Loader, load
+from yaml import SafeLoader as Loader, load  # noqa: E402  # import after module data/path setup
 
 cmd_folder = os.path.realpath(
     os.path.abspath(os.path.join(os.path.split(inspect.getfile(inspect.currentframe()))[0], "..")))
 if cmd_folder not in sys.path:
     sys.path.insert(0, cmd_folder)
 
-from horizons.constants import BUILDINGS, RES, TIER, UNITS
+from horizons.constants import BUILDINGS, RES, TIER, UNITS  # noqa: E402  # import after module data/path setup
 
 
 # cannot import parse_token from horizons.util.yamlcache here!

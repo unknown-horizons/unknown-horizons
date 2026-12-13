@@ -49,18 +49,18 @@ from run_uh import init_environment
 
 init_environment(True)
 
-import horizons.main
-from horizons.constants import BUILDINGS, UNITS
-from horizons.scenario.actions import ACTIONS
-from horizons.scenario.conditions import CONDITIONS
+import horizons.main  # noqa: E402  # import after environment/db setup
+from horizons.constants import BUILDINGS, UNITS  # noqa: E402  # import after environment/db setup
+from horizons.scenario.actions import ACTIONS  # noqa: E402  # import after environment/db setup
+from horizons.scenario.conditions import CONDITIONS  # noqa: E402  # import after environment/db setup
 
 db = horizons.main._create_main_db()
 
 # we also need to load entities to get access to the yaml data
-from horizons.component.storagecomponent import StorageComponent
-from horizons.entities import Entities
-from horizons.extscheduler import ExtScheduler
-from tests.dummy import Dummy
+from horizons.component.storagecomponent import StorageComponent  # noqa: E402  # import after environment/db setup
+from horizons.entities import Entities  # noqa: E402  # import after environment/db setup
+from horizons.extscheduler import ExtScheduler  # noqa: E402  # import after environment/db setup
+from tests.dummy import Dummy  # noqa: E402  # import after environment/db setup
 
 ExtScheduler.create_instance(Dummy()) # sometimes needed by entities in subsequent calls
 Entities.load_buildings(db, load_now=True)

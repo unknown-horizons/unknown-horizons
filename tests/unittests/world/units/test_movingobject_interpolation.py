@@ -1,8 +1,12 @@
+import gc
+
 import pytest
 
 from horizons.world.units.movingobject import (
+	_VISUAL_UNITS,
 	_interpolate_position,
 	_interpolation_fraction,
+	_is_teleport,
 )
 
 
@@ -32,9 +36,6 @@ def test_interpolate_position():
 	assert _interpolate_position((0, 0), (10, 4), -1.0) == pytest.approx((0.0, 0.0))
 
 
-import gc
-
-from horizons.world.units.movingobject import _VISUAL_UNITS, _is_teleport
 
 
 class _Point:

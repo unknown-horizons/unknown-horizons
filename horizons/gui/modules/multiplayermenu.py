@@ -24,16 +24,8 @@ import textwrap
 
 from fife.extensions.pychan.widgets import HBox, Label, TextField
 
-from horizons.component.ambientsoundcomponent import AmbientSoundComponent
-
-
-def _get_horizons_main():
-    """Lazy import to avoid circular dependency."""
-    import horizons.main
-    return horizons.main
-
-
 import horizons.globals
+from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.constants import MULTIPLAYER
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import load_uh_widget
@@ -51,6 +43,12 @@ from horizons.util.python.callback import Callback
 from horizons.world import load_raw_world
 
 from .playerdataselection import PlayerDataSelection
+
+
+def _get_horizons_main():
+    """Lazy import to avoid circular dependency."""
+    import horizons.main
+    return horizons.main
 
 
 class MultiplayerMenu(Window):
