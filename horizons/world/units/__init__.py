@@ -20,7 +20,7 @@
 # ###################################################
 
 import logging
-from collections.abc import Sequence
+from collections.abc import Sequence as Sequence
 
 from fife import fife
 

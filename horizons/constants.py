@@ -19,13 +19,12 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import ctypes
 import os
 import os.path
 import platform
 import subprocess
 from pathlib import Path
-from typing import Optional
+from typing import Optional  # noqa: F401  # used in type comments
 
 from horizons.ext.enum import Enum
 from horizons.util.platform import get_old_user_game_directory, get_user_game_directories

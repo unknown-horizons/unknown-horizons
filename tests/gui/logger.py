@@ -28,7 +28,6 @@ The results are formatted as code that can be used for writing GUI tests.
 
 import logging
 from functools import wraps
-from typing import Any, Optional
 
 from fife import fife
 from fife.extensions.pychan import tools, widgets

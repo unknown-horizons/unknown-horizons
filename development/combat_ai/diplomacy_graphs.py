@@ -39,7 +39,7 @@ sys.path.append("./horizons")
 sys.path.append("./horizons/util")
 
 try:
-	import run_uh
+	import run_uh  # noqa: F401  # availability check
 except ImportError as e:
 	print(e.message)
 	print("Please run from Unknown Horizons root dir")
@@ -49,7 +49,6 @@ from run_uh import init_environment
 
 init_environment(False)
 
-import horizons.main
 from horizons.ai.aiplayer.behavior.behaviorcomponents import BehaviorDiplomatic
 from horizons.ai.aiplayer.behavior.diplomacysettings import DiplomacySettings
 

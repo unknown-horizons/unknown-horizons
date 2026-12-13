@@ -22,7 +22,6 @@
 import logging
 import os
 import threading
-from typing import Optional
 
 import yaml
 

@@ -27,7 +27,6 @@ import urllib.error
 import urllib.request
 import webbrowser
 from pathlib import PurePath
-from typing import Optional
 
 from fife.extensions.pychan.widgets import Button
 
@@ -37,7 +36,6 @@ from horizons.extscheduler import ExtScheduler
 from horizons.gui.windows import Popup
 from horizons.i18n import gettext as T
 from horizons.util.platform import get_home_directory
-from horizons.util.python.callback import Callback
 
 TIMEOUT = 5.0 # we should be done before the user can start a game
 

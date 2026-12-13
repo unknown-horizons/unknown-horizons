@@ -26,7 +26,6 @@ from horizons.ai.aiplayer.behavior import BehaviorManager
 from horizons.ai.aiplayer.behavior.behaviorcomponents import (
 	BehaviorAggressive,
 	BehaviorAggressivePirate,
-	BehaviorDebug,  # pylint: disable=W0611
 	BehaviorDoNothing,
 	BehaviorEvil,
 	BehaviorGood,
@@ -37,7 +36,6 @@ from horizons.ai.aiplayer.behavior.behaviorcomponents import (
 )
 from horizons.ai.aiplayer.strategy.condition import (
 	ConditionAllied,
-	ConditionDebug,  # pylint: disable=W0611
 	ConditionHostile,
 	ConditionNeutral,
 	ConditionPirateRoutinePossible,

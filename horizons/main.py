@@ -34,9 +34,8 @@ import logging
 import os
 import os.path
 import sys
-import threading
 import traceback
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 from fife import fife as fife_module
 
@@ -58,8 +57,7 @@ from horizons.util.startgameoptions import StartGameOptions
 from horizons.util.uhdbaccessor import UhDbAccessor
 
 if TYPE_CHECKING:
-	from development.stringpreviewwidget import StringPreviewWidget
-	from horizons.session import Session
+	pass
 
 """
 Following are a list of global variables. Their scope is this module.

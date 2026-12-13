@@ -28,7 +28,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from typing import Optional
 
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, PATHS, VERSION

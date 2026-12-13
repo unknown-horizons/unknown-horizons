@@ -22,8 +22,8 @@
 
 from unittest import mock
 
-from horizons.command.building import Build, Tear
-from horizons.constants import BUILDINGS, RES
+from horizons.command.building import Tear
+from horizons.constants import BUILDINGS
 from tests.game import game_test
 
 

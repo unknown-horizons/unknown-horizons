@@ -47,7 +47,7 @@ from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject
 
 if TYPE_CHECKING:
-	from fife.extensions.pychan.widgets import Widget
+	pass
 
 
 class BuildingTool(NavigationTool):

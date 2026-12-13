@@ -34,7 +34,7 @@ from horizons.util.changelistener import ChangeListener
 from horizons.util.inventorychecker import InventoryChecker
 from horizons.util.worldobject import WorldObject
 from horizons.world.buildability.settlementcache import SettlementBuildabilityCache
-from horizons.world.production.producer import GroundUnitProducer, Producer, ShipProducer
+from horizons.world.production.producer import Producer
 from horizons.world.resourcehandler import ResourceHandler
 
 

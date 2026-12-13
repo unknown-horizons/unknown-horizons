@@ -77,8 +77,8 @@ class Shape:
 # Convenience methods so you can use 'from horizons.util.shapes import Circle, Rect'
 
 
-from horizons.util.shapes.annulus import Annulus
-from horizons.util.shapes.circle import Circle
-from horizons.util.shapes.point import ConstPoint, Point
-from horizons.util.shapes.radiusshape import RadiusRect, RadiusShape
-from horizons.util.shapes.rect import ConstRect, Rect
+from horizons.util.shapes.annulus import Annulus as Annulus
+from horizons.util.shapes.circle import Circle as Circle
+from horizons.util.shapes.point import ConstPoint as ConstPoint, Point
+from horizons.util.shapes.radiusshape import RadiusRect as RadiusRect, RadiusShape as RadiusShape
+from horizons.util.shapes.rect import ConstRect as ConstRect, Rect as Rect

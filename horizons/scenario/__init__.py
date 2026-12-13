@@ -20,6 +20,9 @@
 # ###################################################
 
 
-from .actions import ACTIONS
-from .conditions import CONDITIONS
-from .scenarioeventhandler import InvalidScenarioFileFormat, ScenarioEventHandler
+from .actions import ACTIONS as ACTIONS
+from .conditions import CONDITIONS as CONDITIONS
+from .scenarioeventhandler import (
+    InvalidScenarioFileFormat as InvalidScenarioFileFormat,
+    ScenarioEventHandler as ScenarioEventHandler,
+)

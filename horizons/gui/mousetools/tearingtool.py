@@ -27,7 +27,6 @@ import horizons.globals
 from horizons.command.building import Tear
 from horizons.constants import BUILDINGS
 from horizons.gui.mousetools.navigationtool import NavigationTool
-from horizons.i18n import gettext as T, ngettext as NT
 from horizons.messaging import WorldObjectDeleted
 from horizons.util.python.weaklist import WeakList
 from horizons.util.shapes import Point

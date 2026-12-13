@@ -23,7 +23,6 @@ import _compat_pickle
 import importlib
 import inspect
 import pickle
-import sys
 from io import BytesIO
 
 from horizons.network import NetworkException, PacketTooLarge
@@ -202,4 +201,4 @@ def unserialize(data, validate=False, protocol=0):
 
 
 import horizons.network.packets.client
-import horizons.network.packets.server
+import horizons.network.packets.server  # noqa: F401  # expose submodule

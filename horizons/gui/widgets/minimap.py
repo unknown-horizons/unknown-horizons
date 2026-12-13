@@ -25,7 +25,6 @@ from math import cos, sin
 
 from fife import fife
 
-import horizons.globals
 from horizons.command.unit import Act
 from horizons.component.namedcomponent import NamedComponent
 from horizons.extscheduler import ExtScheduler

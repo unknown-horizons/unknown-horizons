@@ -21,7 +21,6 @@
 
 import uuid
 from gettext import NullTranslations
-from typing import Optional
 
 from horizons.network import enet, packets
 

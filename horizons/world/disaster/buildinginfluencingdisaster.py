@@ -29,7 +29,7 @@ from horizons.util.worldobject import WorldObject
 from horizons.world.disaster import Disaster
 
 if TYPE_CHECKING:
-	from horizons.world.status import StatusIcon
+	pass
 
 
 class BuildingInfluencingDisaster(Disaster):

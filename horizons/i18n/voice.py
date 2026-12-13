@@ -22,7 +22,6 @@
 import glob
 import os.path
 from random import randrange
-from typing import Optional
 
 import horizons.globals
 from horizons.constants import PATHS

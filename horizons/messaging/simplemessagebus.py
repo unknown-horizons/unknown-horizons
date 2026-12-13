@@ -20,7 +20,6 @@
 # ###################################################
 
 from collections import defaultdict
-from collections.abc import Callable
 
 
 class SimpleMessageBus:

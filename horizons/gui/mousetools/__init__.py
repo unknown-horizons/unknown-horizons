@@ -19,13 +19,13 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from .attackingtool import AttackingTool
-from .buildingtool import BuildingTool
-from .cursortool import CursorTool
-from .navigationtool import NavigationTool
-from .pipettetool import PipetteTool
-from .selectiontool import SelectionTool
-from .tearingtool import TearingTool
+from .attackingtool import AttackingTool as AttackingTool
+from .buildingtool import BuildingTool as BuildingTool
+from .cursortool import CursorTool as CursorTool
+from .navigationtool import NavigationTool as NavigationTool
+from .pipettetool import PipetteTool as PipetteTool
+from .selectiontool import SelectionTool as SelectionTool
+from .tearingtool import TearingTool as TearingTool
 
 # Editor tools
-from .tilelayingtool import TileLayingTool
+from .tilelayingtool import TileLayingTool as TileLayingTool

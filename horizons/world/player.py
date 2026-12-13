@@ -20,8 +20,6 @@
 # ###################################################
 
 import collections
-from collections.abc import Sequence
-from typing import Any, Union
 
 from horizons.component.componentholder import ComponentHolder
 from horizons.session import Session

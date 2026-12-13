@@ -27,7 +27,7 @@ from pytest import skip
 # check if SIGALRM is supported, this is not the case on Windows
 # we might provide an alternative later, but for now, this will do
 try:
-	from signal import SIGALRM
+	from signal import SIGALRM  # noqa: F401  # availability check (not on Windows)
 	SUPPORTED = True
 except ImportError:
 	SUPPORTED = False

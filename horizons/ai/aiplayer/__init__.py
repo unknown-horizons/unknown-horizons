@@ -43,32 +43,32 @@ from .basicbuilder import BasicBuilder
 
 # all subclasses of AbstractBuilding have to be imported here to register the available buildings
 from .building import AbstractBuilding
-from .building.boatbuilder import AbstractBoatBuilder
-from .building.brickyard import AbstractBrickyard
-from .building.charcoalburner import AbstractCharcoalBurner
-from .building.claydeposit import AbstractClayDeposit
-from .building.claypit import AbstractClayPit
-from .building.distillery import AbstractDistillery
-from .building.doctor import AbstractDoctor
-from .building.farm import AbstractFarm, FarmEvaluator
-from .building.field import AbstractField
-from .building.firestation import AbstractFireStation
-from .building.fishdeposit import AbstractFishDeposit
-from .building.fisher import AbstractFisher
-from .building.irondeposit import AbstractIronDeposit
-from .building.ironmine import AbstractIronMine
-from .building.lumberjack import AbstractLumberjack
-from .building.saltponds import AbstractSaltPonds
-from .building.signalfire import AbstractSignalFire
-from .building.smeltery import AbstractSmeltery
-from .building.stonedeposit import AbstractStoneDeposit
-from .building.stonemason import AbstractStonemason
-from .building.stonepit import AbstractStonePit
-from .building.tobacconist import AbstractTobacconist
-from .building.toolmaker import AbstractToolmaker
-from .building.tree import AbstractTree
-from .building.villagebuilding import AbstractVillageBuilding
-from .building.weaver import AbstractWeaver
+from .building.boatbuilder import AbstractBoatBuilder as AbstractBoatBuilder
+from .building.brickyard import AbstractBrickyard as AbstractBrickyard
+from .building.charcoalburner import AbstractCharcoalBurner as AbstractCharcoalBurner
+from .building.claydeposit import AbstractClayDeposit as AbstractClayDeposit
+from .building.claypit import AbstractClayPit as AbstractClayPit
+from .building.distillery import AbstractDistillery as AbstractDistillery
+from .building.doctor import AbstractDoctor as AbstractDoctor
+from .building.farm import AbstractFarm, FarmEvaluator as FarmEvaluator
+from .building.field import AbstractField as AbstractField
+from .building.firestation import AbstractFireStation as AbstractFireStation
+from .building.fishdeposit import AbstractFishDeposit as AbstractFishDeposit
+from .building.fisher import AbstractFisher as AbstractFisher
+from .building.irondeposit import AbstractIronDeposit as AbstractIronDeposit
+from .building.ironmine import AbstractIronMine as AbstractIronMine
+from .building.lumberjack import AbstractLumberjack as AbstractLumberjack
+from .building.saltponds import AbstractSaltPonds as AbstractSaltPonds
+from .building.signalfire import AbstractSignalFire as AbstractSignalFire
+from .building.smeltery import AbstractSmeltery as AbstractSmeltery
+from .building.stonedeposit import AbstractStoneDeposit as AbstractStoneDeposit
+from .building.stonemason import AbstractStonemason as AbstractStonemason
+from .building.stonepit import AbstractStonePit as AbstractStonePit
+from .building.tobacconist import AbstractTobacconist as AbstractTobacconist
+from .building.toolmaker import AbstractToolmaker as AbstractToolmaker
+from .building.tree import AbstractTree as AbstractTree
+from .building.villagebuilding import AbstractVillageBuilding as AbstractVillageBuilding
+from .building.weaver import AbstractWeaver as AbstractWeaver
 from .constants import GOAL_RESULT
 from .goal.donothing import DoNothingGoal
 from .goal.settlementgoal import SettlementGoal

@@ -20,7 +20,6 @@
 # ###################################################
 
 import weakref
-from typing import Optional
 
 from horizons.messaging import HoverSettlementChanged, NewPlayerSettlementHovered, NewSettlement
 from horizons.util.python.singleton import ManualConstructionSingleton

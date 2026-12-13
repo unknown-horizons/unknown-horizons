@@ -19,10 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import os
-import platform
-import sys
-
 
 def find_enet_module():
 	"""Return the enet module or None.

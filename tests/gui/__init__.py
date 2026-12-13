@@ -43,7 +43,7 @@ import traceback
 
 import pytest
 
-from tests import RANDOM_SEED
+from tests import RANDOM_SEED as RANDOM_SEED
 from tests.gui import cooperative
 from tests.gui.helper import GuiHelper
 

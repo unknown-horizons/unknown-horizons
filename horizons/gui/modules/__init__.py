@@ -21,12 +21,12 @@
 
 """Modules for gui/ingamegui"""
 
-from .aidataselection import AIDataSelection
-from .help import HelpDialog
-from .loadingscreen import LoadingScreen
-from .multiplayermenu import MultiplayerMenu
-from .pausemenu import PauseMenu
-from .playerdataselection import PlayerDataSelection
-from .select_savegame import SelectSavegameDialog
-from .settings import SettingsDialog
-from .singleplayermenu import SingleplayerMenu
+from .aidataselection import AIDataSelection as AIDataSelection
+from .help import HelpDialog as HelpDialog
+from .loadingscreen import LoadingScreen as LoadingScreen
+from .multiplayermenu import MultiplayerMenu as MultiplayerMenu
+from .pausemenu import PauseMenu as PauseMenu
+from .playerdataselection import PlayerDataSelection as PlayerDataSelection
+from .select_savegame import SelectSavegameDialog as SelectSavegameDialog
+from .settings import SettingsDialog as SettingsDialog
+from .singleplayermenu import SingleplayerMenu as SingleplayerMenu

@@ -21,8 +21,6 @@
 
 import sys
 from collections import deque
-from collections.abc import Callable
-from typing import Any
 
 try:
 	import greenlet

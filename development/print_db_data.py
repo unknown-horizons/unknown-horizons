@@ -38,7 +38,7 @@ sys.path.append("./horizons")
 sys.path.append("./horizons/util")
 
 try:
-	import run_uh
+	import run_uh  # noqa: F401  # availability check
 except ImportError as e:
 	print(e)
 	print('Please run from uh root dir')
@@ -50,7 +50,7 @@ from run_uh import init_environment
 init_environment(True)
 
 import horizons.main
-from horizons.constants import BUILDINGS, TIER, UNITS
+from horizons.constants import BUILDINGS, UNITS
 from horizons.scenario.actions import ACTIONS
 from horizons.scenario.conditions import CONDITIONS
 

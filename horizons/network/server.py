@@ -23,7 +23,6 @@ import contextlib
 import gettext
 import logging
 import uuid
-from typing import Optional, Text
 
 from horizons import network
 from horizons.i18n import find_available_languages
