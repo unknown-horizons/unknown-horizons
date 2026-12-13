@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import json
 
 
@@ -29,10 +30,8 @@ class JsonDecoder:
 			newdict = {}
 			for k, v in dct.items():
 				if isinstance(k, str):
-					try:
+					with contextlib.suppress(ValueError):
 						k = int(k)
-					except ValueError:
-						pass
 				newdict[k] = v
 			return newdict
 

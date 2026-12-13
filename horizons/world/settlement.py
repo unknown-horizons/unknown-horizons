@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import json
 import logging
 from collections import defaultdict
@@ -206,10 +207,8 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 		@param include_self: bool, whether to include the coordinates in location
 		"""
 		for coord in location.get_radius_coordinates(radius, include_self):
-			try:
+			with contextlib.suppress(KeyError):
 				yield self.ground_map[coord]
-			except KeyError:
-				pass
 
 	def add_building(self, building, load=False):
 		"""Adds a building to the settlement.

@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import defaultdict, deque
 from typing import Any
@@ -254,10 +255,9 @@ class Production(ChangeListener):
 
 	def alter_production_time(self, modifier) -> None:
 		"""@see ProductionLine.alter_production_time"""
-		try:
+		# production line doesn't have this alter method
+		with contextlib.suppress(AttributeError):
 			self._prod_line.alter_production_time(modifier)
-		except AttributeError: # production line doesn't have this alter method
-			pass
 
 	def get_state_history_times(self, ignore_pause):
 		"""

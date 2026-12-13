@@ -20,6 +20,7 @@
 # ###################################################
 
 
+import contextlib
 import locale
 import logging
 import os
@@ -112,18 +113,14 @@ class Fife:
 		self.engine_settings.setFullScreen(self._finalSetting['FullScreen'])
 		self.engine_settings.setLightingModel(self._finalSetting['Lighting'])
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setColorKeyEnabled(self._finalSetting['ColorKeyEnabled'])
-		except:
-			pass
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setColorKey(
 				self._finalSetting['ColorKey'][0],
 				self._finalSetting['ColorKey'][1],
 				self._finalSetting['ColorKey'][2])
-		except:
-			pass
 
 		try:
 			self.engine_settings.setWindowTitle(self._finalSetting['WindowTitle'])
@@ -137,17 +134,13 @@ class Fife:
 		except:
 			pass
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setMouseSensitivity(self._finalSetting['MouseSensitivity'])
-		except:
-			pass
 
 		self.engine_settings.setCursorScale(self._finalSetting['CursorScale'])
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setMouseAccelerationEnabled(self._finalSetting['MouseAcceleration'])
-		except:
-			pass
 
 	def init_logging(self):
 		"""Initialize the LogManager."""
@@ -507,10 +500,8 @@ class Fife:
 		"""Called when the engine is quit"""
 		# Remove engine change listener if it exists
 		if hasattr(self, '_engine_change_listener') and self._engine_change_listener:
-			try:
+			with contextlib.suppress(Exception):
 				self.engine.removeChangeListener(self._engine_change_listener)
-			except Exception:
-				pass
 			self._engine_change_listener = None
 
 		# A hack to get the system cursor back:

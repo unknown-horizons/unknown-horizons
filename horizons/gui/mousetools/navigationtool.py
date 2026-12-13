@@ -19,6 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
+
 from fife import fife
 from fife.extensions.pychan.widgets import Icon
 
@@ -208,10 +210,8 @@ class NavigationTool(CursorTool):
 			# it has been randomly observed twice that this code is reached with session being None or
 			# partly deinitialized. Since it is unknown how fife handles this and why
 			# removeCommandListener in remove() doesn't prevent further calls, we have to catch and ignore the error
-			try:
+			with contextlib.suppress(AttributeError):
 				self.session.view.autoscroll(0, 0) # stop autoscroll
-			except AttributeError:
-				pass
 
 	def get_hover_instances(self, where, layers=None):
 		"""

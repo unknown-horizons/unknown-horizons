@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 from copy import copy
 
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
@@ -38,10 +39,9 @@ class ResourceTransferHandler:
 		@return: amount that was actually transferred (NOTE: this is different from the
 						 return value of inventory.alter, since here are 2 storages involved)
 		"""
-		try:
+		# transfer_to not an int, assume already obj
+		with contextlib.suppress(TypeError):
 			transfer_to = WorldObject.get_object_by_id(int(transfer_to))
-		except TypeError: # transfer_to not an int, assume already obj
-			pass
 		# take res from self
 		ret = self.get_component(StorageComponent).inventory.alter(res_id, -amount)
 		# check if we were able to get the planned amount

@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import defaultdict
 
@@ -439,10 +440,8 @@ class Island(BuildingOwner, WorldObject):
 		@param include_self: bool, whether to include the coordinates in location
 		"""
 		for coord in location.get_radius_coordinates(radius, include_self):
-			try:
+			with contextlib.suppress(KeyError):
 				yield self.ground_map[coord]
-			except KeyError:
-				pass
 
 	def __iter__(self):
 		return iter(self.ground_map.keys())

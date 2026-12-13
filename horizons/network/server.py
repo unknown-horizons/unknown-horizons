@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import gettext
 import logging
 import uuid
@@ -161,10 +162,8 @@ class Server:
 		for lang, dir in find_available_languages(domain).items():
 			if len(dir) <= 0:
 				continue
-			try:
+			with contextlib.suppress(OSError):
 				self.i18n[lang] = gettext.translation(domain, dir, [lang])
-			except OSError:
-				pass
 
 	@staticmethod
 	def generate_session_id():

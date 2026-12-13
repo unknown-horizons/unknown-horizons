@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import deque
 
@@ -107,10 +108,9 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 						if callback.finish_callback is not None:
 							callback.finish_callback()
 
-						try:
+						# also the callback can be deleted by e.g. rem_call
+						with contextlib.suppress(ValueError):
 							self.calls_by_instance[callback.class_instance].remove(callback)
-						except ValueError:
-							pass # also the callback can be deleted by e.g. rem_call
 			del self.schedule[self.cur_tick]
 
 			self.log.debug("Scheduler: finished tick %s", self.cur_tick)

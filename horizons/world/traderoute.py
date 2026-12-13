@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import copy
 from typing import TYPE_CHECKING, Any, TypedDict
 
@@ -114,11 +115,9 @@ class TradeRoute(ChangeListener):
 		was_enabled = self.enabled
 		if was_enabled:
 			self.disable()
-		try:
+		# Usually caused by multiple clicks in short succession with mp delay.
+		with contextlib.suppress(IndexError):
 			self.waypoints.pop(position)
-		except IndexError:
-			# Usually caused by multiple clicks in short succession with mp delay.
-			pass
 
 		if was_enabled:
 			# This might fail if there are too few waypoints now.

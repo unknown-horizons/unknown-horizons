@@ -21,6 +21,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import glob
 import json
 import logging
@@ -451,12 +452,10 @@ class AtlasGenerator:
 		# delete everything
 		for path in paths:
 			cls.log.info('Deleting %s', path)
-			try:
+			# file was already gone
+			# and that is the state we wanted anyway
+			with contextlib.suppress(FileNotFoundError):
 				os.unlink(path)
-			except FileNotFoundError:
-				# file was already gone
-				# and that is the state we wanted anyway
-				pass
 
 
 if __name__ == '__main__':
