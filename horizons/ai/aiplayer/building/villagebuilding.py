@@ -54,9 +54,7 @@ class AbstractVillageBuilding(AbstractBuilding):
 				continue
 			not_serviced += 1
 
-		if not_serviced > 0 and not_serviced >= total * settlement_manager.owner.personality_manager.get('AbstractVillageBuilding').fraction_of_assigned_residences_built:
-			return True
-		return False
+		return not_serviced > 0 and not_serviced >= total * settlement_manager.owner.personality_manager.get('AbstractVillageBuilding').fraction_of_assigned_residences_built
 
 	def build(self, settlement_manager, resource_id):
 		village_builder = settlement_manager.village_builder
@@ -72,9 +70,8 @@ class AbstractVillageBuilding(AbstractBuilding):
 			if object is not None and object.id == self.id:
 				continue
 
-			if building_purpose != BUILDING_PURPOSE.MAIN_SQUARE:
-				if not self._need_producer(settlement_manager, coords, resource_id):
-					continue
+			if building_purpose != BUILDING_PURPOSE.MAIN_SQUARE and not self._need_producer(settlement_manager, coords, resource_id):
+				continue
 
 			if not village_builder.have_resources(building_id):
 				return (BUILD_RESULT.NEED_RESOURCES, None)
@@ -99,9 +96,8 @@ class AbstractVillageBuilding(AbstractBuilding):
 			if purpose == building_purpose:
 				object = village_builder.land_manager.island.ground_map[coords].object
 				if object is None or object.id != self.id:
-					if building_purpose != BUILDING_PURPOSE.MAIN_SQUARE:
-						if not self._need_producer(settlement_manager, coords, resource_id):
-							continue
+					if building_purpose != BUILDING_PURPOSE.MAIN_SQUARE and not self._need_producer(settlement_manager, coords, resource_id):
+						continue
 					return True
 		return False
 

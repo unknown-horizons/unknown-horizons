@@ -65,13 +65,10 @@ class SQLiteAnimationLoader:
 			elif actionset.startswith("as_"):
 				loader = ActionSetLoader
 			else:
-				assert False, "Invalid set being loaded: " + actionset
+				raise AssertionError("Invalid set being loaded: " + actionset)
 			return loader
 
 	def load_image(self, f, actionset, action, rotation):
-		loader = self._get_loader(actionset)
-		entry = loader.get_sets()[actionset][action][int(rotation)][f]
-
 		if horizons.globals.fife.imagemanager.exists(f):
 			img = horizons.globals.fife.imagemanager.get(f)
 		else:

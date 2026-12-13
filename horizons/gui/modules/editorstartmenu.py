@@ -92,7 +92,7 @@ class EditorCreateMapWidget:
 		self._gui.findChild(name='size_150').marked = True
 
 		for size in self.sizes:
-			option_name = 'size_{:d}'.format(size)
+			option_name = f'size_{size:d}'
 			# size of empty map in map editor
 			self._gui.findChild(name=option_name).text = T('{size}x{size} tiles').format(size=size)
 
@@ -102,7 +102,7 @@ class EditorCreateMapWidget:
 
 	def act(self):
 		for size in self.sizes:
-			option_name = 'size_{:d}'.format(size)
+			option_name = f'size_{size:d}'
 			if self._gui.findChild(name=option_name).marked:
 				self._windows.close()
 

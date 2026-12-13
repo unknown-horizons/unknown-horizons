@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import json
 import logging
 from collections import defaultdict
@@ -33,7 +34,7 @@ from horizons.util.changelistener import ChangeListener
 from horizons.util.inventorychecker import InventoryChecker
 from horizons.util.worldobject import WorldObject
 from horizons.world.buildability.settlementcache import SettlementBuildabilityCache
-from horizons.world.production.producer import GroundUnitProducer, Producer, ShipProducer
+from horizons.world.production.producer import Producer
 from horizons.world.resourcehandler import ResourceHandler
 
 
@@ -120,9 +121,13 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 								hasattr(building, 'last_tax_payed')])
 
 	def get_residentials_of_lvl_for_happiness(self, level, min_happiness=0, max_happiness=101):
-		is_valid_residential = lambda building: (hasattr(building, 'happiness') and
-		                                         min_happiness <= building.happiness < max_happiness) and \
-		                                        (hasattr(building, 'level') and building.level == level)
+		def is_valid_residential(building):
+			return (
+				hasattr(building, 'happiness')
+				and min_happiness <= building.happiness < max_happiness
+				and hasattr(building, 'level')
+				and building.level == level
+			)
 		return len(list(filter(is_valid_residential, self.buildings)))
 
 	@property
@@ -206,10 +211,8 @@ class Settlement(ComponentHolder, WorldObject, ChangeListener, ResourceHandler):
 		@param include_self: bool, whether to include the coordinates in location
 		"""
 		for coord in location.get_radius_coordinates(radius, include_self):
-			try:
+			with contextlib.suppress(KeyError):
 				yield self.ground_map[coord]
-			except KeyError:
-				pass
 
 	def add_building(self, building, load=False):
 		"""Adds a building to the settlement.

@@ -58,7 +58,7 @@ class ClientData:
 			self.id = client_id.hex
 
 
-class NetworkInterface(object, metaclass=ManualConstructionSingleton):
+class NetworkInterface(metaclass=ManualConstructionSingleton):
 	"""Interface for low level networking"""
 
 	log = logging.getLogger("network")
@@ -113,7 +113,7 @@ class NetworkInterface(object, metaclass=ManualConstructionSingleton):
 		try:
 			self._connection = Connection(self.process_async_packet, server_address, client_address)
 		except NetworkException as e:
-			raise RuntimeError(e)
+			raise RuntimeError(e) from e
 
 	@property
 	def is_connected(self):
@@ -381,7 +381,7 @@ class NetworkInterface(object, metaclass=ManualConstructionSingleton):
 		except NetworkException as e:
 			self.log.debug("ping in receive_all failed: %s ", str(e))
 			self._handle_exception(e)
-			raise CommandError(e)
+			raise CommandError(e) from e
 		ret_list = self.received_packets
 		self.received_packets = []
 		return ret_list
@@ -542,4 +542,4 @@ class MPGame:
 		return ret_players
 
 	def __str__(self):
-		return "{} ({:d}/{:d})".format(self.map_name, self.player_count, self.player_limit)
+		return f"{self.map_name} ({self.player_count:d}/{self.player_limit:d})"

@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import defaultdict
 
@@ -132,7 +133,7 @@ class Island(BuildingOwner, WorldObject):
 		self.ground_map = {}
 		for (x, y, ground_id, action_id, rotation) in db("SELECT x, y, ground_id, action_id, rotation FROM ground WHERE island_id = ?", island_id - 1001): # Load grounds
 			if not preview: # actual game, need actual tiles
-				ground = Entities.grounds[str('{:d}-{}'.format(ground_id, action_id))](self.session, x, y)
+				ground = Entities.grounds[str(f'{ground_id:d}-{action_id}')](self.session, x, y)
 				ground.act(rotation)
 			else:
 				ground = MapPreviewTile(x, y, ground_id)
@@ -301,9 +302,8 @@ class Island(BuildingOwner, WorldObject):
 		assert building not in buildings_to_abandon
 
 		# Confirm with user before abandoning buildings
-		if buildings_to_abandon:
-			if not self.confirm_dialog_to_abandon_buildings(buildings_to_abandon):
-				return  # User cancelled - don't abandon buildings, don't remove settlement range
+		if buildings_to_abandon and not self.confirm_dialog_to_abandon_buildings(buildings_to_abandon):
+			return  # User cancelled - don't abandon buildings, don't remove settlement range
 
 		self.abandon_buildings(buildings_to_abandon)
 
@@ -439,10 +439,8 @@ class Island(BuildingOwner, WorldObject):
 		@param include_self: bool, whether to include the coordinates in location
 		"""
 		for coord in location.get_radius_coordinates(radius, include_self):
-			try:
+			with contextlib.suppress(KeyError):
 				yield self.ground_map[coord]
-			except KeyError:
-				pass
 
 	def __iter__(self):
 		return iter(self.ground_map.keys())

@@ -215,7 +215,7 @@ class MessageWidget(LivingObject):
 		self.bg_middle.removeAllChildren()
 
 		line_count = len(text.splitlines()) - 1
-		for i in range(line_count * self.LINE_HEIGHT // self.IMG_HEIGHT):
+		for _i in range(line_count * self.LINE_HEIGHT // self.IMG_HEIGHT):
 			middle_icon = Icon(image=self.BG_IMAGE_MIDDLE)
 			self.bg_middle.addChild(middle_icon)
 
@@ -344,6 +344,6 @@ class _IngameMessage:
 
 	def __repr__(self):
 		return "{:4d}: {} {} {}{}".format(self.created, self.id,
-			'({},{}) '.format(self.x, self.y) if self.x and self.y else '',
+			f'({self.x},{self.y}) ' if self.x and self.y else '',
 			'R' if self.read else ' ',
 			'D' if self.display else ' ')

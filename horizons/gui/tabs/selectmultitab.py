@@ -89,7 +89,7 @@ class SelectMultiTab(TabInterface):
 			self.row_number = 2
 			return
 		self.column_number += 1
-		self.widget.findChild(name="hbox_{}".format(self.row_number)).addChild(entry.widget)
+		self.widget.findChild(name=f"hbox_{self.row_number}").addChild(entry.widget)
 		self.entries.append(entry)
 
 	def draw_selected_units_widget(self):
@@ -111,7 +111,7 @@ class SelectMultiTab(TabInterface):
 		for entry in self.entries:
 			entry.remove()
 		for i in range(0, self.max_row_entry_number):
-			self.widget.findChild(name="hbox_{}".format(i)).removeAllChildren()
+			self.widget.findChild(name=f"hbox_{i}").removeAllChildren()
 
 	def schedule_unit_widget_refresh(self):
 		if not self._scheduled_refresh:
@@ -136,14 +136,13 @@ class SelectMultiTab(TabInterface):
 		self.instances.remove(instance)
 		instance.discard_remove_listener(Callback(self.on_instance_removed, instance))
 
-		if self.widget.isVisible():
-			if len(self.instances) < 2:
-				# hide the multi-selection tab
-				instance.session.ingame_gui.hide_menu()
-				# if one unit remains, show its menu
-				if len(self.instances) == 1:
-					self.instances[0].get_component(SelectableComponent).show_menu()
-				return
+		if self.widget.isVisible() and len(self.instances) < 2:
+			# hide the multi-selection tab
+			instance.session.ingame_gui.hide_menu()
+			# if one unit remains, show its menu
+			if len(self.instances) == 1:
+				self.instances[0].get_component(SelectableComponent).show_menu()
+			return
 
 		self.type_number[instance.id] -= 1
 		if self.type_number[instance.id] == 0:
@@ -225,7 +224,7 @@ class UnitEntry:
 		try:
 			Icon(image=path)
 		except fife.NotFound:
-			self.log.warning('Missing unit thumbnail {0}'.format(path))
+			self.log.warning(f'Missing unit thumbnail {path}')
 			path = template.format(unit_id='unknown_unit')
 		return path
 

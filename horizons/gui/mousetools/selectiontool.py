@@ -224,10 +224,8 @@ class SelectionTool(NavigationTool):
 		# - no multiple entities from enemy selected
 		if len(instances) > 1:
 			user_instances = self.filter_owner(instances)
-			if user_instances: # check at least one remaining
-				instances = user_instances
-			else:
-				instances = [next(iter(instances))]
+			# check at least one remaining
+			instances = user_instances or [next(iter(instances))]
 		selectable = frozenset(self.filter_component(SelectableComponent, instances))
 
 		# apply changes

@@ -88,7 +88,7 @@ class BuildTab(TabInterface):
 			if isinstance(entry, dict):
 				# this is one key-value pair, e.g. "- icon: img/foo.png"
 				if len(entry) != 1:
-					raise InvalidBuildMenuFileFormat("Invalid entry in buildmenuconfig: {}".format(entry))
+					raise InvalidBuildMenuFileFormat(f"Invalid entry in buildmenuconfig: {entry}")
 				key, value = list(entry.items())[0]
 				if key == "icon":
 					icon_path = value
@@ -98,12 +98,12 @@ class BuildTab(TabInterface):
 					headline = value[2:] if value.startswith('_ ') else value
 				else:
 					raise InvalidBuildMenuFileFormat(
-						"Invalid key: {}\nMust be either icon, helptext or headline.".format(key))
+						f"Invalid key: {key}\nMust be either icon, helptext or headline.")
 			elif isinstance(entry, list):
 				# this is a line of data
 				rows.append(entry) # parse later on demand
 			else:
-				raise InvalidBuildMenuFileFormat("Invalid entry: {}".format(entry))
+				raise InvalidBuildMenuFileFormat(f"Invalid entry: {entry}")
 
 		if not icon_path:
 			raise InvalidBuildMenuFileFormat("icon_path definition is missing.")
@@ -112,9 +112,8 @@ class BuildTab(TabInterface):
 		self.tabindex = tabindex
 		self.build_callback = build_callback
 		self.unlocking_strategy = unlocking_strategy
-		if self.unlocking_strategy != self.__class__.unlocking_strategies.tab_per_tier:
-			if not helptext and not headline:
-				raise InvalidBuildMenuFileFormat("helptext definition is missing.")
+		if self.unlocking_strategy != self.__class__.unlocking_strategies.tab_per_tier and not helptext and not headline:
+			raise InvalidBuildMenuFileFormat("helptext definition is missing.")
 		self.row_definitions = rows
 		self.headline = T(headline) if headline else headline # don't translate None
 		self.helptext = T(helptext) if helptext else self.headline
@@ -151,8 +150,8 @@ class BuildTab(TabInterface):
 			# tooltip.py will then place icons from this information.
 			required_resources = ''
 			for resource_id, amount_needed in sorted(building.costs.items()):
-				required_resources += ' {}:{}'.format(resource_id, amount_needed)
-			required_text = '[[Buildmenu{}]]'.format(required_resources)
+				required_resources += f' {resource_id}:{amount_needed}'
+			required_text = f'[[Buildmenu{required_resources}]]'
 			button.helptext = required_text + button.helptext
 
 			enough_res = False # don't show building by default
@@ -168,10 +167,10 @@ class BuildTab(TabInterface):
 			# Check whether to disable build menu icon (not enough res available).
 			if enough_res:
 				icon.image = "content/gui/images/buttons/buildmenu_button_bg.png"
-				button.path = "icons/buildmenu/{id:03d}".format(id=building_id)
+				button.path = f"icons/buildmenu/{building_id:03d}"
 			else:
 				icon.image = "content/gui/images/buttons/buildmenu_button_bg_bw.png"
-				button.path = "icons/buildmenu/greyscale/{id:03d}".format(id=building_id)
+				button.path = f"icons/buildmenu/greyscale/{building_id:03d}"
 
 			button.capture(Callback(self.build_callback, building_id))
 
@@ -185,24 +184,24 @@ class BuildTab(TabInterface):
 					continue
 				elif (column + 1) > self.MAX_COLS:
 					# out of 4x4 bounds
-					err = "Invalid entry '{}': column {} does not exist.".format(entry, column + 1)
-					err += " Max. column amount in current layout is {}.".format(self.MAX_COLS)
+					err = f"Invalid entry '{entry}': column {column + 1} does not exist."
+					err += f" Max. column amount in current layout is {self.MAX_COLS}."
 					raise InvalidBuildMenuFileFormat(err)
 				elif row_num > self.MAX_ROWS:
 					# out of 4x4 bounds
-					err = "Invalid entry '{}': row {} does not exist.".format(entry, row_num)
-					err += " Max. row amount in current layout is {}.".format(self.MAX_ROWS)
+					err = f"Invalid entry '{entry}': row {row_num} does not exist."
+					err += f" Max. row amount in current layout is {self.MAX_ROWS}."
 					raise InvalidBuildMenuFileFormat(err)
 				elif isinstance(entry, str):
 					column -= 1 # a headline does not take away a slot
-					lbl = self.widget.child_finder('label_{position:02d}'.format(position=position))
+					lbl = self.widget.child_finder(f'label_{position:02d}')
 					lbl.text = T(entry[2:]) if entry.startswith('_ ') else entry
 				elif isinstance(entry, int):
-					button = self.widget.child_finder('button_{position:02d}'.format(position=position))
-					icon = self.widget.child_finder('icon_{position:02d}'.format(position=position))
+					button = self.widget.child_finder(f'button_{position:02d}')
+					icon = self.widget.child_finder(f'icon_{position:02d}')
 					_set_entry(button, icon, entry)
 				else:
-					raise InvalidBuildMenuFileFormat("Invalid entry: {}".format(entry))
+					raise InvalidBuildMenuFileFormat(f"Invalid entry: {entry}")
 
 	def refresh(self):
 		self.set_content()
@@ -277,7 +276,7 @@ class BuildTab(TabInterface):
 		try:
 			unlocking_strategy = cls.unlocking_strategies.get_item_for_string(metadata['unlocking_strategy'])
 		except KeyError:
-			raise InvalidBuildMenuFileFormat('Invalid entry for "unlocking_strategy"')
+			raise InvalidBuildMenuFileFormat('Invalid entry for "unlocking_strategy"') from None
 
 		# create tab instances
 		tabs = []
@@ -292,7 +291,7 @@ class BuildTab(TabInterface):
 				tab = BuildTab(session, len(tabs), tabdata, build_callback, unlocking_strategy, source)
 				tabs.append(tab)
 			except Exception as e:
-				to_add = "\nThis error happened in {} of {} .".format(tab, source)
+				to_add = f"\nThis error happened in {tab} of {source} ."
 				e.args = (e.args[0] + to_add, ) + e.args[1:]
 				e.message = (e.message + to_add)
 				raise

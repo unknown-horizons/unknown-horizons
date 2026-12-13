@@ -141,7 +141,7 @@ class ProductionFinishedIconManager:
 
 		self.renderer.addImage(group, bg_node, bg_image)
 		self.renderer.resizeImage(group, node, res_icon, 24, 24)
-		self.renderer.addText(group, node, font, ' ' * 9 + '{amount:>2d}'.format(amount=amount))
+		self.renderer.addText(group, node, font, ' ' * 9 + f'{amount:>2d}')
 
 	def _get_font(self):
 		"""Amount text font; FontManager.getFont returns IFont for renderers."""

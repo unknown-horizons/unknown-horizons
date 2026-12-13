@@ -28,7 +28,6 @@ import re
 import subprocess
 import sys
 import tempfile
-from typing import Optional
 
 import horizons.globals
 from horizons.constants import LANGUAGENAMES, PATHS, VERSION
@@ -308,7 +307,8 @@ class RandomMapWidget:
 
 		handle, self._preview_output = tempfile.mkstemp()
 		os.close(handle)
-		self._preview_process = subprocess.Popen(args=args, stdout=open(self._preview_output, "w"))
+		with open(self._preview_output, "w") as preview_output:
+			self._preview_process = subprocess.Popen(args=args, stdout=preview_output)
 		self._set_map_preview_status("Generating preview…")
 
 		ExtScheduler().add_new_object(self._poll_preview_process, self, 0.5)
@@ -487,7 +487,8 @@ class ScenarioMapWidget:
 		if not self.maps_display:
 			return
 
-		prefer_tutorial = lambda x: ('tutorial' not in x, x)
+		def prefer_tutorial(x):
+			return ('tutorial' not in x, x)
 		self.maps_display.sort(key=prefer_tutorial)
 
 		self._gui.distributeInitialData({'maplist': self.maps_display})
@@ -612,7 +613,7 @@ class ScenarioMapWidget:
 	def get_available_languages(scenario):
 		# type: (list[tuple[str, str]]) -> list[str]
 		scenario_langs = {language for language, filename in scenario}
-		return [LANGUAGENAMES[l] for l in sorted(scenario_langs)]
+		return [LANGUAGENAMES[lang_code] for lang_code in sorted(scenario_langs)]
 
 	def _get_selected_map(self):
 		selection_index = self._gui.collectData('maplist')

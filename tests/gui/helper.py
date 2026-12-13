@@ -231,8 +231,7 @@ class GuiHelper:
 			best_matches = [c[0] for c in candidates if len(c[1]) == len(candidates[0][1])]
 
 			if len(best_matches) > 1:
-				raise Exception('Ambiguous specification {}, found {} matches'.format(
-					name, len(best_matches)))
+				raise Exception(f'Ambiguous specification {name}, found {len(best_matches)} matches')
 			else:
 				return best_matches[0]
 		elif candidates:
@@ -336,7 +335,7 @@ class GuiHelper:
 			widget_name = widget
 			widget = self.find(widget_name)
 			if not widget:
-				raise Exception("Widget '{}' not found".format(widget_name))
+				raise Exception(f"Widget '{widget_name}' not found")
 
 		self._trigger_widget_callback(widget, event_name, group_name, mouse=mouse)
 		self.run()
@@ -349,16 +348,14 @@ class GuiHelper:
 		except KeyError:
 			if can_fail:
 				return False
-			raise Exception("No callbacks for event group '{}' for event '{}'".format(
-							group_name, widget.name))
+			raise Exception(f"No callbacks for event group '{group_name}' for event '{widget.name}'") from None
 
 		# Unusual events are handled normally
 		if event_name not in ('action', 'mouseClicked'):
 			try:
 				callback = callbacks[event_name]
 			except KeyError:
-				raise Exception("No callback for event '{}/{}' registered for widget '{}'".format(
-								event_name, group_name, widget.name))
+				raise Exception(f"No callback for event '{event_name}/{group_name}' registered for widget '{widget.name}'") from None
 		# Treat action and mouseClicked as the same event. If a callback is not registered
 		# for one, try the other
 		else:
@@ -367,8 +364,7 @@ class GuiHelper:
 				callback = callbacks.get(event_name == 'action' and 'mouseClicked' or 'action')
 
 			if not callback:
-				raise Exception("No callback for event 'action' or 'mouseClicked' registered for widget '{}'".format(
-								widget.name))
+				raise Exception(f"No callback for event 'action' or 'mouseClicked' registered for widget '{widget.name}'")
 
 		kwargs = {'widget': widget}
 		if mouse:
@@ -546,9 +542,9 @@ class GuiHelper:
 		nested.
 		"""
 		def visitor(w, level):
-			print('  ' * level, '<{0} name="{1}">'.format(w.__class__.__name__, w.name))
+			print('  ' * level, f'<{w.__class__.__name__} name="{w.name}">')
 			for child in self._get_children(w):
 				visitor(child, level + 1)
-			print('  ' * level, '</{0}>'.format(w.__class__.__name__))
+			print('  ' * level, f'</{w.__class__.__name__}>')
 
 		visitor(widget, 0)

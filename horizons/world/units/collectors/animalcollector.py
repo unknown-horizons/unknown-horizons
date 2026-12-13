@@ -50,17 +50,14 @@ class AnimalCollector(BuildingCollector):
 			# register at target
 			self.setup_new_job()
 			self.stop_animal()
-		elif state == self.states.moving_home:
-			if not self.__class__.kill_animal:
-				self.setup_new_job() # register at target if it's still alive
+		elif state == self.states.moving_home and not self.__class__.kill_animal:
+			self.setup_new_job() # register at target if it's still alive
 
 	def cancel(self, continue_action=None):
-		if self.job is not None:
-			if self.state == self.states.waiting_for_animal_to_stop:
-				if hasattr(self.job.object, 'remove_stop_after_job'):
-					# when loading a game fails and the world is destructed again, the
-					# worldid may not yet have been resolved to an actual in-game object
-					self.job.object.remove_stop_after_job()
+		if self.job is not None and self.state == self.states.waiting_for_animal_to_stop and hasattr(self.job.object, 'remove_stop_after_job'):
+			# when loading a game fails and the world is destructed again, the
+			# worldid may not yet have been resolved to an actual in-game object
+			self.job.object.remove_stop_after_job()
 		super().cancel(continue_action=continue_action)
 
 	def begin_current_job(self):

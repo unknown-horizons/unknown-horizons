@@ -405,13 +405,12 @@ class IngameGui(LivingObject):
 
 		# Show message when the relationship between players changed
 		def notify_change(caller, old_state, new_state, a, b):
-			player1 = "{0!s}".format(a.name)
-			player2 = "{0!s}".format(b.name)
+			player1 = f"{a.name!s}"
+			player2 = f"{b.name!s}"
 
 			data = {'player1': player1, 'player2': player2}
 
-			string_id = 'DIPLOMACY_STATUS_{old}_{new}'.format(old=old_state.upper(),
-			                                                  new=new_state.upper())
+			string_id = f'DIPLOMACY_STATUS_{old_state.upper()}_{new_state.upper()}'
 			self.message_widget.add(string_id=string_id, message_dict=data)
 
 		self.session.world.diplomacy.add_diplomacy_status_changed_listener(notify_change)
@@ -472,7 +471,7 @@ class IngameGui(LivingObject):
 			down_icon.set_inactive()
 		else:
 			if tps != GAME_SPEED.TICKS_PER_SECOND:
-				text = "{0:1g}x".format(tps * 1.0 / GAME_SPEED.TICKS_PER_SECOND)
+				text = f"{tps * 1.0 / GAME_SPEED.TICKS_PER_SECOND:1g}x"
 				#%1g: displays 0.5x, but 2x instead of 2.0x
 			index = GAME_SPEED.TICK_RATES.index(tps)
 			if index + 1 >= len(GAME_SPEED.TICK_RATES):

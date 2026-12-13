@@ -143,9 +143,8 @@ class Producer(Component):
 		owner_inventory = self.instance._get_owner_inventory()
 
 		# not really fancy way of selecting special production class
-		if self.settler_upgrade_lines:
-			if id == self.settler_upgrade_lines.get_production_line_id(self.instance.level + 1):
-				production_class = SingleUseProduction
+		if self.settler_upgrade_lines and id == self.settler_upgrade_lines.get_production_line_id(self.instance.level + 1):
+			production_class = SingleUseProduction
 
 		return production_class(inventory=self.instance.get_component(StorageComponent).inventory,
 		                        owner_inventory=owner_inventory, prod_id=id, prod_data=data,
@@ -279,7 +278,7 @@ class Producer(Component):
 		# call super() after removing all productions since it removes the instance (make it invalid)
 		# which can be needed by changelisteners' actions (e.g. in remove_production method)
 		super().remove()
-		assert not self.get_productions(), 'Failed to remove {} '.format(self.get_productions())
+		assert not self.get_productions(), f'Failed to remove {self.get_productions()} '
 
 	# PROTECTED METHODS
 	def _get_current_state(self):
@@ -315,10 +314,7 @@ class Producer(Component):
 	def is_active(self, production=None):
 		"""Checks if a production, or the at least one production if production is None, is active"""
 		if production is None:
-			for production in self.get_productions():
-				if not production.is_paused():
-					return True
-			return False
+			return any(not production.is_paused() for production in self.get_productions())
 		else:
 			assert production.get_production_line_id() in self._productions or \
 			       production.get_production_line_id() in self._inactive_productions
@@ -403,10 +399,10 @@ class Producer(Component):
 				del self._producer_status_icon
 
 	def get_status_icons(self):
-		l = super().get_status_icons()
+		status_icons = super().get_status_icons()
 		if self.capacity_utilization_below(ProductivityLowStatus.threshold):
-			l.append(ProductivityLowStatus())
-		return l
+			status_icons.append(ProductivityLowStatus())
+		return status_icons
 
 	def __str__(self):
 		return 'Producer(owner: ' + str(self.instance) + ')'
@@ -578,7 +574,7 @@ class ShipProducer(QueueProducer):
 			assert isinstance(production, UnitProduction)
 			self.on_production_finished(production.get_produced_units())
 			for unit, amount in production.get_produced_units().items():
-				for i in range(amount):
+				for _i in range(amount):
 					self._place_unit(unit)
 
 	def _place_unit(self, unit):

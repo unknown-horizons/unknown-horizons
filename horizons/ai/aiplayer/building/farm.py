@@ -343,9 +343,8 @@ class FarmEvaluator(BuildingEvaluator):
 				coords = (farm_x + road_dx, farm_y + other_offset)
 			if coords in area_builder.land_manager.roads:
 				immediate_connections += personality.immediate_connection_road
-			elif coords in area_builder.plan:
-				if area_builder.plan[coords][0] == BUILDING_PURPOSE.NONE:
-					immediate_connections += personality.immediate_connection_free
+			elif coords in area_builder.plan and area_builder.plan[coords][0] == BUILDING_PURPOSE.NONE:
+				immediate_connections += personality.immediate_connection_free
 
 		extra_space = (max_x - min_x + 1) * (max_y - min_y + 1) - 9 * (fields + 2)
 		value = fields + existing_roads * personality.existing_road_importance + \

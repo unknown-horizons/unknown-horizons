@@ -56,7 +56,8 @@ filename = tempfile.mkstemp(text=True)[1]
 conn = sqlite3.connect(filename)
 
 for db_file in PATHS.DB_FILES:
-	conn.executescript(open(db_file).read())
+	with open(db_file) as db_file_handle:
+		conn.executescript(db_file_handle.read())
 
 conn.commit()
 

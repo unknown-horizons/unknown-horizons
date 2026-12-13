@@ -19,6 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
+
 from fife import fife
 from fife.extensions.pychan.widgets import Icon
 
@@ -98,7 +100,7 @@ class NavigationTool(CursorTool):
 							self.icon.hide_tooltip()
 						return
 					x, y = self.cursor_tool.get_world_location(evt).to_tuple()
-					self.icon.helptext = '{:d}, {:d} '.format(x, y) + T("Press H to remove this hint")
+					self.icon.helptext = f'{x:d}, {y:d} ' + T("Press H to remove this hint")
 					self.icon.position_tooltip(evt)
 					self.icon.show_tooltip()
 
@@ -114,25 +116,22 @@ class NavigationTool(CursorTool):
 		super().remove()
 
 	def mousePressed(self, evt):
-		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				self._last_mmb_scroll_point = (evt.getX(), evt.getY())
-				self.middle_scroll_active = True
+		if evt.getButton() == fife.MouseEvent.MIDDLE and horizons.globals.fife.get_uh_setting("MiddleMousePan"):
+			self._last_mmb_scroll_point = (evt.getX(), evt.getY())
+			self.middle_scroll_active = True
 
 	def mouseReleased(self, evt):
-		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				self.middle_scroll_active = False
+		if evt.getButton() == fife.MouseEvent.MIDDLE and horizons.globals.fife.get_uh_setting("MiddleMousePan"):
+			self.middle_scroll_active = False
 
 	def mouseDragged(self, evt):
 		self.consumed_by_widgets = evt.isConsumedByWidgets()
 		if evt.getButton() == fife.MouseEvent.MIDDLE:
-			if horizons.globals.fife.get_uh_setting("MiddleMousePan"):
-				if self.middle_scroll_active:
-					scroll_by = (self._last_mmb_scroll_point[0] - evt.getX(),
-					             self._last_mmb_scroll_point[1] - evt.getY())
-					self.session.view.scroll(*scroll_by)
-					self._last_mmb_scroll_point = (evt.getX(), evt.getY())
+			if horizons.globals.fife.get_uh_setting("MiddleMousePan") and self.middle_scroll_active:
+				scroll_by = (self._last_mmb_scroll_point[0] - evt.getX(),
+				             self._last_mmb_scroll_point[1] - evt.getY())
+				self.session.view.scroll(*scroll_by)
+				self._last_mmb_scroll_point = (evt.getX(), evt.getY())
 		else:
 			# Else the event will mistakenly be delegated if the left mouse button is hit while
 			# scrolling using the middle mouse button
@@ -156,7 +155,8 @@ class NavigationTool(CursorTool):
 		# Status menu update
 		current = self.get_exact_world_location(evt)
 
-		distance_ge = lambda a, b, epsilon: abs((a.x - b.x) ** 2 + (a.y - b.y) ** 2) >= epsilon ** 2
+		def distance_ge(a, b, epsilon):
+			return abs((a.x - b.x) ** 2 + (a.y - b.y) ** 2) >= epsilon ** 2
 
 		if distance_ge(current, self.last_exact_world_location, 4): # update every 4 tiles for settlement info
 			self.last_exact_world_location = current
@@ -208,10 +208,8 @@ class NavigationTool(CursorTool):
 			# it has been randomly observed twice that this code is reached with session being None or
 			# partly deinitialized. Since it is unknown how fife handles this and why
 			# removeCommandListener in remove() doesn't prevent further calls, we have to catch and ignore the error
-			try:
+			with contextlib.suppress(AttributeError):
 				self.session.view.autoscroll(0, 0) # stop autoscroll
-			except AttributeError:
-				pass
 
 	def get_hover_instances(self, where, layers=None):
 		"""

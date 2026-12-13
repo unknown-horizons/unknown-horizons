@@ -45,15 +45,15 @@ class Shape:
 		co1 = co1.replace('const', '')
 		co2 = co2.replace('const', '')
 
-		dist = getattr(distances, "distance_{}_{}".format(co1, co2), None)
+		dist = getattr(distances, f"distance_{co1}_{co2}", None)
 		if dist:
 			return dist(self, other)
 		else:
-			dist = getattr(distances, "distance_{}_{}".format(co2, co1), None)
+			dist = getattr(distances, f"distance_{co2}_{co1}", None)
 			if dist:
 				return dist(other, self)
 
-		raise TypeError("No distance defined between {} and {}".format(co1, co2))
+		raise TypeError(f"No distance defined between {co1} and {co2}")
 
 	def get_distance_function(self, other):
 		# TODO pre-build a dictionary for fast function lookup
@@ -64,21 +64,21 @@ class Shape:
 		co1 = co1.replace('const', '')
 		co2 = co2.replace('const', '')
 
-		dist_func = getattr(distances, "distance_{}_{}".format(co1, co2), None)
+		dist_func = getattr(distances, f"distance_{co1}_{co2}", None)
 		if dist_func:
 			return dist_func
 
-		dist_func = getattr(distances, "distance_{}_{}".format(co2, co1), None)
+		dist_func = getattr(distances, f"distance_{co2}_{co1}", None)
 		if dist_func:
 			return dist_func
 
-		raise TypeError("No distance defined between {} and {}".format(co1, co2))
+		raise TypeError(f"No distance defined between {co1} and {co2}")
 
 # Convenience methods so you can use 'from horizons.util.shapes import Circle, Rect'
 
 
-from horizons.util.shapes.annulus import Annulus
-from horizons.util.shapes.circle import Circle
-from horizons.util.shapes.point import ConstPoint, Point
-from horizons.util.shapes.radiusshape import RadiusRect, RadiusShape
-from horizons.util.shapes.rect import ConstRect, Rect
+from horizons.util.shapes.annulus import Annulus as Annulus  # noqa: E402  # re-exported last to avoid circular imports
+from horizons.util.shapes.circle import Circle as Circle  # noqa: E402  # re-exported last to avoid circular imports
+from horizons.util.shapes.point import ConstPoint as ConstPoint, Point  # noqa: E402  # re-exported last to avoid circular imports
+from horizons.util.shapes.radiusshape import RadiusRect as RadiusRect, RadiusShape as RadiusShape  # noqa: E402  # re-exported last to avoid circular imports
+from horizons.util.shapes.rect import ConstRect as ConstRect, Rect as Rect  # noqa: E402  # re-exported last to avoid circular imports

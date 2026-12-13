@@ -21,8 +21,6 @@
 
 import sys
 from collections import deque
-from collections.abc import Callable
-from typing import Any
 
 try:
 	import greenlet
@@ -76,7 +74,7 @@ def schedule():
 	if not _current.dead:
 		_scheduled.append((_current, (), {}))
 	else:
-		[l(_current) for l in _current.links]
+		[link(_current) for link in _current.links]
 
 	while _scheduled:
 		g, args, kwargs = _scheduled.popleft()

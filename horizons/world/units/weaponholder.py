@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 import math
 
@@ -166,10 +167,8 @@ class WeaponHolder:
 			weapon.remove_weapon_fired_listener(Callback(self._remove_from_fireable, weapon))
 			weapon.remove_attack_ready_listener(Callback(self._add_to_fireable, weapon))
 			weapon.remove_weapon_fired_listener(self._increase_fired_weapons_number)
-			try:
+			with contextlib.suppress(ValueError):
 				self._fireable.remove(weapon)
-			except ValueError:
-				pass
 
 		self.on_storage_modified()
 		self.equipped_weapon_number -= 1

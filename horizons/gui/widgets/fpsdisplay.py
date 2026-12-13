@@ -43,7 +43,7 @@ class FPSDisplay(ABox):
 
 	def _update(self):
 		fps = 1000 / self._timemanager.getAverageFrameTime()
-		self._label.text = "FPS: {:.1f}".format(fps)
+		self._label.text = f"FPS: {fps:.1f}"
 		self.resizeToContent()
 		self.toggle()  # hide and show again to fix position (pychan...)
 		self.toggle()

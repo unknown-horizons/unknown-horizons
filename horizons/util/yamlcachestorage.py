@@ -81,9 +81,9 @@ class YamlCacheStorage:
 			obj._reload()
 		except Exception as e:
 			# Ignore all exceptions because loading the cache from disk is not critical.
-			cls.log.warning("Warning: Failed to open {0!s} as cache: {1!s}\nThis "
+			cls.log.warning(f"Warning: Failed to open {filename!s} as cache: {e!s}\nThis "
 				"warning is expected when upgrading from "
-				"old versions.\n".format(filename, e))
+				"old versions.\n")
 			obj._clear()
 		return obj
 
@@ -95,8 +95,7 @@ class YamlCacheStorage:
 				self.log.debug('%s.sync(): success', self)
 		except Exception as e:
 			# Ignore all exceptions because saving the cache on disk is not critical.
-			self.log.warning("Warning: Unable to save cache into {0!s}: {1!s}".
-				format(self._filename, str(e)))
+			self.log.warning(f"Warning: Unable to save cache into {self._filename!s}: {str(e)!s}")
 
 	def close(self):
 		"""Write the file to disk if possible and then invalidate the object in memory."""
@@ -121,4 +120,4 @@ class YamlCacheStorage:
 		return item in self._data
 
 	def __str__(self):
-		return "YamlCacheStorage('{0!s}', {1:d} items)".format(self._filename, len(self._data))
+		return f"YamlCacheStorage('{self._filename!s}', {len(self._data):d} items)"

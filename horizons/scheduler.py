@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import deque
 
@@ -107,10 +108,9 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 						if callback.finish_callback is not None:
 							callback.finish_callback()
 
-						try:
+						# also the callback can be deleted by e.g. rem_call
+						with contextlib.suppress(ValueError):
 							self.calls_by_instance[callback.class_instance].remove(callback)
-						except ValueError:
-							pass # also the callback can be deleted by e.g. rem_call
 			del self.schedule[self.cur_tick]
 
 			self.log.debug("Scheduler: finished tick %s", self.cur_tick)
@@ -226,7 +226,7 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 				if obj.callback == callback:
 					del self.calls_by_instance[instance][i]
 					test += 1
-			assert test == removed_calls, "{}, {}".format(test, removed_calls)
+			assert test == removed_calls, f"{test}, {removed_calls}"
 			if not self.calls_by_instance[instance]:
 				del self.calls_by_instance[instance]
 
@@ -260,8 +260,7 @@ class Scheduler(LivingObject, metaclass=ManualConstructionSingleton):
 		@return int or possible None if not assert_present"""
 		calls = self.get_classinst_calls(instance, callback)
 		if assert_present:
-			assert len(calls) == 1, 'got {:d} calls for {} {}: {}'\
-				.format(len(calls), instance, callback, [str(i) for i in calls])
+			assert len(calls) == 1, f'got {len(calls):d} calls for {instance} {callback}: {[str(i) for i in calls]}'
 			return next(iter(calls.values()))
 		else:
 			return next(iter(calls.values())) if calls else None
@@ -298,6 +297,6 @@ class _CallbackObject:
 	def __str__(self):
 		cb = str(self.callback)
 		if "_move_tick" in cb: # very crude measure to reduce log noise
-			return "(_move_tick,{})".format(self.class_instance.worldid)
+			return f"(_move_tick,{self.class_instance.worldid})"
 
-		return "SchedCb({} on {})".format(cb, self.class_instance)
+		return f"SchedCb({cb} on {self.class_instance})"

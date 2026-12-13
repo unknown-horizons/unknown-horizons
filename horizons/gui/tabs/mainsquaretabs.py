@@ -82,7 +82,7 @@ class AccountTab(MainSquareTab):
 		self.widget.child_finder('headline').text = self.settlement.get_component(NamedComponent).name
 		self.widget.child_finder('headline').helptext = T('Click to change the name of your settlement')
 
-		path = 'icons/widgets/cityinfo/settlement_{}'.format(self.settlement.owner.color.name)
+		path = f'icons/widgets/cityinfo/settlement_{self.settlement.owner.color.name}'
 		self.widget.child_finder('show_production_overview').path = path
 
 	def show_production_overview(self):
@@ -134,7 +134,7 @@ class MainSquareSettlerLevelTab(MainSquareTab):
 		self.min_inhabitants = instance.session.db.get_tier_inhabitants_min(self.__class__.LEVEL)
 		self.helptext = LazyT(instance.session.db.get_settler_name(self.__class__.LEVEL))
 
-		icon_path = 'icons/tabwidget/mainsquare/inhabitants{tier}'.format(tier=self.__class__.LEVEL)
+		icon_path = f'icons/tabwidget/mainsquare/inhabitants{self.__class__.LEVEL}'
 		super().__init__(instance=instance, icon_path=icon_path)
 
 	def init_widget(self):

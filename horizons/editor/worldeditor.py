@@ -108,7 +108,7 @@ class WorldEditor:
 					db('INSERT INTO ground VALUES(?, ?, ?, ?, ?, ?)', island_id, x, y, tile.id, tile.shape, tile.rotation)
 			db('COMMIT')
 		except sqlite3.Error as e:
-			self.log.debug('Error: {error}'.format(error=e.args[0]))
+			self.log.debug(f'Error: {e.args[0]}')
 			save_successful = False
 		finally:
 			db.close()
@@ -135,7 +135,7 @@ class WorldEditor:
 
 		(ground_id, shape, rotation) = tile_details
 		if ground_id != 0:
-			ground = Entities.grounds['{:d}-{}'.format(ground_id, shape)](self.session, *coords)
+			ground = Entities.grounds[f'{ground_id:d}-{shape}'](self.session, *coords)
 			ground.act(rotation)
 			self.world.full_map[coords] = ground
 		else:

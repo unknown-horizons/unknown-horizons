@@ -20,6 +20,7 @@
 # ###################################################
 
 
+import contextlib
 import locale
 import logging
 import os
@@ -112,42 +113,34 @@ class Fife:
 		self.engine_settings.setFullScreen(self._finalSetting['FullScreen'])
 		self.engine_settings.setLightingModel(self._finalSetting['Lighting'])
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setColorKeyEnabled(self._finalSetting['ColorKeyEnabled'])
-		except:
-			pass
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setColorKey(
 				self._finalSetting['ColorKey'][0],
 				self._finalSetting['ColorKey'][1],
 				self._finalSetting['ColorKey'][2])
-		except:
-			pass
 
 		try:
 			self.engine_settings.setWindowTitle(self._finalSetting['WindowTitle'])
 			self.engine_settings.setWindowIcon(self._finalSetting['WindowIcon'])
-		except:
+		except Exception:
 			pass
 
 		try:
 			self.engine_settings.setFrameLimitEnabled(self._finalSetting['FrameLimitEnabled'])
 			self.engine_settings.setFrameLimit(self._finalSetting['FrameLimit'])
-		except:
+		except Exception:
 			pass
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setMouseSensitivity(self._finalSetting['MouseSensitivity'])
-		except:
-			pass
 
 		self.engine_settings.setCursorScale(self._finalSetting['CursorScale'])
 
-		try:
+		with contextlib.suppress(BaseException):
 			self.engine_settings.setMouseAccelerationEnabled(self._finalSetting['MouseAcceleration'])
-		except:
-			pass
 
 	def init_logging(self):
 		"""Initialize the LogManager."""
@@ -216,33 +209,33 @@ class Fife:
 
 	def _setup_engine_change_listener(self):
 		"""Set up an engine change listener to update PyChan hook on window resize/fullscreen changes.
-		
+
 		This ensures that the PyChan GUI system's screen_width and screen_height values
 		are updated when the user toggles fullscreen mode or resizes the window,
 		preventing UI elements like the minimap from rendering at incorrect positions.
 		"""
 		from fife import fife
-		
+
 		# Capture self for use in listener
 		fife_instance = self
 		pychan_module = self.pychan
 		logger = self.log
-		
+
 		class _EngineChangeListener(fife.IEngineChangeListener):
 			def __init__(self):
 				super().__init__()
-			
+
 			def onWindowResized(self, width, height):
 				"""Called when the window is resized."""
 				_update_pychan_screen_size(width, height)
-			
+
 			def onWindowModeChanged(self, fullscreen):
 				"""Called when fullscreen mode changes."""
 				# Get the actual window size after the mode change
 				win = fife_instance.engine.getWindow()
 				if win:
 					_update_pychan_screen_size(win.getWidthInPoints(), win.getHeightInPoints())
-		
+
 		def _update_pychan_screen_size(width, height):
 			"""Update PyChan hook's screen dimensions and reposition auto-positioned widgets."""
 			try:
@@ -253,7 +246,7 @@ class Fife:
 						hook.screen_width = width
 						hook.screen_height = height
 						logger.debug(f"Updated PyChan hook screen size to {width}x{height}")
-						
+
 						# Reposition all auto-positioned top-level widgets
 						from fife.extensions.pychan.autoposition import placeWidget
 						for widget in list(pychan_module.manager.allTopHierachyWidgets.keys()):
@@ -261,7 +254,7 @@ class Fife:
 								placeWidget(widget, widget.position_technique)
 			except Exception as e:
 				logger.warning(f"Failed to update PyChan screen size: {e}")
-		
+
 		# Create and register listener
 		listener = _EngineChangeListener()
 		self.engine.addChangeListener(listener)
@@ -280,7 +273,7 @@ class Fife:
 				# Clamp to valid range
 				if display_index >= device_caps.getDisplayCount():
 					display_index = 0
-				
+
 				width = device_caps.getDesktopWidth(display_index)
 				height = device_caps.getDesktopHeight(display_index)
 
@@ -334,47 +327,47 @@ class Fife:
 			'  </family>',
 			# UH named fonts (from libertine.xml) - each as separate family
 			# pickbelt: bold, size 13
-			f'  <family id="pickbelt">',
+			'  <family id="pickbelt">',
 			f'    <face weight="700" size="13" color="255,255,255">{os.path.join(font_dir, "LinLibertineB.ttf")}</face>',
 			'  </family>',
 			# default: italic, size 15
-			f'  <family id="default">',
+			'  <family id="default">',
 			f'    <face weight="500" style="italic" size="15" color="68,42,2">{os.path.join(font_dir, "LinLibertineI.ttf")}</face>',
 			'  </family>',
 			# default_bold: bold italic, size 15
-			f'  <family id="default_bold">',
+			'  <family id="default_bold">',
 			f'    <face weight="600" style="italic" size="15" color="68,42,2">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# default_load: bold italic, size 15, different color (handled by widget)
-			f'  <family id="default_load">',
+			'  <family id="default_load">',
 			f'    <face weight="600" style="italic" size="15" color="188,154,114">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# message: bold, size 15
-			f'  <family id="message">',
+			'  <family id="message">',
 			f'    <face weight="700" size="15" color="255,255,255">{os.path.join(font_dir, "LinLibertineB.ttf")}</face>',
 			'  </family>',
 			# resourcebar: bold italic, size 16
-			f'  <family id="resourcebar">',
+			'  <family id="resourcebar">',
 			f'    <face weight="600" style="italic" size="16" color="68,42,2">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# unifont: regular, size 16
-			f'  <family id="unifont">',
+			'  <family id="unifont">',
 			f'    <face weight="400" size="16" color="68,42,2">{os.path.join(font_dir, "Unifont.ttf")}</face>',
 			'  </family>',
 			# headline: caps, size 18
-			f'  <family id="headline">',
+			'  <family id="headline">',
 			f'    <face weight="400" style="caps" size="18" color="68,42,2">{os.path.join(font_dir, "LinLibertineC.ttf")}</face>',
 			'  </family>',
 			# headline_light: caps, size 18, different color
-			f'  <family id="headline_light">',
+			'  <family id="headline_light">',
 			f'    <face weight="400" style="caps" size="18" color="188,154,114">{os.path.join(font_dir, "LinLibertineC.ttf")}</face>',
 			'  </family>',
 			# mainmenu: bold italic, size 22
-			f'  <family id="mainmenu">',
+			'  <family id="mainmenu">',
 			f'    <face weight="600" style="italic" size="22" color="255,255,255">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			# large_load: bold italic, size 34
-			f'  <family id="large_load">',
+			'  <family id="large_load">',
 			f'    <face weight="600" style="italic" size="34" color="120,100,65">{os.path.join(font_dir, "LinLibertineBI.ttf")}</face>',
 			'  </family>',
 			'</fonts>'
@@ -507,12 +500,10 @@ class Fife:
 		"""Called when the engine is quit"""
 		# Remove engine change listener if it exists
 		if hasattr(self, '_engine_change_listener') and self._engine_change_listener:
-			try:
+			with contextlib.suppress(Exception):
 				self.engine.removeChangeListener(self._engine_change_listener)
-			except Exception:
-				pass
 			self._engine_change_listener = None
-		
+
 		# A hack to get the system cursor back:
 		self.cursor.set(fife.CURSOR_NATIVE)
 		self.engine.destroy()

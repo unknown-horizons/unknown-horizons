@@ -76,8 +76,7 @@ class GenericCommand(Command):
 		return WorldObject.get_object_by_id(self.obj_id)
 
 	def __str__(self):
-		return "GenericCommand({}, {}, {}, {}, {})".format(
-			self.__class__, self._get_object(), self.method, self.args, self.kwargs)
+		return f"GenericCommand({self.__class__}, {self._get_object()}, {self.method}, {self.args}, {self.kwargs})"
 
 
 class GenericComponentCommand(Command):
@@ -96,6 +95,4 @@ class GenericComponentCommand(Command):
 		return WorldObject.get_object_by_id(self.obj_id)
 
 	def __str__(self):
-		return "GenericCompCommand({}, {}, {}, {}, {}, {})".format(
-			self.__class__, self._get_object(), self.component_name,
-			self.method, self.args, self.kwargs)
+		return f"GenericCompCommand({self.__class__}, {self._get_object()}, {self.component_name}, {self.method}, {self.args}, {self.kwargs})"

@@ -21,6 +21,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import glob
 import json
 import logging
@@ -64,15 +65,15 @@ class DummyFife:
 #      See https://github.com/python/typeshed/commit/08ac3b7742f1fd55f801ac66d7517cf60aa471d6
 
 
-import horizons.globals
+import horizons.globals  # noqa: E402  # import after fife dummy setup
 
 horizons.globals.fife = DummyFife() # type: ignore
 
-from horizons.constants import PATHS
-from horizons.util.dbreader import DbReader
-from horizons.util.loaders.actionsetloader import ActionSetLoader
-from horizons.util.loaders.atlasconfig import ATLAS_GUTTER
-from horizons.util.loaders.tilesetloader import TileSetLoader
+from horizons.constants import PATHS  # noqa: E402  # import after fife dummy setup
+from horizons.util.dbreader import DbReader  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.actionsetloader import ActionSetLoader  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.atlasconfig import ATLAS_GUTTER  # noqa: E402  # import after fife dummy setup
+from horizons.util.loaders.tilesetloader import TileSetLoader  # noqa: E402  # import after fife dummy setup
 
 
 class AtlasEntry:
@@ -97,7 +98,7 @@ class AtlasBook:
 
 	def __init__(self, id, max_size, gutter=ATLAS_GUTTER):
 		self.id = id
-		self.path = os.path.join(PATHS.ATLAS_FILES_DIR, '{0:03d}.png'.format(id))
+		self.path = os.path.join(PATHS.ATLAS_FILES_DIR, f'{id:03d}.png')
 		self.max_size = max_size
 		self.gutter = gutter
 		self._clear()
@@ -266,8 +267,8 @@ class AtlasGenerator:
 		with open(PATHS.ATLAS_DB_PATH, 'w') as atlas_db_file:
 			atlas_db_file.write("CREATE TABLE atlas('atlas_id' INTEGER NOT NULL PRIMARY KEY, 'atlas_path' TEXT NOT NULL);\n")
 			for book in self.books:
-				atlas_db_file.write("INSERT INTO atlas VALUES({0:d}, "
-					"'{1!s}');\n".format(book.id, book.path))
+				atlas_db_file.write(f"INSERT INTO atlas VALUES({book.id:d}, "
+					f"'{book.path!s}');\n")
 
 		self._save_sets()
 		self._save_books(self.books)
@@ -411,10 +412,7 @@ class AtlasGenerator:
 		db = DbReader(':memory:')
 		with open(PATHS.ATLAS_DB_PATH) as f:
 			db.execute_script(f.read())
-		for db_row in db("SELECT atlas_path FROM atlas"):
-			if not os.path.exists(db_row[0]):
-				return False
-		return True
+		return all(os.path.exists(db_row[0]) for db_row in db("SELECT atlas_path FROM atlas"))
 
 	@classmethod
 	def load(cls, max_size):
@@ -454,12 +452,10 @@ class AtlasGenerator:
 		# delete everything
 		for path in paths:
 			cls.log.info('Deleting %s', path)
-			try:
+			# file was already gone
+			# and that is the state we wanted anyway
+			with contextlib.suppress(FileNotFoundError):
 				os.unlink(path)
-			except FileNotFoundError:
-				# file was already gone
-				# and that is the state we wanted anyway
-				pass
 
 
 if __name__ == '__main__':

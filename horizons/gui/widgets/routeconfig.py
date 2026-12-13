@@ -97,11 +97,10 @@ class RouteConfig(Window):
 		self.instance.route.discard_remove_listener(self.on_route_change)
 
 		# make sure user knows that it's not enabled (if it appears to be complete)
-		if not self.instance.route.enabled and self.instance.route.can_enable():
-			# If message_widget is not defined anymore, we're closing the game right
-			# now
-			if self.session.ingame_gui.message_widget:
-				self.session.ingame_gui.message_widget.add('ROUTE_DISABLED')
+		# If message_widget is not defined anymore, we're closing the game right
+		# now
+		if not self.instance.route.enabled and self.instance.route.can_enable() and self.session.ingame_gui.message_widget:
+			self.session.ingame_gui.message_widget.add('ROUTE_DISABLED')
 
 	def on_instance_removed(self):
 		self._windows.close()
@@ -180,7 +179,7 @@ class RouteConfig(Window):
 		elif direction == 'down':
 			new_pos = position + 1
 		else:
-			assert False, 'Direction for `move_entry` is neither "up" nor "down".'
+			raise AssertionError('Direction for `move_entry` is neither "up" nor "down".')
 
 		vbox = self._gui.findChild(name="left_vbox")
 
@@ -221,7 +220,7 @@ class RouteConfig(Window):
 		slider = slot.findChild(name="slider")
 		amount_lbl = slot.findChild(name="amount")
 		amount = int(slider.value)
-		amount_lbl.text = '{amount}t'.format(amount=amount)
+		amount_lbl.text = f'{amount}t'
 		if slot.action == "unload":
 			amount = -amount
 		self._route_cmd("add_to_resource_list", position, res_id, amount)
@@ -322,7 +321,7 @@ class RouteConfig(Window):
 		self.slots[entry] = {}
 		for num in range(slot_amount):
 			slot = load_uh_widget('trade_single_slot.xml')
-			slot.name = 'slot_{:d}'.format(num)
+			slot.name = f'slot_{num:d}'
 			slot.position = (x_position, y_position)
 
 			slot.action = "load"
@@ -353,7 +352,7 @@ class RouteConfig(Window):
 	def add_gui_entry(self, warehouse, resource_list=None):
 		vbox = self._gui.findChild(name="left_vbox")
 		entry = load_uh_widget("route_entry.xml")
-		entry.name = 'container_{:d}'.format(len(self.widgets))
+		entry.name = f'container_{len(self.widgets):d}'
 		entry.settlement = weakref.ref(warehouse.settlement)
 		self.widgets.append(entry)
 

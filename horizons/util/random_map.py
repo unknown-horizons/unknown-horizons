@@ -50,7 +50,7 @@ def create_random_island(map_db, island_id, id_string):
 	map_set = set()
 
 	# place this number of shapes
-	for i in range(15 + width * height // 45):
+	for _i in range(15 + width * height // 45):
 		# place shape determined by shape_id on (x, y)
 		add = True
 		shape_id = rand.randint(2, 8)
@@ -479,7 +479,7 @@ def generate_random_seed(seed):
 	if rand.randint(0, 1) == 0:
 		# generate a random string of 1-5 letters a-z with a dash if there are 4 or more letters
 		seq = ''
-		for i in range(rand.randint(1, 5)):
+		for _i in range(rand.randint(1, 5)):
 			seq += chr(97 + rand.randint(0, 25))
 		if len(seq) > 3:
 			split = rand.randint(2, len(seq) - 2)
@@ -494,7 +494,7 @@ def generate_random_seed(seed):
 		else:
 			# generate a sequence of 2 or 3 dash separated fields of integers 10-9999
 			parts = []
-			for i in range(fields):
+			for _i in range(fields):
 				power = rand.randint(1, 3)
 				parts.append(str(rand.randint(10 ** power, 10 ** (power + 1) - 1)))
 			return '-'.join(parts)

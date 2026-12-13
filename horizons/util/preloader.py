@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 import threading
 
@@ -83,8 +84,6 @@ class PreloadingThread(threading.Thread):
 			self.join()
 			assert not self.is_alive()
 		else:
-			try:
+			# due to timing issues, the lock might be released already
+			with contextlib.suppress(RuntimeError):
 				self.lock.release()
-			except RuntimeError:
-				# due to timing issues, the lock might be released already
-				pass

@@ -22,7 +22,6 @@
 import logging
 import os
 import threading
-from typing import Optional
 
 import yaml
 
@@ -62,9 +61,8 @@ def parse_token(token, token_klass):
 		return getattr(classes[token_klass], token.split(".", 2)[1])
 	except AttributeError as e: # token not defined here
 		err = ("This means that you either have to add an entry in horizons/constants.py "
-		       "in the class {0!s} for {1!s},\nor {2!s} is actually a typo.".
-		       format(token_klass, token, token))
-		raise Exception(str(e) + "\n\n" + err + "\n")
+		       f"in the class {token_klass!s} for {token!s},\nor {token!s} is actually a typo.")
+		raise Exception(str(e) + "\n\n" + err + "\n") from e
 
 
 def convert_game_data(data):
@@ -126,7 +124,7 @@ class YamlCache:
 					data = convert_game_data(data)
 				except Exception as e:
 					# add info about file
-					to_add = "\nThis error happened in {0!s} .".format(filename)
+					to_add = f"\nThis error happened in {filename!s} ."
 					e.args = (e.args[0] + to_add, ) + e.args[1:]
 					e.message = (e.message + to_add)
 					raise

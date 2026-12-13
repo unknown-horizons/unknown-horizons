@@ -20,7 +20,7 @@
 # ###################################################
 
 import logging
-from typing import Optional
+from typing import Optional as Optional
 
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import GAME_SPEED

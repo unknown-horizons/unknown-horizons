@@ -186,12 +186,11 @@ class ProductionBuilder(AreaBuilder):
 				x, y = queue.popleft()
 				for dx, dy in moves:
 					coords = (x + dx, y + dy)
-					if coords not in reachable and coords in coverage_area:
-						if coords in self.land_manager.roads or (coords in self.plan and coords not in self.land_manager.coastline and self.plan[coords][0] == BUILDING_PURPOSE.NONE):
-							queue.append(coords)
-							reachable.add(coords)
-							if coords in self.plan and self.plan[coords][0] == BUILDING_PURPOSE.NONE:
-								collector_area.add(coords)
+					if coords not in reachable and coords in coverage_area and (coords in self.land_manager.roads or (coords in self.plan and coords not in self.land_manager.coastline and self.plan[coords][0] == BUILDING_PURPOSE.NONE)):
+						queue.append(coords)
+						reachable.add(coords)
+						if coords in self.plan and self.plan[coords][0] == BUILDING_PURPOSE.NONE:
+							collector_area.add(coords)
 		self.__collector_area_cache = (self.last_change_id, collector_area)
 		return collector_area
 

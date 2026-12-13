@@ -78,7 +78,8 @@ HEADER = '''\
 #
 ###############################################################################
 
-T = lambda s: s
+def T(s):
+	return s
 
 '''
 
@@ -94,18 +95,18 @@ files_to_skip = [
 	'usablefisher.yaml',
 ]
 
-import inspect
-import os
-import sys
+import inspect  # noqa: E402  # import after module data/path setup
+import os  # noqa: E402  # import after module data/path setup
+import sys  # noqa: E402  # import after module data/path setup
 
-from yaml import SafeLoader as Loader, load
+from yaml import SafeLoader as Loader, load  # noqa: E402  # import after module data/path setup
 
 cmd_folder = os.path.realpath(
     os.path.abspath(os.path.join(os.path.split(inspect.getfile(inspect.currentframe()))[0], "..")))
 if cmd_folder not in sys.path:
     sys.path.insert(0, cmd_folder)
 
-from horizons.constants import BUILDINGS, RES, TIER, UNITS
+from horizons.constants import BUILDINGS, RES, TIER, UNITS  # noqa: E402  # import after module data/path setup
 
 
 # cannot import parse_token from horizons.util.yamlcache here!
@@ -126,15 +127,14 @@ def parse_token(token, token_klass):
 		return getattr(classes[token_klass], token.split(".", 2)[1])
 	except AttributeError as e: # token not defined here
 		err = "This means that you either have to add an entry in horizons/constants.py "\
-		      "in the class {} for {},\nor {} is actually a typo." \
-		      .format(token_klass, token, token)
-		raise Exception("{}\n\n{}\n".format(str(e), err))
+		      f"in the class {token_klass} for {token},\nor {token} is actually a typo."
+		raise Exception(f"{str(e)}\n\n{err}\n") from e
 
 
 def list_all_files():
 	result = []
 	for folder in locations_to_translate:
-		for directory, subdirs, files in os.walk(folder):
+		for directory, _subdirs, files in os.walk(folder):
 			for filename in files:
 				if filename.endswith('.yaml') and filename not in files_to_skip:
 					result.append(os.path.join(directory, filename))
@@ -150,11 +150,11 @@ def content_from_file(filename):
 
 	def add_line(value, component, sep, key, filename):
 		if value.startswith('_ '):
-			text = 'T("{value}")'.format(value=value[2:])
+			text = f'T("{value[2:]}")'
 			component = component + sep + str(parse_token(key, 'TIER'))
 			filename = filename.rsplit('.yaml')[0].split(OBJECT_PATH)[1].replace('/', ':')
-			comment = '{} of {}'.format(component, filename)
-			object_strings.append('# {}\n{}'.format(comment, text))
+			comment = f'{component} of {filename}'
+			object_strings.append(f'# {comment}\n{text}')
 
 	for component, value in parsed.items():
 		if isinstance(value, str):

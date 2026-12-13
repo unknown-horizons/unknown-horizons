@@ -90,7 +90,7 @@ def save_map(world, path, prefix):
 	read_savegame_template(db)
 	db('BEGIN')
 	for island in world.islands:
-		island_name = '{}_island_{:d}_{:d}.sqlite'.format(prefix, island.origin.x, island.origin.y)
+		island_name = f'{prefix}_island_{island.origin.x:d}_{island.origin.y:d}.sqlite'
 		island_db_path = os.path.join(path, island_name)
 		if os.path.exists(island_db_path):
 			os.unlink(island_db_path) # the process relies on having an empty file
@@ -316,11 +316,7 @@ def tile_suitable_for_tree(world, position, tile):
 	# we don't want trees to be built.
 	radius = 1
 	neighbor_tiles = world.get_tiles_in_radius(position, radius)
-	for neighbor_tile in neighbor_tiles:
-		if neighbor_tile.id is not GROUND.DEFAULT_LAND[0]:
-			return False
-
-	return True
+	return all(neighbor_tile.id is GROUND.DEFAULT_LAND[0] for neighbor_tile in neighbor_tiles)
 
 
 def get_random_possible_ground_unit_position(world):

@@ -67,7 +67,7 @@ class FoundSettlement(ShipMission):
 			self.ship.add_move_callback(Callback(self._reached_destination_area))
 			self.ship.add_blocked_callback(Callback(self._move_to_destination_area))
 		else:
-			assert False, 'invalid state'
+			raise AssertionError('invalid state')
 
 	def start(self):
 		self.state = self.missionStates.moving
@@ -87,7 +87,7 @@ class FoundSettlement(ShipMission):
 
 		builder = BasicBuilder(BUILDINGS.WAREHOUSE, self.coords, 0)
 		if not builder.have_resources(self.land_manager, ship=self.ship):
-			self.report_failure('Not enough resources for a warehouse at {}'.format(str(self.coords)))
+			self.report_failure(f'Not enough resources for a warehouse at {str(self.coords)}')
 			return
 
 		self.warehouse = builder.execute(self.land_manager, ship=self.ship)

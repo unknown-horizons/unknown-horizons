@@ -80,7 +80,7 @@ class SavegameManager:
 
 	# Use {{}} because this string is formatted twice and
 	# {} is replaced in the second format() call.
-	filename = "{{directory}}{sep}{{name}}.{ext}".format(sep=os.path.sep, ext=savegame_extension)
+	filename = f"{{directory}}{os.path.sep}{{name}}.{savegame_extension}"
 
 	savegame_screenshot_width = 290
 
@@ -115,9 +115,9 @@ class SavegameManager:
 
 		for f in files:
 			if f.startswith(cls.autosave_dir):
-				name = "Autosave {date}".format(date=get_timestamp_string(cls.get_metadata(f)))
+				name = f"Autosave {get_timestamp_string(cls.get_metadata(f))}"
 			elif f.startswith(cls.quicksave_dir):
-				name = "Quicksave {date}".format(date=get_timestamp_string(cls.get_metadata(f)))
+				name = f"Quicksave {get_timestamp_string(cls.get_metadata(f))}"
 			else:
 				name = os.path.splitext(os.path.basename(f))[0]
 
@@ -207,10 +207,10 @@ class SavegameManager:
 				os.unlink(filename)
 
 		if autosaves:
-			tmp_del("{}/*.{}".format(cls.autosave_dir, cls.savegame_extension),
+			tmp_del(f"{cls.autosave_dir}/*.{cls.savegame_extension}",
 			        horizons.globals.fife.get_uh_setting("AutosaveMaxCount"))
 		if quicksaves:
-			tmp_del("{}/*.{}".format(cls.quicksave_dir, cls.savegame_extension),
+			tmp_del(f"{cls.quicksave_dir}/*.{cls.savegame_extension}",
 			        horizons.globals.fife.get_uh_setting("QuicksaveMaxCount"))
 
 	@classmethod
@@ -232,14 +232,13 @@ class SavegameManager:
 		db = DbReader(savegamefile)
 
 		try:
-			for key in metadata.keys():
+			for key in metadata:
 				result = db("SELECT `value` FROM `metadata` WHERE `name` = ?", key)
 				if result:
 					assert len(result) == 1
 					metadata[key] = cls.savegame_metadata_types[key](result[0][0])
 		except sqlite3.OperationalError as e:
-			cls.log.warning('Warning: Cannot read savegame {file}: {exception}'
-			                ''.format(file=savegamefile, exception=e))
+			cls.log.warning(f'Warning: Cannot read savegame {savegamefile}: {e}')
 			return metadata
 
 		screenshot_data = None
@@ -390,12 +389,12 @@ class SavegameManager:
 		sfiles, snames = cls.get_scenarios(include_displaynames=True)
 		if scenario:
 			if scenario not in snames:
-				cls.log.error("Error: Cannot find scenario '{name}'.".format(name=scenario))
+				cls.log.error(f"Error: Cannot find scenario '{scenario}'.")
 				return {}
 			index = snames.index(scenario)
 		elif filename:
 			if filename not in sfiles:
-				cls.log.error("Error: Cannot find scenario '{name}'.".format(name=filename))
+				cls.log.error(f"Error: Cannot find scenario '{filename}'.")
 				return {}
 			index = sfiles.index(filename)
 		data = YamlCache.get_file(sfiles[index], game_data=True)

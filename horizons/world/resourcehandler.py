@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 from copy import copy
 
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
@@ -38,10 +39,9 @@ class ResourceTransferHandler:
 		@return: amount that was actually transferred (NOTE: this is different from the
 						 return value of inventory.alter, since here are 2 storages involved)
 		"""
-		try:
+		# transfer_to not an int, assume already obj
+		with contextlib.suppress(TypeError):
 			transfer_to = WorldObject.get_object_by_id(int(transfer_to))
-		except TypeError: # transfer_to not an int, assume already obj
-			pass
 		# take res from self
 		ret = self.get_component(StorageComponent).inventory.alter(res_id, -amount)
 		# check if we were able to get the planned amount
@@ -69,7 +69,7 @@ class ResourceHandler(ResourceTransferHandler):
 
 	## INIT/DESTRUCT
 	def __init__(self, **kwargs):
-		super(ResourceHandler, self).__init__(**kwargs)
+		super().__init__(**kwargs)
 
 	def __init(self):
 		# list of collectors that are on the way here
@@ -77,18 +77,18 @@ class ResourceHandler(ResourceTransferHandler):
 		self.provided_resources = self._load_provided_resources()
 
 	def initialize(self):
-		super(ResourceHandler, self).initialize()
+		super().initialize()
 		self.__init()
 
 	def save(self, db):
-		super(ResourceHandler, self).save(db)
+		super().save(db)
 
 	def load(self, db, worldid):
-		super(ResourceHandler, self).load(db, worldid)
+		super().load(db, worldid)
 		self.__init()
 
 	def remove(self):
-		super(ResourceHandler, self).remove()
+		super().remove()
 		while self.__incoming_collectors: # safe list remove here
 			self.__incoming_collectors[0].cancel()
 

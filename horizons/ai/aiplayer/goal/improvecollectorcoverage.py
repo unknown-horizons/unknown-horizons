@@ -150,15 +150,14 @@ class ImproveCollectorCoverageGoal(SettlementGoal):
 						queue.append(coords2)
 
 			for coords, dist in distance.items():
-				if dist is not None:
-					if building.loading_area.distance(coords) <= storage_radius:
-						reachable[coords].append((building.worldid, dist))
+				if dist is not None and building.loading_area.distance(coords) <= storage_radius:
+					reachable[coords].append((building.worldid, dist))
 
 		options = []
 		storage_class = Entities.buildings[BUILDINGS.STORAGE]
 		storage_spots = self.island.terrain_cache.get_buildability_intersection(storage_class.terrain_type,
 		    storage_class.size, self.settlement.buildability_cache, self.production_builder.buildability_cache)
-		for coords, building_distances in reachable.items():
+		for coords, _building_distances in reachable.items():
 			if coords not in storage_spots:
 				continue
 			builder = BasicBuilder.create(BUILDINGS.STORAGE, coords, 0)
@@ -188,10 +187,9 @@ class ImproveCollectorCoverageGoal(SettlementGoal):
 
 	def execute(self):
 		result = self._build_extra_road()
-		if result == BUILD_RESULT.IMPOSSIBLE:
-			if self.production_builder.last_collector_improvement_storage + self.personality.collector_improvement_storage_expires <= Scheduler().cur_tick:
-				result = self._build_extra_storage()
-				if result == BUILD_RESULT.OK:
-					self.production_builder.last_collector_improvement_storage = Scheduler().cur_tick
+		if result == BUILD_RESULT.IMPOSSIBLE and self.production_builder.last_collector_improvement_storage + self.personality.collector_improvement_storage_expires <= Scheduler().cur_tick:
+			result = self._build_extra_storage()
+			if result == BUILD_RESULT.OK:
+				self.production_builder.last_collector_improvement_storage = Scheduler().cur_tick
 		self._log_generic_build_result(result, 'storage')
 		return self._translate_build_result(result)

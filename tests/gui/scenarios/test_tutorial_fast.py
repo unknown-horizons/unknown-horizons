@@ -49,7 +49,7 @@ class FastWait:
 			return
 		done = fast_forward(max_ticks, stop=predicate)
 		if done >= max_ticks:
-			raise AssertionError('Waiting exceeded {} game ticks'.format(max_ticks))
+			raise AssertionError(f'Waiting exceeded {max_ticks} game ticks')
 		# Let pending UI/event callbacks settle.
 		self.gui.run()
 
@@ -87,4 +87,4 @@ def test_tutorial_fast_short(gui):
 	except StopTutorial:
 		pass
 	else:
-		raise AssertionError('short run did not reach goal {}'.format(SHORT_STOP_GOAL))
+		raise AssertionError(f'short run did not reach goal {SHORT_STOP_GOAL}')

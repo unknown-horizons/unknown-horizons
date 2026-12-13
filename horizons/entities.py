@@ -78,8 +78,8 @@ class Entities:
 		cls.grounds = _EntitiesLazyDict()
 		for (ground_id,) in db("SELECT ground_id FROM tile_set"):
 			tile_set_id = db("SELECT set_id FROM tile_set WHERE ground_id=?", ground_id)[0][0]
-			for shape in tile_sets[tile_set_id].keys():
-				cls_name = '{:d}-{}'.format(ground_id, shape)
+			for shape in tile_sets[tile_set_id]:
+				cls_name = f'{ground_id:d}-{shape}'
 				cls.grounds.create_on_access(cls_name, Callback(GroundClass, db, ground_id, shape))
 				if load_now:
 					cls.grounds[cls_name]
@@ -93,14 +93,14 @@ class Entities:
 			return
 		cls.buildings = _EntitiesLazyDict()
 		from horizons.world.building import BuildingClass
-		for root, dirnames, filenames in os.walk('content/objects/buildings'):
+		for root, _dirnames, filenames in os.walk('content/objects/buildings'):
 			for filename in fnmatch.filter(filenames, '*.yaml'):
 				cls.log.debug("Loading: " + filename)
 				# This is needed for dict lookups! Do not convert to os.join!
 				full_file = root + "/" + filename
 				result = YamlCache.get_file(full_file, game_data=True)
 				if result is None: # discard empty yaml files
-					print("Empty yaml file {file} found, not loading!".format(file=full_file))
+					print(f"Empty yaml file {full_file} found, not loading!")
 					continue
 
 				result['yaml_file'] = full_file
@@ -119,7 +119,7 @@ class Entities:
 		cls.units = _EntitiesLazyDict()
 
 		from horizons.world.units import UnitClass
-		for root, dirnames, filenames in os.walk('content/objects/units'):
+		for root, _dirnames, filenames in os.walk('content/objects/units'):
 			for filename in fnmatch.filter(filenames, '*.yaml'):
 				full_file = os.path.join(root, filename)
 				result = YamlCache.get_file(full_file, game_data=True)

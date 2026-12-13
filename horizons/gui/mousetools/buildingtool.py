@@ -47,7 +47,7 @@ from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject
 
 if TYPE_CHECKING:
-	from fife.extensions.pychan.widgets import Widget
+	pass
 
 
 class BuildingTool(NavigationTool):
@@ -226,7 +226,8 @@ class BuildingTool(NavigationTool):
 		self._transparencified_instances = \
 		  {i for i in self._transparencified_instances if
 		      i() is not None and int(i().getName()) != message.worldid}
-		check_building = lambda b: b.worldid != message.worldid
+		def check_building(b):
+			return b.worldid != message.worldid
 		self._highlighted_buildings = {tup for tup in self._highlighted_buildings if check_building(tup[0])}
 		self._related_buildings = set(filter(check_building, self._related_buildings))
 
@@ -333,11 +334,10 @@ class BuildingTool(NavigationTool):
 			if settlement is not None and settlement.owner != self.session.world.player:
 				settlement = None # no fraternizing with the enemy, else there would be peace
 
-			if self._class.id != BUILDINGS.WAREHOUSE:
-				# Player shouldn't be allowed to build in this case, else it can trigger
-				# a new_settlement notification
-				if settlement is None:
-					building.buildable = False
+			# Player shouldn't be allowed to build in this case, else it can trigger
+			# a new_settlement notification
+			if self._class.id != BUILDINGS.WAREHOUSE and settlement is None:
+				building.buildable = False
 
 			# check required resources
 			(enough_res, missing_res) = Build.check_resources(needed_resources, self._class.costs,

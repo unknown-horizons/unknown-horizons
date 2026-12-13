@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from typing import Any
 
 from fife import fife
 
@@ -104,7 +103,7 @@ class SQLiteAtlasLoader:
 			elif actionset.startswith("as_"):
 				loader = ActionSetLoader
 			else:
-				assert False, "Invalid set being loaded: " + actionset
+				raise AssertionError("Invalid set being loaded: " + actionset)
 			return loader
 
 	def load_image(self, file, actionset, action, rotation):

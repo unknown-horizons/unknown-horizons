@@ -62,7 +62,7 @@ def nbrawinput(prompt='', timeout=1):
 
 
 def usage():
-	print("Usage: {} -h host -p port".format(sys.argv[0]))
+	print(f"Usage: {sys.argv[0]} -h host -p port")
 
 
 def onquit(*args):
@@ -89,8 +89,8 @@ def onlist(*args):
 	if games:
 		print("[GAMESLIST]")
 		for game in games:
-			print("  [{}] map={} maxplayers={:d} playercnt={:d} name={}"
-			      .format(game.uuid, game.mapname, game.maxplayers, game.playercnt, game.name))
+			print(f"  [{game.uuid}] map={game.mapname} maxplayers={game.maxplayers:d} playercnt={game.playercnt:d} name={game.name}"
+			      )
 	else:
 		print("No games available")
 
@@ -103,10 +103,10 @@ def oncreate(*args):
 	try:
 		maxplayers = int(args[1])
 		game = client.creategame(str(args[0]), maxplayers, str(args[2]))
-		print("[GAME] [{}] mapname={} maxplayers={:d} playercnt={:d}"
-		      .format(game.uuid, game.mapname, game.maxplayers, game.playercnt))
+		print(f"[GAME] [{game.uuid}] mapname={game.mapname} maxplayers={game.maxplayers:d} playercnt={game.playercnt:d}"
+		      )
 		for player in game.players:
-			print("  Player: {} ({})".format(player.name, player.sid))
+			print(f"  Player: {player.name} ({player.sid})")
 	except (ValueError, IndexError):
 		print("Maxplayers must be an integer")
 
@@ -118,10 +118,10 @@ def onjoin(*args):
 		return
 	try:
 		game = client.joingame(str(args[0]))
-		print("[GAME] [{}] mapname={} maxplayers={:d} playercnt={:d}"
-		      .format(game.uuid, game.mapname, game.maxplayers, game.playercnt))
+		print(f"[GAME] [{game.uuid}] mapname={game.mapname} maxplayers={game.maxplayers:d} playercnt={game.playercnt:d}"
+		      )
 		for player in game.players:
-			print("  Player: {} ({})".format(player.name, player.sid))
+			print(f"  Player: {player.name} ({player.sid})")
 	except ValueError:
 		print("Invalid UUID")
 
@@ -137,24 +137,24 @@ def onchat(*args):
 
 
 def cb_onchat(game, player, msg):
-	print("[ONCHAT] [{}] {}: {}".format(game.uuid, player, msg))
+	print(f"[ONCHAT] [{game.uuid}] {player}: {msg}")
 
 
 def cb_onjoin(game, player):
-	print("[ONJOIN] [{}] {} joins".format(game.uuid, player))
+	print(f"[ONJOIN] [{game.uuid}] {player} joins")
 
 
 def cb_onleave(game, player):
-	print("[ONLEAVE] [{}] {} leaves".format(game.uuid, player))
+	print(f"[ONLEAVE] [{game.uuid}] {player} leaves")
 
 
 def cb_onchangename(game, oldplayer, newplayer, myself):
 	global name
-	print("[ONCHANGENAME] [{}] {} changed name to {}"
-	      .format(game.uuid, oldplayer.name, newplayer.name))
+	print(f"[ONCHANGENAME] [{game.uuid}] {oldplayer.name} changed name to {newplayer.name}"
+	      )
 	if myself:
 		name = newplayer.name
-		print("[NAME] My new name is {}".format(name))
+		print(f"[NAME] My new name is {name}")
 
 
 def cb_ongameprepare(game):
@@ -166,7 +166,7 @@ def cb_ongamestarts(game):
 
 
 def cb_ongamedata(data):
-	print("[ONGAMEDATA]: {}".format(data))
+	print(f"[ONGAMEDATA]: {data}")
 
 
 def onauto(*args):
@@ -188,10 +188,10 @@ def onauto(*args):
 		game = client.joingame(games[0].uuid)
 	else:
 		game = client.creategame(mapname, maxplayers, gamename)
-	print("[GAME] [{}] mapname={} maxplayers={:d} playercnt={:d}"
-	      .format(game.uuid, game.mapname, game.maxplayers, game.playercnt))
+	print(f"[GAME] [{game.uuid}] mapname={game.mapname} maxplayers={game.maxplayers:d} playercnt={game.playercnt:d}"
+	      )
 	for player in game.players:
-		print("  Player: {}".format(player.name))
+		print(f"  Player: {player.name}")
 	client.chat("I am here guys. Game can start")
 
 
@@ -210,28 +210,28 @@ def onname(*args):
 		if not client.changename(str(args[0])):
 			return
 		name = str(args[0])
-	print("[NAME] My name is {}".format(name))
+	print(f"[NAME] My name is {name}")
 
 
 def onstatus(*args):
 	global name, client
 	statusstr = "[STATUS] name={} mode={}".format(name, "GAME" if client.mode is ClientMode.Game else "Server")
 	statusstr += " connected={}".format("yes" if client.isconnected() else "no")
-	statusstr += " server={}".format(client.serveraddress)
+	statusstr += f" server={client.serveraddress}"
 	print(statusstr)
 	if client.isconnected():
 		if client.game is not None:
-			print("[STATUS] game: uuid={} mapname={} maxplayers={:d} playercnt={:d}"
-			      .format(client.game.uuid, client.game.mapname, client.game.maxplayers, client.game.playercnt))
+			print(f"[STATUS] game: uuid={client.game.uuid} mapname={client.game.mapname} maxplayers={client.game.maxplayers:d} playercnt={client.game.playercnt:d}"
+			      )
 		for player in client.game.players:
-			print("[STATUS]  Player: {}".format(player.name))
+			print(f"[STATUS]  Player: {player.name}")
 
 
 def onhelp(*args):
 	global commands, prompt
 	print("Available commands:")
 	for command in sorted(commands.iterkeys()):
-		print("  {}".format(command))
+		print(f"  {command}")
 
 #-------------------------------------------------------------------------------
 
@@ -285,7 +285,7 @@ logging.getLogger("network").setLevel(logging.DEBUG)
 
 client = None
 version = "0.512a"
-name = "client-{}".format(os.getpid())
+name = f"client-{os.getpid()}"
 onname()
 client = Client(name, version, [host, port], None)
 client.register_callback("lobbygame_chat", cb_onchat)
@@ -317,5 +317,5 @@ while True:
 		else:
 			commands[cmd](*pieces)
 	except horizons.network.NetworkException as e:
-		print("[ERROR] {}".format(e))
+		print(f"[ERROR] {e}")
 	print(prompt, end=' ')

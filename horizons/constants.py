@@ -19,13 +19,12 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import ctypes
 import os
 import os.path
 import platform
 import subprocess
 from pathlib import Path
-from typing import Optional
+from typing import Optional  # noqa: F401  # used in type comments
 
 from horizons.ext.enum import Enum
 from horizons.util.platform import get_old_user_game_directory, get_user_game_directories
@@ -53,8 +52,11 @@ def get_git_version():
 		# An installed game does not ship run_uh as an importable module.
 		uh_path = None
 
-	# Try git describe (only in git repos, requires run_uh importable)
-	if uh_path is not None:
+	# A shallow clone has no tags reachable; skip git describe (it prints a
+	# fatal error to stderr) and fall back to HEAD/version file.
+	git_dir = Path(uh_path, '.git') if uh_path is not None else None
+	shallow_clone = git_dir is not None and (git_dir / 'shallow').is_file()
+	if uh_path is not None and not shallow_clone:
 		try:
 			git = "git" if platform.system() != "Windows" else "git.exe"
 			TAG_STRUCTURE = "20[0-9][0-9].[0-9]*"

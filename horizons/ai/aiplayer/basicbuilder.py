@@ -94,8 +94,7 @@ class BasicBuilder:
 		return Build.check_resources(extra_resources, Entities.buildings[self.building_id].costs, land_manager.owner, inventories)[0]
 
 	def __str__(self):
-		return 'BasicBuilder of building {0:d} at {1!s}, orientation {2:d}'. \
-			format(self.building_id, self.coords, self.orientation)
+		return f'BasicBuilder of building {self.building_id:d} at {self.coords!s}, orientation {self.orientation:d}'
 
 	__cache = {} # type: dict[tuple[int, tuple[int, int], int], BasicBuilder]
 

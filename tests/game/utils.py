@@ -42,11 +42,8 @@ def create_map():
 
 	tiles = []
 	for x, y in Rect.init_from_topleft_and_size(0, 0, 20, 20).tuple_iter():
-		if (0 < x < 20) and (0 < y < 20):
-			ground = GROUND.DEFAULT_LAND
-		else:
-			# Add coastline at the borders.
-			ground = GROUND.SHALLOW_WATER
+		# Add coastline at the borders.
+		ground = GROUND.DEFAULT_LAND if 0 < x < 20 and 0 < y < 20 else GROUND.SHALLOW_WATER
 		tiles.append([0, 20 + x, 20 + y] + list(ground))
 
 	fd, map_file = tempfile.mkstemp()
@@ -71,7 +68,7 @@ def new_settlement(session, pos=None):
 	if pos is None:
 		pos = Point(30, 20)
 	island = session.world.get_island(pos)
-	assert island, "No island found at {}".format(pos)
+	assert island, f"No island found at {pos}"
 	player = session.world.player
 
 	ship = CreateUnit(player.worldid, UNITS.PLAYER_SHIP, pos.x, pos.y)(player)
@@ -79,7 +76,7 @@ def new_settlement(session, pos=None):
 		ship.get_component(StorageComponent).inventory.alter(res, amount)
 
 	building = Build(BUILDINGS.WAREHOUSE, pos.x, pos.y, island, ship=ship)(player)
-	assert building, "Could not build warehouse at {}".format(pos)
+	assert building, f"Could not build warehouse at {pos}"
 
 	return (building.settlement, island)
 

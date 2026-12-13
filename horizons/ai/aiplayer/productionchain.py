@@ -53,8 +53,7 @@ class ProductionChain:
 		self.settlement_manager = settlement_manager
 		self.resource_id = resource_id
 		self.chain = self._get_chain(resource_id, resource_producer, 1.0)
-		self.chain.assign_identifier('/{:d},{:d}'.format(
-			self.settlement_manager.worldid, self.resource_id))
+		self.chain.assign_identifier(f'/{self.settlement_manager.worldid:d},{self.resource_id:d}')
 
 	def _get_chain(self, resource_id, resource_producer, production_ratio):
 		"""Return a ProductionChainSubtreeChoice if it is possible to produce the resource, None otherwise."""
@@ -88,8 +87,7 @@ class ProductionChain:
 		return ProductionChain(settlement_manager, resource_id, resource_producer)
 
 	def __str__(self):
-		return 'ProductionChain({:d}): {:.5f}\n{}'.format(
-			self.resource_id, self.get_final_production_level(), self.chain)
+		return f'ProductionChain({self.resource_id:d}): {self.get_final_production_level():.5f}\n{self.chain}'
 
 	def build(self, amount):
 		"""Build a building that gets it closer to producing at least the given amount of resource per tick."""
@@ -240,8 +238,7 @@ class ProductionChainSubtree:
 
 	def assign_identifier(self, prefix):
 		"""Recursively assign an identifier to this subtree to know which subtree owns which resource quota."""
-		self.identifier = '{}/{:d},{:d}'.format(
-			prefix, self.resource_id, self.abstract_building.id)
+		self.identifier = f'{prefix}/{self.resource_id:d},{self.abstract_building.id:d}'
 		for child in self.children:
 			child.assign_identifier(self.identifier)
 

@@ -216,12 +216,12 @@ class ProductionOverviewTab(OverviewTab):
 				parent_container.insertChild(up_connector, 0)
 
 	def _set_resource_amounts(self, container, production):
-		for res, amount in production.get_consumed_resources().items():
+		for _res, amount in production.get_consumed_resources().items():
 			# consumed resources are negative!
 			label = Label(text=str(-amount), margins=(0, 16))
 			container.findChild(name='input_box').addChild(label)
 
-		for res, amount in production.get_produced_resources().items():
+		for _res, amount in production.get_produced_resources().items():
 			label = Label(text=str(amount).rjust(2), margins=(0, 16))
 			container.findChild(name='output_box').addChild(label)
 
@@ -238,7 +238,8 @@ class ProductionOverviewTab(OverviewTab):
 	def _add_resource_icons(self, container, resources, marker=False):
 		for res in resources:
 			inventory = self.instance.get_component(StorageComponent).inventory
-			calculate_position = lambda amount, inventory=inventory, res=res: (amount * 100) // inventory.get_limit(res)
+			def calculate_position(amount, inventory=inventory, res=res):
+				return (amount * 100) // inventory.get_limit(res)
 
 			filled = calculate_position(inventory[res])
 			marker_level = calculate_position(-resources[res]) if marker else 0
@@ -330,5 +331,5 @@ class SmallProductionOverviewTab(ProductionOverviewTab):
 		                for field in self.instance.get_providers()
 		                for res in field.provided_resources}
 		all_farm_productions = self.instance.get_component(Producer).get_productions()
-		productions = {p for p in all_farm_productions for res in p.get_consumed_resources().keys() if res in possible_res}
+		productions = {p for p in all_farm_productions for res in p.get_consumed_resources() if res in possible_res}
 		return sorted(productions, key=operator.methodcaller('get_production_line_id'))

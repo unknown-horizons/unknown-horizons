@@ -138,10 +138,10 @@ def test_hunter_save_load():
 		return hunter.get_component(CollectingComponent)._CollectingComponent__collectors[0]
 
 	def await_transition(session, collector, old_state, new_state):
-		assert collector.state == old_state, "expected old state {}, got {}".format(old_state, collector.state)
+		assert collector.state == old_state, f"expected old state {old_state}, got {collector.state}"
 		while collector.state == old_state:
 			session.run()
-		assert collector.state == new_state, "expected new state {}, got {}".format(new_state, collector.state)
+		assert collector.state == new_state, f"expected new state {new_state}, got {collector.state}"
 
 	sequence = [
 	  Collector.states.idle,

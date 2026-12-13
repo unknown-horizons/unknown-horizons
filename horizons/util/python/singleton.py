@@ -26,7 +26,6 @@ Warning:
 	Please make sure that this is really the best solution before using this code!
 '''
 
-from typing import Any, Optional
 
 
 class Singleton(type):

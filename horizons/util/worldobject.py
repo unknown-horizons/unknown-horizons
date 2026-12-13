@@ -75,7 +75,7 @@ class WorldObject(ChangeListener):
 		try:
 			return cls.__objects[id]
 		except KeyError as e:
-			raise WorldObjectNotFound(e.args[0])
+			raise WorldObjectNotFound(e.args[0]) from e
 
 	@classmethod
 	def reset(cls) -> None:

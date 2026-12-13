@@ -46,7 +46,7 @@ class Rect(Shape):
 			self.bottom = max(args[1], args[3])
 
 		else:
-			assert False
+			raise AssertionError()
 
 		# Convenience attributes (can be used to make code more easy to read/understand)
 		self.origin = Point(self.left, self.top)
@@ -240,7 +240,7 @@ class Rect(Shape):
 			yield (self.right + 1, self.bottom + 1)
 
 	def __str__(self):
-		return "Rect(o:({},{}),w:{},h:{})".format(self.left, self.top, self.width, self.height)
+		return f"Rect(o:({self.left},{self.top}),w:{self.width},h:{self.height})"
 
 	def __eq__(self, other):
 		if not isinstance(other, Rect):

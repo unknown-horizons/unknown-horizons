@@ -33,7 +33,7 @@ cmd_folder = os.path.realpath(
 if cmd_folder not in sys.path:
     sys.path.insert(0, cmd_folder)
 
-from horizons.constants import LANGUAGENAMES
+from horizons.constants import LANGUAGENAMES  # noqa: E402  # import after sys.path setup
 
 LANG_RE = re.compile(r'.*/(.*).po')
 SCENARIO_LANG_RE = re.compile(r'.*/(.*)/[^/]*.po')
@@ -51,8 +51,8 @@ SCENARIO_TRANSLATIONS = {}
 SCENARIO_TEMPLATE = {}
 ALL_SCENARIOS = ('tutorial', 'The_Unknown')
 for s in ALL_SCENARIOS:
-	SCENARIO_TRANSLATIONS[s] = glob('po/scenarios/*/{}.po'.format(s))
-	SCENARIO_TEMPLATE[s] = 'po/scenarios/templates/{}.pot'.format(s)
+	SCENARIO_TRANSLATIONS[s] = glob(f'po/scenarios/*/{s}.po')
+	SCENARIO_TEMPLATE[s] = f'po/scenarios/templates/{s}.pot'
 
 VOICES_TRANSLATIONS = glob('po/voices/*.po')
 VOICES_TEMPLATE = 'po/voices/unknown-horizons-voices.pot'
@@ -66,7 +66,7 @@ def update_from_template(input_po, input_template):
 	@param input_po: the translation to be updated against new template
 	@param input_template: the reference .pot template catalog
 	"""
-	print('Updating {}:'.format(input_po))
+	print(f'Updating {input_po}:')
 	try:
 		subprocess.call([
 		    'msgmerge',
@@ -77,7 +77,7 @@ def update_from_template(input_po, input_template):
 		    stderr=subprocess.STDOUT)
 	except subprocess.CalledProcessError:
 		#TODO handle
-		print('Error while updating translation `{}`. Exiting.'.format(input_po))
+		print(f'Error while updating translation `{input_po}`. Exiting.')
 		sys.exit(1)
 
 
@@ -132,7 +132,8 @@ def main():
 
 	# Output data ready for AUTHORS.md copy/paste
 	print('-- New translation contributors since last update:')
-	sort_order = lambda e: LANGUAGENAMES.get_by_value(e[0], english=True)
+	def sort_order(e):
+		return LANGUAGENAMES.get_by_value(e[0], english=True)
 	for language, authors in sorted(language_authors.items(), key=sort_order):
 		print('\n####', language)
 		# TODO

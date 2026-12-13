@@ -102,10 +102,7 @@ class FightingGroundUnit(MovingWeaponHolder, GroundUnit):
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
 
-		if dest.distance(self.position) <= 1:
-			action = 'melee'
-		else:
-			action = 'ranged'
+		action = 'melee' if dest.distance(self.position) <= 1 else 'ranged'
 
-		self.act('attack_{}'.format(action), facing_location, repeating=False)
+		self.act(f'attack_{action}', facing_location, repeating=False)
 		self._action = 'idle'

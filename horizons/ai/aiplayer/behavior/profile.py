@@ -26,7 +26,6 @@ from horizons.ai.aiplayer.behavior import BehaviorManager
 from horizons.ai.aiplayer.behavior.behaviorcomponents import (
 	BehaviorAggressive,
 	BehaviorAggressivePirate,
-	BehaviorDebug,  # pylint: disable=W0611
 	BehaviorDoNothing,
 	BehaviorEvil,
 	BehaviorGood,
@@ -37,7 +36,6 @@ from horizons.ai.aiplayer.behavior.behaviorcomponents import (
 )
 from horizons.ai.aiplayer.strategy.condition import (
 	ConditionAllied,
-	ConditionDebug,  # pylint: disable=W0611
 	ConditionHostile,
 	ConditionNeutral,
 	ConditionPirateRoutinePossible,
@@ -164,8 +162,7 @@ class BehaviorProfileManager:
 
 		probabilities_sum = sum([item[1] for item in profiles])
 
-		assert probabilities_sum > 1e-7, "sum of BehaviorProfile probabilities is too low: {0!s}". \
-			format(probabilities_sum)
+		assert probabilities_sum > 1e-7, f"sum of BehaviorProfile probabilities is too low: {probabilities_sum!s}"
 
 		random_value *= probabilities_sum
 

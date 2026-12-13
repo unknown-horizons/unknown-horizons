@@ -23,7 +23,6 @@ from horizons.command.building import Tear
 from horizons.command.unit import CreateUnit
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import BUILDINGS, RES, UNITS
-from horizons.messaging import ResourceProduced
 from horizons.world.production.producer import Producer
 from tests.gui import gui_test
 from tests.gui.helper import found_settlement, get_player_ship, move_ship
@@ -395,7 +394,7 @@ def test_ticket_2500(gui):
 
 	ship = get_player_ship(gui.session)
 	gui.select([ship])
-	settlement = found_settlement(gui, (13, 64), (17, 62))
+	found_settlement(gui, (13, 64), (17, 62))
 
 	# Select lumberjack
 	gui.trigger('mainhud/build')

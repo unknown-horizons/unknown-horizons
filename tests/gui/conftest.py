@@ -61,20 +61,17 @@ def pytest_pyfunc_call(pyfuncitem):
 	timeout = info.kwargs.get('timeout', 15 * 60)
 	modify_user_dir = info.kwargs.get('_modify_user_dir', lambda v: v)
 
-	test_name = '{}.{}'.format(pyfuncitem.module.__name__, pyfuncitem.name)
+	test_name = f'{pyfuncitem.module.__name__}.{pyfuncitem.name}'
 
 	# when running under coverage, enable it for subprocesses too
-	if os.environ.get('RUNCOV'):
-		executable = ['coverage', 'run']
-	else:
-		executable = [sys.executable]
+	executable = ['coverage', 'run'] if os.environ.get('RUNCOV') else [sys.executable]
 
 	args = executable + ['run_uh.py', '--sp-seed', str(RANDOM_SEED), '--gui-test', test_name]
 
 	if use_fixture:
 		path = os.path.join(TEST_FIXTURES_DIR, use_fixture + '.sqlite')
 		if not os.path.exists(path):
-			raise Exception('Savegame {} not found'.format(path))
+			raise Exception(f'Savegame {path} not found')
 		args.extend(['--load-game', path])
 	elif use_dev_map:
 		args.append('--start-dev-map')
@@ -119,7 +116,7 @@ def pytest_pyfunc_call(pyfuncitem):
 
 	def handler(signum, frame):
 		proc.kill()
-		raise TestFailed('\n\nTest run exceeded {:d}s time limit'.format(timeout))
+		raise TestFailed(f'\n\nTest run exceeded {timeout:d}s time limit')
 
 	timelimit = Timer(handler)
 	timelimit.start(timeout)

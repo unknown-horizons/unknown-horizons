@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import logging
 from collections import defaultdict, deque
 from typing import Any
@@ -254,10 +255,9 @@ class Production(ChangeListener):
 
 	def alter_production_time(self, modifier) -> None:
 		"""@see ProductionLine.alter_production_time"""
-		try:
+		# production line doesn't have this alter method
+		with contextlib.suppress(AttributeError):
 			self._prod_line.alter_production_time(modifier)
-		except AttributeError: # production line doesn't have this alter method
-			pass
 
 	def get_state_history_times(self, ignore_pause):
 		"""
@@ -298,11 +298,11 @@ class Production(ChangeListener):
 
 	def get_unstorable_produced_res(self) -> list[int]:
 		"""Returns all produced res for whose there is no space"""
-		l = []
+		unstorable_res = []
 		for res, amount in self._prod_line.produced_res.items():
 			if self.inventory.get_free_space_for(res) < amount:
-				l.append(res)
-		return l
+				unstorable_res.append(res)
+		return unstorable_res
 
 	## PROTECTED METHODS
 	def _get_producing_callback(self):

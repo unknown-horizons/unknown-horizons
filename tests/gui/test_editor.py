@@ -26,7 +26,6 @@ from fife import fife
 import horizons.globals
 from horizons.constants import EDITOR, GROUND, PATHS
 from tests.gui import gui_test
-from tests.utils import mark_flaky
 
 editor_test = gui_test(additional_cmdline=["--edit-map", "development"])
 
@@ -49,7 +48,7 @@ def test_place_tiles(gui):
 	gui.cursor_click(34, 27, 'left')
 
 	# Map edge and largest brush size
-	gui.trigger('editor_settings/size_{}'.format(EDITOR.MAX_BRUSH_SIZE))
+	gui.trigger(f'editor_settings/size_{EDITOR.MAX_BRUSH_SIZE}')
 	gui.cursor_click(-8, 78, 'left')
 
 

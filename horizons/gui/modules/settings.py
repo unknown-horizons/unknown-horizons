@@ -200,10 +200,9 @@ class SettingsDialog(PickBeltWidget, Window):
 		self._settings.apply()
 		self._settings.save()
 
-		if restart_required:
-			if self.restart_promt():
-				horizons.globals.fife.engine.destroy()
-				os.execv(sys.executable, [sys.executable] + sys.argv)
+		if restart_required and self.restart_promt():
+			horizons.globals.fife.engine.destroy()
+			os.execv(sys.executable, [sys.executable] + sys.argv)
 
 		self._windows.close()
 
@@ -243,13 +242,13 @@ class SettingsDialog(PickBeltWidget, Window):
 		a '%' suffix."""
 		value_label = self.widget.findChild(name=widget.name + '_value')
 		value = {
-			'volume_music': lambda x: '{:d}%'.format(int(500 * x)),
-			'volume_effects': lambda x: '{:d}%'.format(int(200 * x)),
-			'mousesensitivity': lambda x: '{:.1f}x'.format(10 * x),
-			'autosaveinterval': lambda x: '{:.1f}'.format(x),
-			'autosavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'quicksavemaxcount': lambda x: '{:d}'.format(int(x)),
-			'scrollspeed': lambda x: '{:.1f}'.format(x),
+			'volume_music': lambda x: f'{int(500 * x):d}%',
+			'volume_effects': lambda x: f'{int(200 * x):d}%',
+			'mousesensitivity': lambda x: f'{10 * x:.1f}x',
+			'autosaveinterval': lambda x: f'{x:.1f}',
+			'autosavemaxcount': lambda x: f'{int(x):d}',
+			'quicksavemaxcount': lambda x: f'{int(x):d}',
+			'scrollspeed': lambda x: f'{x:.1f}',
 		}[widget.name](widget.value)
 		value_label.text = value
 
@@ -385,7 +384,8 @@ def get_screen_resolutions(selected_default, display_index=0):
 		# Return default resolutions if engine not initialized or error occurs
 		pass
 
-	by_width = lambda res: int(res.split('x')[0])
+	def by_width(res):
+		return int(res.split('x')[0])
 	return sorted(possible_resolutions, key=by_width)
 
 

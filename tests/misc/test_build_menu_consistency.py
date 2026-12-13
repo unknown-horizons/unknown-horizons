@@ -21,7 +21,6 @@
 
 import os
 
-import horizons.main  # this import needs to stay to avoid errors with BuildTab
 from horizons.gui.tabs.buildtabs import BuildTab
 from horizons.util.yamlcache import YamlCache
 

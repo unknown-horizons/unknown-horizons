@@ -140,10 +140,7 @@ class ProductionOverview(MultiPageStatsWidget, Window):
 		data = data[self.current_page * self.LINES_PER_PAGE:(self.current_page + 2) * self.LINES_PER_PAGE]
 
 		for idx, (resource_id, amount) in enumerate(data, start=1):
-			if idx > self.LINES_PER_PAGE:
-				container = self._page_right
-			else:
-				container = self._page_left
+			container = self._page_right if idx > self.LINES_PER_PAGE else self._page_left
 
 			self._add_line_to_gui(container, resource_id, amount)
 
@@ -154,14 +151,14 @@ class ProductionOverview(MultiPageStatsWidget, Window):
 		res_name = self.db.get_res_name(resource_id)
 
 		icon = create_resource_icon(resource_id, self.db)
-		icon.name = 'icon_{}'.format(resource_id)
+		icon.name = f'icon_{resource_id}'
 		icon.max_size = icon.min_size = icon.size = (20, 20)
 
-		label = widgets.Label(name='resource_{}'.format(resource_id))
+		label = widgets.Label(name=f'resource_{resource_id}')
 		label.text = res_name
 		label.min_size = (100, 20)
 
-		amount_label = widgets.Label(name='produced_sum_{}'.format(resource_id))
+		amount_label = widgets.Label(name=f'produced_sum_{resource_id}')
 		amount_label.text = str(amount)
 
 		hbox = widgets.HBox()

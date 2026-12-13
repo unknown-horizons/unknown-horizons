@@ -48,7 +48,7 @@ class DbReader:
 		@param args: tuple containing the values to add into the command.
 		"""
 		assert not command.endswith(";")
-		command = '{};'.format(command)
+		command = f'{command};'
 		self.cur.execute(command, args)
 		return self.cur.fetchall()
 

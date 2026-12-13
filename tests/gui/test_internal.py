@@ -19,7 +19,6 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import functools
 import os
 
 import pytest
@@ -51,7 +50,7 @@ def test_run_for_x_seconds(gui):
 	expected = Scheduler().get_ticks(20)
 
 	deviation = (difference - expected) / difference
-	assert deviation < 0.05, 'Expected max 0.05 deviation, got {}'.format(deviation)
+	assert deviation < 0.05, f'Expected max 0.05 deviation, got {deviation}'
 
 
 @gui_test(use_fixture='boatbuilder')

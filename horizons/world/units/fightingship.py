@@ -35,7 +35,7 @@ class FightingShip(MovingWeaponHolder, Ship):
 	def __init__(self, x, y, **kwargs):
 		super().__init__(x=x, y=y, **kwargs)
 		# add default weapons
-		for i in range(WEAPONS.DEFAULT_FIGHTING_SHIP_WEAPONS_NUM):
+		for _i in range(WEAPONS.DEFAULT_FIGHTING_SHIP_WEAPONS_NUM):
 			self.add_weapon_to_storage(WEAPONS.CANNON)
 		print("Ship created and weapons loaded.")
 
@@ -92,6 +92,6 @@ class FightingShip(MovingWeaponHolder, Ship):
 
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
-		self.act('fire_{}'.format(direction), facing_location, repeating=False)
+		self.act(f'fire_{direction}', facing_location, repeating=False)
 		self._action = 'idle'
 		print("Ship rotated and ready for combat.")

@@ -169,11 +169,11 @@ class ResourceOverviewBar:
 		from horizons.util.worldobject import WorldObject
 		for obj in db("SELECT DISTINCT object FROM resource_overview_bar"):
 			obj = obj[0]
-			l = []
+			entries = []
 			for pos, res in db("SELECT position, resource FROM resource_overview_bar where object=?", obj):
-				l.append((pos, res))
+				entries.append((pos, res))
 			obj = WorldObject.get_object_by_id(obj)
-			self.resource_configurations[obj] = [i[1] for i in sorted(l)]
+			self.resource_configurations[obj] = [i[1] for i in sorted(entries)]
 
 		# called when any game (also new ones) start
 		# register at player inventory for gold updates
@@ -218,7 +218,8 @@ class ResourceOverviewBar:
 		self.current_instance = weakref.ref(instance)
 
 		# construct new slots (fill values later)
-		load_entry = lambda: load_uh_widget(self.ENTRY_GUI_FILE, style=self.__class__.STYLE)
+		def load_entry():
+			return load_uh_widget(self.ENTRY_GUI_FILE, style=self.__class__.STYLE)
 		resources = self._get_current_resources()
 		addition = [-1] if self._do_show_dummy or not resources else [] # add dummy at end for adding stuff
 		for i, res in enumerate(resources + addition):
@@ -364,7 +365,7 @@ class ResourceOverviewBar:
 		"""Updates balance info below gold icon"""
 		balance = self.session.world.player.get_balance_estimation()
 		balance_lbl = self.gold_gui.child_finder("balance")
-		balance_lbl.text = "{balance:+}".format(balance=balance)
+		balance_lbl.text = f"{balance:+}"
 		balance_lbl.resizeToContent()
 		# 38
 		balance_lbl.position = (70 - balance_lbl.size[0],  74) # see _update_gold
@@ -443,7 +444,8 @@ class ResourceOverviewBar:
 
 		on_click = functools.partial(self._set_resource_slot, slot_num)
 		cur_res = self._get_current_resources()
-		res_filter = lambda res_id: res_id not in cur_res
+		def res_filter(res_id):
+			return res_id not in cur_res
 		dlg = create_resource_selection_dialog(on_click, inv, self.session.db,
 		                                       widget='resbar_resource_selection.xml',
 		                                       res_filter=res_filter)
@@ -483,10 +485,8 @@ class ResourceOverviewBar:
 
 	def _make_configuration_default(self, reset=False):
 		"""Saves current resources as default via game settings"""
-		if reset:
-			config = [] # meaning invalid
-		else:
-			config = json.dumps(self._get_current_resources())
+		# [] means invalid
+		config = [] if reset else json.dumps(self._get_current_resources())
 		horizons.globals.fife.set_uh_setting("ResourceOverviewBarConfiguration", config)
 		horizons.globals.fife.save_settings()
 		self._update_default_configuration()
@@ -590,8 +590,8 @@ class ResourceOverviewBar:
 			data.balance
 		]
 		for (i, numbers) in enumerate(figures):
-			label = self.stats_gui.child_finder("resbar_stats_entry_{}".format(i))
-			label.text = "{:+d}".format(numbers)
+			label = self.stats_gui.child_finder(f"resbar_stats_entry_{i}")
+			label.text = f"{numbers:+d}"
 
 	def _hide_stats(self):
 		"""Inverse of show_stats"""
@@ -622,15 +622,15 @@ class ResourceOverviewBar:
 			# Keep in sync with comment there until we can use that data:
 			# ./content/gui/xml/ingame/hud/resource_overview_bar_stats.xml
 			box = HBox(padding=0, min_size=(70, 0))
-			box.name = "resbar_stats_line_{}".format(num)
+			box.name = f"resbar_stats_line_{num}"
 			box.helptext = helptext
 			#TODO Fix icon size; looks like not 16x16 a surprising amount of times.
 			box.addChild(Icon(image=image))
 			box.addChild(Spacer())
-			box.addChild(Label(name="resbar_stats_entry_{}".format(num)))
+			box.addChild(Label(name=f"resbar_stats_entry_{num}"))
 			#TODO This label is a workaround for some fife font bug,
 			# probably http://github.com/fifengine/fifengine/issues/666.
-			templabel = Label(name="resbar_stats_whatever_{}".format(num))
+			templabel = Label(name=f"resbar_stats_whatever_{num}")
 			box.addChild(templabel)
 			if num == len(images) - 1:
 				# The balance line (last one) gets bold font.

@@ -19,13 +19,13 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from .animalcollector import AnimalCollector, HunterCollector
+from .animalcollector import AnimalCollector as AnimalCollector, HunterCollector as HunterCollector
 from .buildingcollector import (
-	BuildingCollector,
-	DisasterRecoveryCollector,
-	FieldCollector,
-	FisherShipCollector,
-	SettlerCollector,
-	StorageCollector,
+	BuildingCollector as BuildingCollector,
+	DisasterRecoveryCollector as DisasterRecoveryCollector,
+	FieldCollector as FieldCollector,
+	FisherShipCollector as FisherShipCollector,
+	SettlerCollector as SettlerCollector,
+	StorageCollector as StorageCollector,
 )
-from .collector import Collector, Job, JobList
+from .collector import Collector as Collector, Job as Job, JobList as JobList

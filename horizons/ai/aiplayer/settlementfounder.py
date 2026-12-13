@@ -118,10 +118,7 @@ class SettlementFounder:
 				if res in min_resources and min_resources[res] > 0:
 					min_resources[res] = max(0, min_resources[res] - amount)
 
-		for missing in min_resources.values():
-			if missing > 0:
-				return False
-		return True
+		return all(missing <= 0 for missing in min_resources.values())
 
 	def have_starting_resources(self, ship, settlement):
 		"""Returns a boolean showing whether we have enough resources to found a new normal settlement."""
@@ -211,4 +208,4 @@ class SettlementFounder:
 			self.owner.need_feeder_island = True
 
 	def __str__(self):
-		return '{} SettlementFounder'.format(self.owner)
+		return f'{self.owner} SettlementFounder'

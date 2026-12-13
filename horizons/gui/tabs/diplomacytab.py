@@ -110,7 +110,7 @@ class PlayerDiplomacyTab(TabInterface):
 			state = 'enemy'
 
 		# Check the selected box.
-		self.widget.distributeData({'{}_check_box'.format(state): True})
+		self.widget.distributeData({f'{state}_check_box': True})
 
 
 class DiplomacyTab(TabWidget):

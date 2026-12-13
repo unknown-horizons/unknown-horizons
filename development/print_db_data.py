@@ -38,7 +38,7 @@ sys.path.append("./horizons")
 sys.path.append("./horizons/util")
 
 try:
-	import run_uh
+	import run_uh  # noqa: F401  # availability check
 except ImportError as e:
 	print(e)
 	print('Please run from uh root dir')
@@ -49,18 +49,18 @@ from run_uh import init_environment
 
 init_environment(True)
 
-import horizons.main
-from horizons.constants import BUILDINGS, TIER, UNITS
-from horizons.scenario.actions import ACTIONS
-from horizons.scenario.conditions import CONDITIONS
+import horizons.main  # noqa: E402  # import after environment/db setup
+from horizons.constants import BUILDINGS, UNITS  # noqa: E402  # import after environment/db setup
+from horizons.scenario.actions import ACTIONS  # noqa: E402  # import after environment/db setup
+from horizons.scenario.conditions import CONDITIONS  # noqa: E402  # import after environment/db setup
 
 db = horizons.main._create_main_db()
 
 # we also need to load entities to get access to the yaml data
-from horizons.component.storagecomponent import StorageComponent
-from horizons.entities import Entities
-from horizons.extscheduler import ExtScheduler
-from tests.dummy import Dummy
+from horizons.component.storagecomponent import StorageComponent  # noqa: E402  # import after environment/db setup
+from horizons.entities import Entities  # noqa: E402  # import after environment/db setup
+from horizons.extscheduler import ExtScheduler  # noqa: E402  # import after environment/db setup
+from tests.dummy import Dummy  # noqa: E402  # import after environment/db setup
 
 ExtScheduler.create_instance(Dummy()) # sometimes needed by entities in subsequent calls
 Entities.load_buildings(db, load_now=True)
@@ -94,8 +94,7 @@ def get_settler_name(tier):
 
 def format_prodline(line_list, depth):
 	for res, amount in line_list:
-		print(' ' * depth, '{amount:>4} {name:16} ({id:2})'.format(
-			amount=abs(amount), name=get_res_name(res), id=res))
+		print(' ' * depth, f'{abs(amount):>4} {get_res_name(res):16} ({res:2})')
 
 
 def print_production_lines():
@@ -108,7 +107,7 @@ def print_production_lines():
 			for name, data in comp.items():
 				if 'produce' not in name.lower():
 					continue
-				for id, dct in data.get('productionlines').items():
+				for _id, dct in data.get('productionlines').items():
 					if not dct:
 						continue
 					changes_animation = dct.get('changes_animation') is None
@@ -116,7 +115,7 @@ def print_production_lines():
 					disabled_by_default = dct.get('enabled_by_default') is not None
 					enabled_text = (disabled_by_default and 'not ' or '') + 'enabled by default'
 					time = dct.get('time') or 1
-					print('{time:>3}s'.format(time=time), '(' + changes_anim_text + ',', enabled_text + ')')
+					print(f'{time:>3}s', '(' + changes_anim_text + ',', enabled_text + ')')
 					consumes = dct.get('consumes')
 					if consumes:
 						print('   consumes')
@@ -157,11 +156,10 @@ def print_building():
 def print_unit():
 	print("Units (id: name (radius) from class)")
 	for u in Entities.units.values():
-		print("{:2}: {:22} ({:2}) from {}"
-		      .format((u.id - UNITS.DIFFERENCE_BUILDING_UNIT_ID),
-		              str(u.name), u.radius, u.baseclass))
-	print("Add {} to each ID if you want to use them."
-	      .format(UNITS.DIFFERENCE_BUILDING_UNIT_ID))
+		print(f"{u.id - UNITS.DIFFERENCE_BUILDING_UNIT_ID:2}: {str(u.name):22} ({u.radius:2}) from {u.baseclass}"
+		      )
+	print(f"Add {UNITS.DIFFERENCE_BUILDING_UNIT_ID} to each ID if you want to use them."
+	      )
 
 
 def print_storage():
@@ -178,9 +176,9 @@ def print_storage():
 		first_res = next((r for r in first_slot.values() if r), None)
 		if first_res is None:
 			continue
-		print('{}({}) can store:'.format(str(b.name), b.id))
+		print(f'{str(b.name)}({b.id}) can store:')
 		for res, amount in first_res.items():
-			print("\t{:2} tons of {}({})".format(amount, get_res_name(res), res))
+			print(f"\t{amount:2} tons of {get_res_name(res)}({res})")
 
 	print("\nAll others can store 30 tons of each res.")
 	#TODO show buildings with default storage here
@@ -196,8 +194,8 @@ def print_collectors():
 				if 'collect' not in name.lower():
 					continue
 				for id, amount in data.get('collectors').items():
-					print("{:2}: {:18} {} {} ({})"
-					      .format(b.id, str(b.name), amount, get_obj_name(id), id))
+					print(f"{b.id:2}: {str(b.name):18} {amount} {get_obj_name(id)} ({id})"
+					      )
 
 
 def print_building_costs():
@@ -209,12 +207,12 @@ def print_building_costs():
 			continue
 		s = ''
 		for res, amount in b.costs.items():
-			s += "{:4} {}({}) ".format(amount, get_res_name(res), res)
-		print("{:2}: {:18} {}".format(b.id, str(b.name), s))
+			s += f"{amount:4} {get_res_name(res)}({res}) "
+		print(f"{b.id:2}: {str(b.name):18} {s}")
 
 	print("\nBuildings without building costs:")
 	for b in no_costs:
-		print("{:2d}: {}".format(b.id, b.name))
+		print(f"{b.id:2d}: {b.name}")
 
 
 def print_collector_restrictions():
@@ -225,9 +223,9 @@ def print_collector_restrictions():
 			for name, data in comp.items():
 				if 'restricted' not in name.lower():
 					continue
-				print('{}({}) is restricted to:'.format(u.class_name, u.id))
+				print(f'{u.class_name}({u.id}) is restricted to:')
 				for building in data.get('allowed'):
-					print('\t{}({})'.format(building_name_mapping[building], building))
+					print(f'\t{building_name_mapping[building]}({building})')
 
 
 def print_tier_data():
@@ -240,8 +238,8 @@ def print_colors():
 	      .format('id', 'name', 'R ', 'G ', 'B ', 'A ', 'HEX   '))
 	print('=' * 45)
 	for id_, name, R, G, B, alpha in db("SELECT id, name, red, green, blue, alpha FROM colors"):
-		print('{:2}: {:12}  {:3}  {:3}  {:3}  {:3}  #'
-		      .format(id_, name, R, G, B, alpha) + '{:02x}{:02x}{:02x}'.format(R, G, B))
+		print(f'{id_:2}: {name:12}  {R:3}  {G:3}  {B:3}  {alpha:3}  #'
+		       + f'{R:02x}{G:02x}{B:02x}')
 
 
 def print_scenario_actions():
@@ -263,11 +261,11 @@ def print_names():
 	for (table, type) in [
 			('city', 'player'), ('city', 'pirate'), ('ship', 'player'),
 			('ship', 'pirate'), ('ship', 'fisher'), ('ship', 'trader')]:
-		sql = "SELECT name FROM {}names WHERE for_{} = 1".format(table, type)
+		sql = f"SELECT name FROM {table}names WHERE for_{type} = 1"
 		names = db(sql)
-		text += '\n' + "{} {} names[list]\n".format(type, table)
+		text += '\n' + f"{type} {table} names[list]\n"
 		for name in (x[0] for x in names):
-			text += '[*] {}\n'.format(name)
+			text += f'[*] {name}\n'
 		text += '[/list]' + '\n'
 	print(text)
 
@@ -279,8 +277,8 @@ def print_settler_needs():
 	per_level = defaultdict(list)
 	for line_data in lines.values():
 		level = line_data.get("level", [-1])
-		for l in level:
-			per_level[l].extend([res for (res, num) in line_data['consumes']])
+		for level_id in level:
+			per_level[level_id].extend([res for (res, num) in line_data['consumes']])
 	data = {k: sorted(db.get_res_name(i) for i in v) for k, v in per_level.items()}
 	print("Needed resources per tier")
 	pprint.pprint(data)
@@ -339,12 +337,12 @@ for (x, y) in abbrevs.items(): # add convenience abbreviations to possible flags
 args = sys.argv
 
 if len(args) == 1:
-	print('Start with one of those args: {} \nSupported abbreviations: {}'
-	      .format(sorted(functions.keys()), sorted(abbrevs.keys())))
+	print(f'Start with one of those args: {sorted(functions.keys())} \nSupported abbreviations: {sorted(abbrevs.keys())}'
+	      )
 else:
 	for i in flags.items():
 		if i[0].startswith(args[1]):
 			i[1]()
 			sys.exit(0)
-	print('Start with one of those args: {} \nSupported abbreviations: {}'
-	      .format(functions.keys(), abbrevs.keys()))
+	print(f'Start with one of those args: {functions.keys()} \nSupported abbreviations: {abbrevs.keys()}'
+	      )

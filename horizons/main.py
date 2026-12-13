@@ -34,9 +34,8 @@ import logging
 import os
 import os.path
 import sys
-import threading
 import traceback
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING
 
 from fife import fife as fife_module
 
@@ -58,8 +57,7 @@ from horizons.util.startgameoptions import StartGameOptions
 from horizons.util.uhdbaccessor import UhDbAccessor
 
 if TYPE_CHECKING:
-	from development.stringpreviewwidget import StringPreviewWidget
-	from horizons.session import Session
+	pass
 
 """
 Following are a list of global variables. Their scope is this module.
@@ -464,7 +462,7 @@ def _find_scenario(name_or_path, scenario_db):
 	elif os.path.exists(name_or_path) and name_or_path.endswith(".yaml"):
 		return name_or_path
 	elif not os.path.exists(name_or_path) and name_or_path.endswith(".yaml"):
-		print("Error: name or path '{name}' does not exist.".format(name=name_or_path))
+		print(f"Error: name or path '{name_or_path}' does not exist.")
 		return
 	# assume name_or_path is a scenario name if no extension was specified
 	else:
@@ -472,13 +470,13 @@ def _find_scenario(name_or_path, scenario_db):
 
 	# check if name is a valid scenario name
 	if name not in scenario_db:
-		print("Error: scenario '{name}' not in scenario database.".format(name=name))
+		print(f"Error: scenario '{name}' not in scenario database.")
 		return
 
 	# check if name is ambiguous
 	found_names = [test_name for test_name in scenario_db if test_name.startswith(name)]
 	if len(found_names) > 1:
-		print("Error: search for scenario '{name}' returned multiple results.".format(name=name))
+		print(f"Error: search for scenario '{name}' returned multiple results.")
 		print("\n".join(found_names))
 		return
 
@@ -487,7 +485,7 @@ def _find_scenario(name_or_path, scenario_db):
 		path_to_scenario = dict(scenario_db[name])[game_language]
 		return path_to_scenario
 	except KeyError:
-		print("Error: could not find scenario '{name}' in scenario database. The locale '{locale}' may be wrong.".format(name=name, locale=game_language))
+		print(f"Error: could not find scenario '{name}' in scenario database. The locale '{game_language}' may be wrong.")
 
 
 def _find_map(name_or_path, map_db):
@@ -500,12 +498,12 @@ def _find_map(name_or_path, map_db):
 	if os.path.exists(name_or_path) and name_or_path.endswith(".sqlite"):
 		return name_or_path
 	elif not os.path.exists(name_or_path) and name_or_path.endswith(".sqlite"):
-		print("Error: name or path '{name}' does not exist.".format(name=name_or_path))
+		print(f"Error: name or path '{name_or_path}' does not exist.")
 		return
 	# assume name_or_path is a map name if no extension specified
 	else:
 		if name_or_path not in map_db[1]:
-			print("Error: map '{name}' not in map database.".format(name=name_or_path))
+			print(f"Error: map '{name_or_path}' not in map database.")
 			return
 		for path, name in zip(*map_db, strict=True):
 			if name == name_or_path:

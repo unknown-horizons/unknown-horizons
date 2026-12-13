@@ -57,7 +57,7 @@ class Color:
 		try:
 			rgb = query[0]
 		except IndexError:
-			raise KeyError('No color defined for this name or id: {}'.format(key))
+			raise KeyError(f'No color defined for this name or id: {key}') from None
 		else:
 			return cls(*rgb)
 
@@ -91,4 +91,4 @@ class Color:
 		return self.to_tuple() == other.to_tuple()
 
 	def __hash__(self):
-		return hash("{}{}{}{}".format(self.r, self.g, self.b, self.a))
+		return hash(f"{self.r}{self.g}{self.b}{self.a}")

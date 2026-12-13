@@ -21,7 +21,6 @@
 
 import logging
 import traceback
-from typing import Any, Optional
 
 from fife import fife
 from fife.extensions.pychan.widgets import Icon
@@ -280,7 +279,7 @@ class Popup(Dialog):
 		elif self.size == 2:
 			wdg_name = "popup_350"
 		else:
-			assert False, "size should be 0 <= size <= 2, but is " + str(self.size)
+			raise AssertionError("size should be 0 <= size <= 2, but is " + str(self.size))
 
 		self._gui = load_uh_widget(wdg_name + '.xml')
 
@@ -416,7 +415,7 @@ class WindowManager:
 			                 msg)
 		except SystemExit: # user really wants us to die
 			raise
-		except:
+		except Exception:
 			# could be another game error, try to be persistent in showing the error message
 			# else the game would be gone without the user being able to read the message.
 			if _first:

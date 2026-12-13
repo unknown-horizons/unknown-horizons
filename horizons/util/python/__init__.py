@@ -24,8 +24,7 @@ Put all code here that is not directly related to the game,
 but rather a generic enhancement of the programming language.
 """
 
-import collections
-from typing import Any
+from typing import Any as Any
 
 from .decorators import *  # noqa: F403  # re-export facade for horizons.util.python
 

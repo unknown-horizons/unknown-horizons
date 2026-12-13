@@ -104,7 +104,7 @@ def init_pychan():
 		pychan.manager.addStyle(name, stylepart)
 
 	# patch default widgets
-	for name, widget in list(pychan.widgets.WIDGETS.items()):
+	for _name, widget in list(pychan.widgets.WIDGETS.items()):
 
 		def catch_gcn_exception_decorator(func):
 			@functools.wraps(func)

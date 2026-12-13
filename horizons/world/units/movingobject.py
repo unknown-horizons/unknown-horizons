@@ -39,7 +39,7 @@ from horizons.world.units import UnitClass
 from horizons.world.units.unitexeptions import MoveNotPossible
 
 if TYPE_CHECKING:
-	from horizons.util.pathfinding.pather import AbstractPather
+	pass
 
 
 def _interpolation_fraction(start_tick, duration_ticks, cur_tick, tick_next_time,

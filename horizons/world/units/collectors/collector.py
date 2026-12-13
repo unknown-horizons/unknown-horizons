@@ -131,8 +131,7 @@ class Collector(Unit):
 			current_callback = self.finish_working
 		if current_callback is not None:
 			calls = Scheduler().get_classinst_calls(self, current_callback)
-			assert len(calls) == 1, 'Collector should have callback {} scheduled, but has {}'.format(
-			        current_callback, [str(i) for i in Scheduler().get_classinst_calls(self).keys()])
+			assert len(calls) == 1, f'Collector should have callback {current_callback} scheduled, but has {[str(i) for i in Scheduler().get_classinst_calls(self)]}'
 			remaining_ticks = max(list(calls.values())[0], 1) # save a number > 0
 
 		db("INSERT INTO collector(rowid, state, remaining_ticks, start_hidden) VALUES(?, ?, ?, ?)",
@@ -160,7 +159,7 @@ class Collector(Unit):
 		job_db = db("SELECT object, resource, amount FROM collector_job WHERE collector = ?", worldid)
 		if job_db:
 			reslist = []
-			for obj, res, amount in job_db:
+			for obj, res, amount in job_db:  # noqa: B007  # obj is used after the loop
 				reslist.append(Job.ResListEntry(res, amount, False))
 			# create job with worldid of object as object. This is used to defer the target resolution,
 			# which might not have been loaded
@@ -349,7 +348,7 @@ class Collector(Unit):
 		"""Pretends that the collector works by waiting some time. finish_working is
 		called after that time."""
 		self.log.debug("%s begins working", self)
-		assert self.job is not None, '{} job is None in begin_working'.format(self)
+		assert self.job is not None, f'{self} job is None in begin_working'
 		Scheduler().add_new_object(self.finish_working, self, self.work_duration)
 		# play working sound
 		if self.has_component(AmbientSoundComponent):
@@ -393,8 +392,7 @@ class Collector(Unit):
 				new_reslist.append(entry)
 
 			remnant = self.get_component(StorageComponent).inventory.alter(entry.res, actual_amount)
-			assert remnant == 0, "{} couldn't take all of res {}; remnant: {}; planned: {}".format(
-			       self, entry.res, remnant, entry.amount)
+			assert remnant == 0, f"{self} couldn't take all of res {entry.res}; remnant: {remnant}; planned: {entry.amount}"
 		self.job.reslist = new_reslist
 
 	def transfer_res_to_home(self, res, amount):
@@ -403,8 +401,7 @@ class Collector(Unit):
 		remnant = self.get_home_inventory().alter(res, amount)
 		#assert remnant == 0, "Home building could not take all resources from collector."
 		remnant = self.get_component(StorageComponent).inventory.alter(res, -amount)
-		assert remnant == 0, "{} couldn't give all of res {}; remnant: {}; inventory: {}".format(
-		       self, res, remnant, self.get_component(StorageComponent).inventory)
+		assert remnant == 0, f"{self} couldn't give all of res {res}; remnant: {remnant}; inventory: {self.get_component(StorageComponent).inventory}"
 
 	# unused reroute code removed in 2aef7bba77536da333360566467d9a2f08d38cab
 
@@ -434,7 +431,7 @@ class Collector(Unit):
 			# clean up depending on state
 			if self.state == self.states.working:
 				removed_calls = Scheduler().rem_call(self, self.finish_working)
-				assert removed_calls == 1, 'removed {} calls instead of one'.format(removed_calls)
+				assert removed_calls == 1, f'removed {removed_calls} calls instead of one'
 			self.job = None
 			self.state = self.states.idle
 		# NOTE:
@@ -448,7 +445,7 @@ class Collector(Unit):
 
 	def __str__(self):
 		try:
-			return super().__str__() + "(state={})".format(self.state)
+			return super().__str__() + f"(state={self.state})"
 		except AttributeError: # state has not been set
 			return super().__str__()
 
@@ -492,7 +489,7 @@ class Job:
 		return sum(1 for entry in self.reslist if entry.target_inventory_full)
 
 	def __str__(self):
-		return "Job({}, {})".format(self.object, self.reslist)
+		return f"Job({self.object}, {self.reslist})"
 
 
 class JobList(list):

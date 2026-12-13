@@ -20,7 +20,6 @@
 # ###################################################
 
 import weakref
-from typing import Optional
 
 from horizons.messaging import HoverSettlementChanged, NewPlayerSettlementHovered, NewSettlement
 from horizons.util.python.singleton import ManualConstructionSingleton
@@ -44,7 +43,7 @@ def create_weakref(obj):
 		return weakref.ref(obj)
 
 
-class LastActivePlayerSettlementManager(object, metaclass=ManualConstructionSingleton):
+class LastActivePlayerSettlementManager(metaclass=ManualConstructionSingleton):
 	"""Keeps track of the last active (hovered over) player's settlement.
 	Provides it as global reference, but stores as weak reference as not to disturb anything.
 

@@ -158,6 +158,6 @@ if __name__ == '__main__':
 	from . import distances
 	shapes = ('rect', 'point', 'tuple', 'circle', 'annulus')
 	for s1, s2 in itertools.product(shapes, shapes):
-		if not (hasattr(distances, 'distance_{}_{}'.format(s1, s2)) or
-		        hasattr(distances, 'distance_{}_{}'.format(s2, s1))):
+		if not (hasattr(distances, f'distance_{s1}_{s2}') or
+		        hasattr(distances, f'distance_{s2}_{s1}')):
 			print('missing distance between', s1, s2)

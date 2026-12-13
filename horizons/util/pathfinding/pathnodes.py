@@ -108,7 +108,7 @@ class IslandPathNodes(PathNodes):
 		# it eliminates e.g. water and beaches, that shouldn't be walked on
 		if "constructible" not in tile_object.classes:
 			return False
-		if tile_object.blocked and not tile_object.object.walkable:
+		if tile_object.blocked and not tile_object.object.walkable:  # noqa: SIM103  # guard-clause style is clearer
 			return False
 		# every test is passed, tile is walkable
 		return True

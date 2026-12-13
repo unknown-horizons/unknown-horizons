@@ -122,12 +122,11 @@ class Ship(Unit):
 			self.session.world.ship_map[self._next_target.to_tuple()] = weakref.ref(self)
 
 	def _movement_finished(self):
-		if self.in_ship_map:
-			# if the movement somehow stops, the position sticks, and the unit isn't at next_target any more
-			if self._next_target is not None:
-				ship = self.session.world.ship_map.get(self._next_target.to_tuple())
-				if ship is not None and ship() is self:
-					del self.session.world.ship_map[self._next_target.to_tuple()]
+		# if the movement somehow stops, the position sticks, and the unit isn't at next_target any more
+		if self.in_ship_map and self._next_target is not None:
+			ship = self.session.world.ship_map.get(self._next_target.to_tuple())
+			if ship is not None and ship() is self:
+				del self.session.world.ship_map[self._next_target.to_tuple()]
 		super()._movement_finished()
 
 	def go(self, x: float, y: float) -> None:
@@ -198,9 +197,8 @@ class Ship(Unit):
 			warehouse = warehouses[0] # TODO: don't ignore the other possibilities
 			player_suffix = ''
 			if warehouse.owner is not self.owner:
-				player_suffix = ' ({name})'.format(name=warehouse.owner.name)
-			return '{name}{suffix}'.format(name=warehouse.settlement.get_component(NamedComponent).name,
-			                                suffix=player_suffix)
+				player_suffix = f' ({warehouse.owner.name})'
+			return f'{warehouse.settlement.get_component(NamedComponent).name}{player_suffix}'
 		return None
 
 	def get_status(self):

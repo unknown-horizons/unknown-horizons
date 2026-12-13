@@ -22,7 +22,6 @@
 import glob
 import os.path
 from random import randrange
-from typing import Optional
 
 import horizons.globals
 from horizons.constants import PATHS
@@ -126,7 +125,7 @@ def eval_category_name(category):
 	cat_name = None
 	try:
 		cat_name = getattr(Speech, category)
-	except:
-		print("Incorrect name of speech category: {}".format(category))
+	except AttributeError:
+		print(f"Incorrect name of speech category: {category}")
 		print("You might want to add this here in voice.py.")
 	return cat_name

@@ -19,23 +19,14 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import json
 import logging
 import os
 import os.path
 import shutil
 import tempfile
-from collections import defaultdict
-from sqlite3 import OperationalError
-from typing import Any, Optional
 
-from yaml.parser import ParserError
-
-from horizons.constants import BUILDINGS, UNITS, VERSION
-from horizons.entities import Entities
+from horizons.constants import VERSION
 from horizons.util.dbreader import DbReader
-from horizons.util.shapes import Rect
-from horizons.util.yamlcache import YamlCache
 
 
 class SavegameTooOld(Exception):
@@ -72,8 +63,8 @@ class SavegameUpgrader:
 			if not SavegameUpgrader.can_upgrade(rev):
 				raise SavegameTooOld(revision=rev)
 
-			self.log.warning('Discovered old savegame file, auto-upgrading: {} -> {}'
-						     .format(rev, VERSION.SAVEGAMEREVISION))
+			self.log.warning(f'Discovered old savegame file, auto-upgrading: {rev} -> {VERSION.SAVEGAMEREVISION}'
+						     )
 			db = DbReader(self.final_path)
 			db('BEGIN TRANSACTION')
 
@@ -87,10 +78,7 @@ class SavegameUpgrader:
 	@classmethod
 	def can_upgrade(cls, from_savegame_version):
 		"""Checks whether a savegame can be upgraded from the current version"""
-		if from_savegame_version >= VERSION.SAVEGAME_LEAST_UPGRADABLE_REVISION:
-			return True
-		else:
-			return False
+		return from_savegame_version >= VERSION.SAVEGAME_LEAST_UPGRADABLE_REVISION
 
 	def get_path(self):
 		"""Return the path to the up-to-date version of the saved game."""
