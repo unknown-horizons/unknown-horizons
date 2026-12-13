@@ -92,6 +92,6 @@ class FightingShip(MovingWeaponHolder, Ship):
 
 		facing_location.setMapCoordinates(facing_coords)
 		self._instance.setFacingLocation(facing_location)
-		self.act('fire_{}'.format(direction), facing_location, repeating=False)
+		self.act(f'fire_{direction}', facing_location, repeating=False)
 		self._action = 'idle'
 		print("Ship rotated and ready for combat.")

@@ -68,7 +68,7 @@ class BuildingClass(IngameType):
 			pass
 
 	def __str__(self):
-		return "Building[{id}]({name})".format(id=self.id, name=self.name)
+		return f"Building[{self.id}]({self.name})"
 
 	def _loadObject(cls):
 		"""Loads building from the db.

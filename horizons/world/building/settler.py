@@ -408,9 +408,7 @@ class Settler(BuildableRect, BuildingResourceHandler, BasicBuilding):
 
 	def __str__(self):
 		try:
-			return "{}(l:{};ihab:{};hap:{})".format(
-				super().__str__(), self.level,
-				self.inhabitants, self.happiness)
+			return f"{super().__str__()}(l:{self.level};ihab:{self.inhabitants};hap:{self.happiness})"
 		except AttributeError: # an attribute hasn't been set up
 			return super().__str__()
 

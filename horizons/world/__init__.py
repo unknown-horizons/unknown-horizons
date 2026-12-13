@@ -283,7 +283,7 @@ class World(BuildingOwner, WorldObject):
 
 		# big sea water tile class
 		if not preview:
-			default_grounds = Entities.grounds[self.properties.get('default_ground', '{:d}-straight'.format(GROUND.WATER[0]))]
+			default_grounds = Entities.grounds[self.properties.get('default_ground', f'{GROUND.WATER[0]:d}-straight')]
 
 		fake_tile_class = Entities.grounds['-1-special']
 		fake_tile_size = 10

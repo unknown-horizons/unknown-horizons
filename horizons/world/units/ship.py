@@ -197,9 +197,8 @@ class Ship(Unit):
 			warehouse = warehouses[0] # TODO: don't ignore the other possibilities
 			player_suffix = ''
 			if warehouse.owner is not self.owner:
-				player_suffix = ' ({name})'.format(name=warehouse.owner.name)
-			return '{name}{suffix}'.format(name=warehouse.settlement.get_component(NamedComponent).name,
-			                                suffix=player_suffix)
+				player_suffix = f' ({warehouse.owner.name})'
+			return f'{warehouse.settlement.get_component(NamedComponent).name}{player_suffix}'
 		return None
 
 	def get_status(self):

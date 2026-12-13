@@ -65,7 +65,7 @@ class StatusIcon:
 		return operator.attrgetter("priority")
 
 	def __str__(self):
-		return str(self.__class__) + "(prio:{},icon:{})".format(self.priority, self.icon)
+		return str(self.__class__) + f"(prio:{self.priority},icon:{self.icon})"
 
 
 class BlackDeathStatusIcon(StatusIcon):

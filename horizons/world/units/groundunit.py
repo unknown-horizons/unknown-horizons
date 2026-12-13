@@ -104,5 +104,5 @@ class FightingGroundUnit(MovingWeaponHolder, GroundUnit):
 
 		action = 'melee' if dest.distance(self.position) <= 1 else 'ranged'
 
-		self.act('attack_{}'.format(action), facing_location, repeating=False)
+		self.act(f'attack_{action}', facing_location, repeating=False)
 		self._action = 'idle'
