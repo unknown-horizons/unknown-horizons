@@ -78,7 +78,7 @@ class Connection:
 		if self.is_connected:
 			raise network.AlreadyConnected("We are already connected to a server")
 
-		self.log.debug("[CONNECT] to server {}".format(self.server_address))
+		self.log.debug(f"[CONNECT] to server {self.server_address}")
 		try:
 			if self.server_address is None:
 				# can only construct address now, as it resolves the target and requires internet connection
@@ -205,11 +205,11 @@ class Connection:
 			elif event.type == enet.EVENT_TYPE_DISCONNECT:
 				self._reset()
 				self.log.warning("Unexpected disconnect from %s", event.peer.address)
-				raise network.CommandError("Unexpected disconnect from {}".format(event.peer.address))
+				raise network.CommandError(f"Unexpected disconnect from {event.peer.address}")
 			elif event.type == enet.EVENT_TYPE_CONNECT:
 				self._reset()
 				self.log.warning("Unexpected connection from %s", event.peer.address)
-				raise network.CommandError("Unexpected connection from {}".format(event.peer.address))
+				raise network.CommandError(f"Unexpected connection from {event.peer.address}")
 
 			return event
 		except OSError as e:
@@ -226,8 +226,8 @@ class Connection:
 		except Exception as e:
 			if 'event' in locals():
 				self.log.error("Unknown packet from %s!", event.peer.address)
-			errstr = "Pickle/Security: {}".format(e)
-			print("[FATAL] {}".format(errstr)) # print that even when no logger is enabled!
+			errstr = f"Pickle/Security: {e}"
+			print(f"[FATAL] {errstr}") # print that even when no logger is enabled!
 			self.log.error("[FATAL] %s", errstr)
 			self.disconnect()
 			raise network.FatalError(errstr) from e

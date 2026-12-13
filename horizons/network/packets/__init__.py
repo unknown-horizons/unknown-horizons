@@ -87,10 +87,10 @@ class SafeUnpickler:
 		if not (isinstance(obj, type) and obj.__name__ in allowed and isinstance(name, str)):
 			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute lookup')
 		if name.startswith('_'):
-			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{}"'.format(name))
+			raise pickle.UnpicklingError(f'Attempting to unpickle unsafe attribute "{name}"')
 		attr = obj.__dict__.get(name)
 		if not (isinstance(attr, type) and attr.__module__ == obj.__module__):
-			raise pickle.UnpicklingError('Attempting to unpickle unsafe attribute "{}"'.format(name))
+			raise pickle.UnpicklingError(f'Attempting to unpickle unsafe attribute "{name}"')
 		return attr
 
 	@staticmethod
@@ -114,13 +114,11 @@ class SafeUnpickler:
 			return cls._safe_encode
 		if module not in PICKLE_SAFE[PICKLE_RECIEVE_FROM]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe module "{}" (class="{}")'.
-				format(module, name))
+				f'Attempting to unpickle unsafe module "{module}" (class="{name}")')
 		mod = importlib.import_module(module)
 		if name not in PICKLE_SAFE[PICKLE_RECIEVE_FROM][module]:
 			raise pickle.UnpicklingError(
-				'Attempting to unpickle unsafe class "{}" (module="{}")'.
-				format(name, module))
+				f'Attempting to unpickle unsafe class "{name}" (module="{module}")')
 		klass = getattr(mod, name)
 		return klass
 
@@ -196,7 +194,7 @@ def unserialize(data, validate=False, protocol=0):
 		if not inspect.isfunction(mypacket.validate):
 			raise NetworkException("Attempt to override packet.validate()")
 		if mypacket.__class__.maxpacketsize > 0 and len(data) > mypacket.__class__.maxpacketsize:
-			raise PacketTooLarge("packet={}, length={:d})".format(mypacket.__class__.__name__, len(data)))
+			raise PacketTooLarge(f"packet={mypacket.__class__.__name__}, length={len(data):d})")
 		mypacket.__class__.validate(mypacket, protocol)
 	return mypacket
 

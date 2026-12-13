@@ -542,4 +542,4 @@ class MPGame:
 		return ret_players
 
 	def __str__(self):
-		return "{} ({:d}/{:d})".format(self.map_name, self.player_count, self.player_limit)
+		return f"{self.map_name} ({self.player_count:d}/{self.player_limit:d})"

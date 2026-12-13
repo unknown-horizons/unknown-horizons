@@ -36,7 +36,7 @@ class Address:
 			self.port = int(port)
 
 	def __str__(self):
-		return "{}:{:d}".format(self.host, self.port)
+		return f"{self.host}:{self.port:d}"
 
 	def __hash__(self):
 		return hash((self.host, self.port))
@@ -113,9 +113,9 @@ class Player:
 
 	def __str__(self):
 		if self.name:
-			return "Player(addr={};proto={:d};name={})".format(self.address, self.protocol, self.name)
+			return f"Player(addr={self.address};proto={self.protocol:d};name={self.name})"
 		else:
-			return "Player(addr={};proto={:d})".format(self.address, self.protocol)
+			return f"Player(addr={self.address};proto={self.protocol:d})"
 
 	def join(self, game, packet):
 		""" assigns player data sent by create/join-command to the player """
@@ -242,8 +242,8 @@ class Game:
 		self.playercnt = 0
 
 	def __str__(self):
-		return "Game(uuid={};maxpl={:d};plcnt={:d};pw={:d};state={})" \
-			.format(self.uuid, self.maxplayers, self.playercnt, self.has_password(), Game.State(self.state))
+		return f"Game(uuid={self.uuid};maxpl={self.maxplayers:d};plcnt={self.playercnt:d};pw={self.has_password():d};state={Game.State(self.state)})" \
+			
 
 
 packets.SafeUnpickler.add('server', Game)
