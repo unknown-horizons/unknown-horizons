@@ -21,10 +21,21 @@
 
 import os
 
+import pytest
+
 from horizons.gui.tabs.buildtabs import BuildTab
 from horizons.util.yamlcache import YamlCache
 
 ROOT_DIR = os.path.join(os.path.abspath(os.path.dirname(__file__)), '../../')
+
+
+@pytest.fixture(autouse=True)
+def ext_scheduler():
+	from horizons.extscheduler import ExtScheduler
+
+	ExtScheduler.create_instance([])
+	yield
+	ExtScheduler.destroy_instance()
 
 
 def _get_referenced_buildings(yaml_data):
