@@ -25,7 +25,8 @@ import polib
 import pytest
 
 import horizons.i18n
-from horizons.i18n import stats as translation_stats
+from development import translation_stats
+from horizons.i18n import stats as runtime_stats
 
 
 def write_po(path, entries):
@@ -121,8 +122,8 @@ def test_build_stats_produces_schema_2_with_domains_and_weighted_combined_values
 def test_get_overall_returns_rounded_percentage_and_none_for_unknown_language():
 	stats = {'combined': {'overall': {'de': 42.9}}}
 
-	assert translation_stats.get_overall(stats, 'de') == 43
-	assert translation_stats.get_overall(stats, 'xx') is None
+	assert runtime_stats.get_overall(stats, 'de') == 43
+	assert runtime_stats.get_overall(stats, 'xx') is None
 
 
 def test_language_translation_stats_reads_overall_from_stats_json(tmp_path, monkeypatch):

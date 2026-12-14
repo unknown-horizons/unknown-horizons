@@ -38,7 +38,8 @@ sys.path.insert(0, os.path.realpath(os.path.dirname(__file__)))
 
 import horizons
 from horizons.constants import VERSION
-from horizons.i18n.stats import build_stats, write_stats
+
+from development.translation_stats import build_stats, write_stats
 
 # Ensure we are in the correct directory
 os.chdir(os.path.realpath(os.path.dirname(__file__)))
