@@ -22,9 +22,6 @@ class _UHEnum(_StdlibEnum, metaclass=_UHEnumMeta):
 	def index(self):
 		return self.value
 
-	def __str__(self):
-		return self.name
-
 	def __lt__(self, other):
 		if not isinstance(other, _UHEnum):
 			return NotImplemented
@@ -44,10 +41,6 @@ class _UHEnum(_StdlibEnum, metaclass=_UHEnumMeta):
 		if not isinstance(other, _UHEnum):
 			return NotImplemented
 		return self.value >= other.value
-
-	@classmethod
-	def get_item_for_string(cls, key):
-		return cls[key]
 
 
 def Enum(*keys):

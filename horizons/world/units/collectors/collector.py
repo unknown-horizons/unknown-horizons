@@ -506,7 +506,7 @@ class JobList(list):
 		super().__init__()
 		self.collector = collector
 		# choose actual function by name of enum value
-		sort_fun_name = '_sort_jobs_' + str(job_order)
+		sort_fun_name = '_sort_jobs_' + job_order.name
 		if not hasattr(self, sort_fun_name):
 			self._selected_sort_jobs = self._sort_jobs_amount
 			print('WARNING: invalid job order: ', job_order)

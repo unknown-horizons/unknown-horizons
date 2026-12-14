@@ -20,12 +20,12 @@
 # ###################################################
 
 import logging
+from enum import Enum
 from string import ascii_uppercase
 
 from fife import fife
 
 import horizons.globals
-from horizons.ext.enum import Enum
 from horizons.util.python.singleton import Singleton
 
 # Some key names changed spelling in the Fifengine key enum. Older settings files
@@ -42,22 +42,49 @@ _KEY_NAME_ALIASES = {
 }
 
 
+class Actions(Enum):
+	LEFT = 0
+	RIGHT = 1
+	UP = 2
+	DOWN = 3
+	ROTATE_LEFT = 4
+	ROTATE_RIGHT = 5
+	SPEED_UP = 6
+	SPEED_DOWN = 7
+	PAUSE = 8
+	ZOOM_IN = 9
+	ZOOM_OUT = 10
+	BUILD_TOOL = 11
+	DESTROY_TOOL = 12
+	ROAD_TOOL = 13
+	PIPETTE = 14
+	PLAYERS_OVERVIEW = 15
+	SETTLEMENTS_OVERVIEW = 16
+	SHIPS_OVERVIEW = 17
+	LOGBOOK = 18
+	CHAT = 19
+	QUICKSAVE = 20
+	QUICKLOAD = 21
+	ESCAPE = 22
+	TRANSLUCENCY = 23
+	TILE_OWNER_HIGHLIGHT = 24
+	HEALTH_BAR = 25
+	SHOW_SELECTED = 26
+	REMOVE_SELECTED = 27
+	HELP = 28
+	SCREENSHOT = 29
+	DEBUG = 30
+	CONSOLE = 31
+	GRID = 32
+	COORD_TOOLTIP = 33
+
+
 class KeyConfig(metaclass=Singleton):
 	"""Class for storing key bindings.
 	The central function is translate().
 	"""
 
-	_Actions = Enum('LEFT', 'RIGHT', 'UP', 'DOWN',
-	                'ROTATE_LEFT', 'ROTATE_RIGHT', 'SPEED_UP', 'SPEED_DOWN', 'PAUSE',
-	                'ZOOM_IN', 'ZOOM_OUT',
-	                'BUILD_TOOL', 'DESTROY_TOOL', 'ROAD_TOOL', 'PIPETTE',
-	                'PLAYERS_OVERVIEW', 'SETTLEMENTS_OVERVIEW', 'SHIPS_OVERVIEW',
-	                'LOGBOOK', 'CHAT',
-	                'QUICKSAVE', 'QUICKLOAD', 'ESCAPE',
-	                'TRANSLUCENCY', 'TILE_OWNER_HIGHLIGHT',
-	                'HEALTH_BAR', 'SHOW_SELECTED', 'REMOVE_SELECTED',
-	                'HELP', 'SCREENSHOT',
-	                'DEBUG', 'CONSOLE', 'GRID', 'COORD_TOOLTIP')
+	_Actions = Actions
 
 	def __init__(self):
 		_Actions = self._Actions
@@ -135,11 +162,11 @@ class KeyConfig(metaclass=Singleton):
 
 	def get_actions_by_name(self):
 		"""Returns a list of the names of all the actions"""
-		return [str(x) for x in self._Actions]
+		return [action.name for action in self._Actions]
 
 	def get_bindable_actions_by_name(self):
 		"""Returns a list of the names of the actions which can be binded in the hotkeys interface"""
-		actions = [str(x) for x in self._Actions]
+		actions = [action.name for action in self._Actions]
 		unbindable_actions = ['DEBUG', 'ESCAPE']
 		for action in unbindable_actions:
 			actions.remove(action)

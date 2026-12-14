@@ -19,11 +19,12 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 import horizons.globals
 from horizons.command.building import Build
 from horizons.component.storagecomponent import StorageComponent
 from horizons.entities import Entities
-from horizons.ext.enum import Enum
 from horizons.gui.tabs.tabinterface import TabInterface
 from horizons.i18n import gettext as T
 from horizons.messaging import NewPlayerSettlementHovered
@@ -35,6 +36,11 @@ from horizons.util.yamlcache import YamlCache
 
 class InvalidBuildMenuFileFormat(Exception):
 	pass
+
+
+class UnlockingStrategies(Enum):
+	tab_per_tier = 0 # 1 tab per tier
+	single_per_tier = 1 # each single building unlocked if tier is unlocked
 
 
 class BuildTab(TabInterface):
@@ -66,9 +72,7 @@ class BuildTab(TabInterface):
 
 	# NOTE: check for occurrences of this when adding one, you might want to
 	#       add respective code there as well
-	unlocking_strategies = Enum("tab_per_tier", # 1 tab per tier
-	                            "single_per_tier" # each single building unlocked if tier is unlocked
-	                            )
+	unlocking_strategies = UnlockingStrategies
 
 	last_active_build_tab = None # type: int
 
@@ -274,7 +278,7 @@ class BuildTab(TabInterface):
 		if 'unlocking_strategy' not in metadata:
 			raise InvalidBuildMenuFileFormat('"meta" section does not contain "unlocking_strategy"')
 		try:
-			unlocking_strategy = cls.unlocking_strategies.get_item_for_string(metadata['unlocking_strategy'])
+			unlocking_strategy = cls.unlocking_strategies[metadata['unlocking_strategy']]
 		except KeyError:
 			raise InvalidBuildMenuFileFormat('Invalid entry for "unlocking_strategy"') from None
 
