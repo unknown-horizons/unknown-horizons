@@ -94,6 +94,8 @@ def test_gettext_lazy():
 	text = LazyT('McAvoy or Stewart? These timelines are confusing.')
 
 	assert str(text) == 'McAvoy or Stewart? These timelines are confusing.'
+	assert f'{text:.10}' == 'McAvoy or '
+	assert LazyT(text) is text
 
 	change_language('de')
 	assert str(text) == 'McAvoy oder Stewart? Diese Zeitlinien sind verwirrend.'

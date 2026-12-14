@@ -41,7 +41,7 @@ from contextlib import contextmanager
 
 import horizons.globals
 from horizons.constants import FONTDEFS, LANGUAGENAMES
-from horizons.ext.speaklater import make_lazy_gettext
+from horizons.i18n.lazy import LazyString
 from horizons.messaging import LanguageChanged
 
 log = logging.getLogger("i18n")
@@ -61,7 +61,10 @@ def gettext(message: str) -> str:
 	return _trans.gettext(message)
 
 
-gettext_lazy = make_lazy_gettext(lambda: gettext)
+def gettext_lazy(message):
+	if isinstance(message, LazyString):
+		return message
+	return LazyString(gettext, message)
 
 
 def ngettext(message1: str, message2: str, count: int) -> str:
