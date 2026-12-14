@@ -43,7 +43,7 @@ from horizons.util.python import parse_port
 from horizons.util.python.callback import Callback
 
 BASE_LANGUAGE_STATUS = LazyT(
-	'Please select a language. We also display translation progress.')
+	'Please select a language.\nWe also display translation progress.')
 BASE_LANGUAGE_TOOLTIP = LazyT(
 	'English is the base language. Select a language to see its translation progress.')
 DOMAIN_NAMES = {

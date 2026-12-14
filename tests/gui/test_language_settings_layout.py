@@ -70,6 +70,7 @@ def test_language_status_always_shows_text_and_tooltip(gui):
 	# The base language ("System default") used to leave the label empty.
 	# Its explanatory text needs two wrapped lines.
 	assert status_label.text
+	assert '\n' in status_label.text
 	assert status_label.helptext
 	assert status_label.wrap_text
 	assert status_label.size[1] >= 36
@@ -78,6 +79,14 @@ def test_language_status_always_shows_text_and_tooltip(gui):
 	assert '100%' in status_label.text
 	assert 'Overall' in status_label.helptext
 	assert 'Interface' in status_label.helptext
+
+	# No tooltip line may wrap: the label must be wide enough for the longest one.
+	status_label.show_tooltip()
+	probe = status_label.probe
+	for line in status_label.helptext.split('\n'):
+		probe.text = line
+		probe.adaptLayout()
+		assert probe.width <= status_label.label.width, f'{line!r} wraps in the tooltip'
 
 	_select(gui, 'Tiếng Việt')
 	assert '0%' in status_label.text

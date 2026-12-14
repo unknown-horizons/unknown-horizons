@@ -19,7 +19,9 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from horizons.gui.widgets.tooltip_sizing import center_tile_count, clamp_center_tiles
+from horizons.gui.widgets.tooltip_sizing import (
+	center_tile_count, clamp_center_tiles, fit_label_width,
+)
 
 
 def test_minimum_one_tile():
@@ -45,3 +47,13 @@ def test_clamp_to_limit():
 def test_clamp_never_below_one_tile():
 	# Degenerate limit, smaller than caps plus one tile: still one tile.
 	assert clamp_center_tiles(5, 10, 12, 12, 40) == 1
+
+
+def test_fit_label_width_leaves_slack_for_the_longest_line():
+	# Exactly the text width would wrap, because the label's text area is narrower.
+	assert fit_label_width(108, 350, 40, slack=12) == 120
+
+
+def test_fit_label_width_respects_minimum_and_available_width():
+	assert fit_label_width(10, 350, 40, slack=12) == 40
+	assert fit_label_width(400, 350, 40, slack=12) == 350
