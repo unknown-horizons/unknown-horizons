@@ -114,10 +114,10 @@ def main():
 		update_from_template(f, MP_SERVER_TEMPLATE)
 		update_authors_per_file(f)
 
-	# Glossary translation (old 'terminology' project in pootle)
-	#for f in GLOSSARY_TRANSLATIONS:
-	#	update_from_template(f, GLOSSARY_TEMPLATE)
-	#	update_authors_per_file(f)
+	# Glossary translation (Weblate glossary component)
+	for f in GLOSSARY_TRANSLATIONS:
+		update_from_template(f, GLOSSARY_TEMPLATE)
+		update_authors_per_file(f)
 
 	# Scenario translation (old 'scenarios' project in pootle)
 	for scenario, translations in SCENARIO_TRANSLATIONS.items():

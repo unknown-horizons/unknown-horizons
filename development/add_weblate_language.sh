@@ -29,6 +29,10 @@ create_po_from_pot "${1}" "uh/unknown-horizons.pot" "uh/${1}.po"
 
 create_po_from_pot "${1}" "uh-server/unknown-horizons-server.pot" "uh-server/${1}.po"
 
+create_po_from_pot "${1}" "voices/unknown-horizons-voices.pot" "voices/${1}.po"
+
+create_po_from_pot "${1}" "terminology/pootle-terminology.pot" "terminology/${1}.po"
+
 mkdir -p "scenarios/${1}/"
 for s in scenarios/templates/*.pot; do
 	o="scenarios/${1}/"$(basename "${s}")
