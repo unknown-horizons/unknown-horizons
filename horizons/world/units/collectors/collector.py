@@ -23,18 +23,31 @@
 import logging
 import operator
 from collections import namedtuple
+from enum import Enum
 
 from horizons.component.ambientsoundcomponent import AmbientSoundComponent
 from horizons.component.restrictedpickup import RestrictedPickup
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import COLLECTORS
-from horizons.ext.enum import Enum
 from horizons.scheduler import Scheduler
 from horizons.util.pathfinding import PathBlockedError
 from horizons.util.python import decorators
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
 from horizons.world.units.unit import Unit
+
+
+class CollectorStates(Enum):
+	idle = 0 # doing nothing, waiting for job
+	moving_to_target = 1
+	working = 2
+	moving_home = 3
+	waiting_for_animal_to_stop = 4 # herder: wait for job target to finish for collecting
+	waiting_for_herder = 5 # animal: has stopped, now waits for herder
+	no_job_walking_randomly = 6 # animal: like idle, but moving instead of standing still
+	no_job_waiting = 7 # animal: as idle, but no move target can be found
+	# TODO: merge no_job_waiting with idle
+	decommissioned = 8 # fisher ship: When home building got demolished. No more collecting.
 
 
 class Collector(Unit):
@@ -63,17 +76,7 @@ class Collector(Unit):
 	# all states, any (subclass) instance may have. Keeping a list in one place
 	# is important, because every state must have a distinct number.
 	# Handling of subclass specific states is done by subclass.
-	states = Enum('idle', # doing nothing, waiting for job
-	              'moving_to_target',
-	              'working',
-	              'moving_home',
-	              'waiting_for_animal_to_stop', # herder: wait for job target to finish for collecting
-	              'waiting_for_herder', # animal: has stopped, now waits for herder
-	              'no_job_walking_randomly', # animal: like idle, but moving instead of standing still
-	              'no_job_waiting', # animal: as idle, but no move target can be found
-	              # TODO: merge no_job_waiting with idle
-	              'decommissioned', # fisher ship: When home building got demolished. No more collecting.
-	              )
+	states = CollectorStates
 
 	# INIT/DESTRUCT
 
@@ -135,7 +138,7 @@ class Collector(Unit):
 			remaining_ticks = max(list(calls.values())[0], 1) # save a number > 0
 
 		db("INSERT INTO collector(rowid, state, remaining_ticks, start_hidden) VALUES(?, ?, ?, ?)",
-		   self.worldid, self.state.index, remaining_ticks, self.start_hidden)
+		   self.worldid, self.state.value, remaining_ticks, self.start_hidden)
 
 		# save the job
 		if self.job is not None:
@@ -153,7 +156,7 @@ class Collector(Unit):
 		state_id, remaining_ticks, start_hidden = \
 		        db("SELECT state, remaining_ticks, start_hidden FROM collector \
 		            WHERE rowid = ?", worldid)[0]
-		self.__init(self.states[state_id], start_hidden)
+		self.__init(self.states(state_id), start_hidden)
 
 		# load job
 		job_db = db("SELECT object, resource, amount FROM collector_job WHERE collector = ?", worldid)
@@ -492,11 +495,21 @@ class Job:
 		return f"Job({self.object}, {self.reslist})"
 
 
+class JobOrder(Enum):
+	rating = 0
+	amount = 1
+	random = 2
+	fewest_available = 3
+	fewest_available_and_distance = 4
+	for_storage_collector = 5
+	distance = 6
+
+
 class JobList(list):
 	"""Data structure for evaluating best jobs.
 	It's a list extended by special sort functions.
 	"""
-	order_by = Enum('rating', 'amount', 'random', 'fewest_available', 'fewest_available_and_distance', 'for_storage_collector', 'distance')
+	order_by = JobOrder
 
 	def __init__(self, collector, job_order):
 		"""
