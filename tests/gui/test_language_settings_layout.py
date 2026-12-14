@@ -68,8 +68,11 @@ def test_language_status_always_shows_text_and_tooltip(gui):
 	status_label = gui.find('settings_window/language_translation_status')
 
 	# The base language ("System default") used to leave the label empty.
+	# Its explanatory text needs two wrapped lines.
 	assert status_label.text
 	assert status_label.helptext
+	assert status_label.wrap_text
+	assert status_label.size[1] >= 36
 
 	_select(gui, 'Deutsch')
 	assert '100%' in status_label.text

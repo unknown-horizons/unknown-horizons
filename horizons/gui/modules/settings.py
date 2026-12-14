@@ -42,7 +42,8 @@ from horizons.network.networkinterface import NetworkInterface
 from horizons.util.python import parse_port
 from horizons.util.python.callback import Callback
 
-BASE_LANGUAGE_STATUS = LazyT('Select a language for progress.')
+BASE_LANGUAGE_STATUS = LazyT(
+	'Please select a language. We also display translation progress.')
 BASE_LANGUAGE_TOOLTIP = LazyT(
 	'English is the base language. Select a language to see its translation progress.')
 DOMAIN_NAMES = {
