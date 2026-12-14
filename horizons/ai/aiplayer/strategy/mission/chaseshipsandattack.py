@@ -21,8 +21,8 @@
 
 from horizons.ai.aiplayer.strategy.mission import FleetMission
 from horizons.component.namedcomponent import NamedComponent
-from horizons.ext.enum import Enum
 from horizons.messaging import ShipDestroyed
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle
 from horizons.util.worldobject import WorldObject
@@ -39,7 +39,7 @@ class ChaseShipsAndAttack(FleetMission):
 	This mission may work the best for 2 ships fleet
 	"""
 
-	missionStates = Enum.get_extended(FleetMission.missionStates, 'sailing_to_target', 'in_combat')
+	missionStates = extend_enum(FleetMission.missionStates, 'sailing_to_target', 'in_combat')
 	target_range = 5
 
 	def __init__(self, success_callback, failure_callback, ships, target_ship):

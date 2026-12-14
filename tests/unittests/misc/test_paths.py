@@ -53,6 +53,15 @@ def special_dirs():
         os.rmdir(outer)
 
 
+@pytest.fixture(autouse=True)
+def ext_scheduler():
+    from horizons.extscheduler import ExtScheduler
+
+    ExtScheduler.create_instance([])
+    yield
+    ExtScheduler.destroy_instance()
+
+
 def test_normal():
     create_user_dirs(migrate=False)
 

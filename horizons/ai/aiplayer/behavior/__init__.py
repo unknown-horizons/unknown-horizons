@@ -21,8 +21,19 @@
 
 
 import logging
+from enum import Enum
 
-from horizons.ext.enum import Enum
+
+class ActionTypes(Enum):
+	offensive = 0
+	defensive = 1
+	idle = 2
+
+
+class StrategyTypes(Enum):
+	offensive = 0
+	idle = 1
+	diplomatic = 2
 
 
 class BehaviorManager:
@@ -32,8 +43,8 @@ class BehaviorManager:
 	and action, or create a mission object. BehaviorManager does these based on
 	behavior probability and likelihood of success.
 	"""
-	action_types = Enum('offensive', 'defensive', 'idle')
-	strategy_types = Enum('offensive', 'idle', 'diplomatic')
+	action_types = ActionTypes
+	strategy_types = StrategyTypes
 
 	log = logging.getLogger("ai.aiplayer.behavior.behaviormanager")
 

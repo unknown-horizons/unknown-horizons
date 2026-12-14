@@ -341,3 +341,21 @@ def test_constructor_initializes_generic_and_aiplayer_state():
     assert ai_player.need_more_ships is False
     assert ai_player.need_more_combat_ships is True
     assert ai_player.need_feeder_island is False
+
+
+def test_extended_ship_state_values_preserved():
+    from horizons.ai.aiplayer import AIPlayer
+    from horizons.ai.generic import GenericAI
+    from horizons.ai.pirate import Pirate
+    from horizons.ai.trader import Trader
+
+    assert GenericAI.shipStates.idle.value == 0
+    assert Trader.shipStates.moving_to_warehouse.value == 2
+    assert Pirate.shipStates.on_a_mission.value == 2
+    assert AIPlayer.shipStates.on_a_mission.value == 2
+
+
+def test_pirate_routine_last_state_index_is_stable():
+    from horizons.ai.aiplayer.strategy.mission.pirateroutine import PirateRoutine
+    assert PirateRoutine.missionStates.going_home.value == 4
+    assert PirateRoutine.missionStates(4) is PirateRoutine.missionStates.going_home

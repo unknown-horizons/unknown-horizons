@@ -49,7 +49,7 @@ class ImproveCollectorCoverageGoal(SettlementGoal):
 					continue
 				history = production.get_state_history_times(False)
 				# take paused time into account because the AI pauses the production when the output storage is full
-				amount_paused = history[PRODUCTION.STATES.inventory_full.index] + history[PRODUCTION.STATES.paused.index]
+				amount_paused = history[PRODUCTION.STATES.inventory_full.value] + history[PRODUCTION.STATES.paused.value]
 				if amount_paused < self.personality.min_bad_collector_coverage:
 					continue
 				for resource_id in production.get_produced_resources():

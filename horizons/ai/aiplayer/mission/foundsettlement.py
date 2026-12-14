@@ -19,14 +19,20 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 from horizons.ai.aiplayer.basicbuilder import BasicBuilder
 from horizons.ai.aiplayer.mission import ShipMission
 from horizons.constants import BUILDINGS
 from horizons.entities import Entities
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle, Point
 from horizons.util.worldobject import WorldObject
+
+
+class FoundSettlementMissionStates(Enum):
+	created = 0
+	moving = 1
 
 
 class FoundSettlement(ShipMission):
@@ -35,7 +41,7 @@ class FoundSettlement(ShipMission):
 	the ship is taken near the end location and a warehouse is built.
 	"""
 
-	missionStates = Enum('created', 'moving')
+	missionStates = FoundSettlementMissionStates
 
 	def __init__(self, success_callback, failure_callback, land_manager, ship, coords):
 		super().__init__(success_callback, failure_callback, ship)
@@ -47,7 +53,7 @@ class FoundSettlement(ShipMission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_mission_found_settlement(rowid, land_manager, ship, x, y, state) VALUES(?, ?, ?, ?, ?, ?)",
-			self.worldid, self.land_manager.worldid, self.ship.worldid, self.coords[0], self.coords[1], self.state.index)
+			self.worldid, self.land_manager.worldid, self.ship.worldid, self.coords[0], self.coords[1], self.state.value)
 
 	@classmethod
 	def load(cls, db, worldid, success_callback, failure_callback):
@@ -60,7 +66,7 @@ class FoundSettlement(ShipMission):
 		self.land_manager = WorldObject.get_object_by_id(db_result[0])
 		self.coords = (int(db_result[2]), int(db_result[3]))
 		self.warehouse = None
-		self.state = self.missionStates[db_result[4]]
+		self.state = self.missionStates(db_result[4])
 		super().load(db, worldid, success_callback, failure_callback, WorldObject.get_object_by_id(db_result[1]))
 
 		if self.state == self.missionStates.moving:

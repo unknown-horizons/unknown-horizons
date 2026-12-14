@@ -31,8 +31,8 @@ from horizons.ai.generic import GenericAI
 from horizons.command.unit import CreateUnit
 from horizons.component.selectablecomponent import SelectableComponent
 from horizons.constants import UNITS
-from horizons.ext.enum import Enum
 from horizons.scheduler import Scheduler
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
 from horizons.util.worldobject import WorldObject
@@ -50,7 +50,7 @@ class Pirate(GenericAI):
 	of it, it will be followed for a short time."""
 
 	# TODO: Move on_a_mission to GenericAI
-	shipStates = Enum.get_extended(GenericAI.shipStates, "on_a_mission", "chasing_ship", "going_home")
+	shipStates = extend_enum(GenericAI.shipStates, "on_a_mission", "chasing_ship", "going_home")
 
 	log = logging.getLogger("ai.pirate")
 	regular_player: bool = False
@@ -148,7 +148,7 @@ class Pirate(GenericAI):
 
 		for ship, ship_state in self.ships.items():
 			db("INSERT INTO pirate_ships(rowid, state) VALUES(?, ?)",
-				ship.worldid, ship_state.index)
+				ship.worldid, ship_state.value)
 
 		# save unit manager
 		self.unit_manager.save(db)
@@ -183,7 +183,7 @@ class Pirate(GenericAI):
 		# we have to use them here)
 
 		for ship_id, state_id in db("SELECT rowid, state FROM pirate_ships"):
-			state = self.shipStates[state_id]
+			state = self.shipStates(state_id)
 			ship = WorldObject.get_object_by_id(ship_id)
 			self.ships[ship] = state
 

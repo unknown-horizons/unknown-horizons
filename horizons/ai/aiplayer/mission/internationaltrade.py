@@ -19,15 +19,23 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 from horizons.ai.aiplayer.mission import ShipMission
 from horizons.command.uioptions import BuyResource, SellResource
 from horizons.component.namedcomponent import NamedComponent
 from horizons.component.storagecomponent import StorageComponent
 from horizons.component.tradepostcomponent import TradePostComponent
 from horizons.constants import RES, TRADER
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
+
+
+class InternationalTradeMissionStates(Enum):
+	created = 0
+	moving_to_my_settlement = 1
+	moving_to_other_settlement = 2
+	returning_to_my_settlement = 3
 
 
 class InternationalTrade(ShipMission):
@@ -37,7 +45,7 @@ class InternationalTrade(ShipMission):
 	required resources at our settlement and do the necessary trading at the other player's one.
 	"""
 
-	missionStates = Enum('created', 'moving_to_my_settlement', 'moving_to_other_settlement', 'returning_to_my_settlement')
+	missionStates = InternationalTradeMissionStates
 
 	def __init__(self, settlement_manager, settlement, ship, bought_resource, sold_resource, success_callback, failure_callback):
 		super().__init__(success_callback, failure_callback, ship)
@@ -51,7 +59,7 @@ class InternationalTrade(ShipMission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_mission_international_trade(rowid, settlement_manager, settlement, ship, bought_resource, sold_resource, state) VALUES(?, ?, ?, ?, ?, ?, ?)",
-			self.worldid, self.settlement_manager.worldid, self.settlement.worldid, self.ship.worldid, self.bought_resource, self.sold_resource, self.state.index)
+			self.worldid, self.settlement_manager.worldid, self.settlement.worldid, self.ship.worldid, self.bought_resource, self.sold_resource, self.state.value)
 
 	@classmethod
 	def load(cls, db, worldid, success_callback, failure_callback):
@@ -65,7 +73,7 @@ class InternationalTrade(ShipMission):
 		self.settlement = WorldObject.get_object_by_id(db_result[1])
 		self.bought_resource = db_result[3]
 		self.sold_resource = db_result[4]
-		self.state = self.missionStates[db_result[5]]
+		self.state = self.missionStates(db_result[5])
 		super().load(db, worldid, success_callback, failure_callback, WorldObject.get_object_by_id(db_result[2]))
 
 		if self.state is self.missionStates.moving_to_my_settlement:

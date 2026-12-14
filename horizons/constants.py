@@ -23,10 +23,10 @@ import os
 import os.path
 import platform
 import subprocess
+from enum import Enum
 from pathlib import Path
 from typing import Optional  # noqa: F401  # used in type comments
 
-from horizons.ext.enum import Enum
 from horizons.util.platform import get_old_user_game_directory, get_user_game_directories
 
 """This file keeps track of the constants that are used in Unknown Horizons.
@@ -445,11 +445,20 @@ class VIEW:
 	AUTOSCROLL_WIDTH = 10
 
 
+class ProductionState(Enum):
+	none = 0
+	waiting_for_res = 1
+	inventory_full = 2
+	producing = 3
+	paused = 4
+	done = 5
+
+
 ## The Production States available in the game sorted by importance from least
 ## to most important
 class PRODUCTION:
 	# ./development/print_db_data.py lines
-	STATES = Enum('none', 'waiting_for_res', 'inventory_full', 'producing', 'paused', 'done')
+	STATES = ProductionState
 	# NOTE: 'done' is only for SingleUseProductions
 	# NOTE: 'none' is not used by an actual production, just for a producer
 	STATISTICAL_WINDOW = 1000 # How many latest ticks are relevant for keeping track of how busy a production is

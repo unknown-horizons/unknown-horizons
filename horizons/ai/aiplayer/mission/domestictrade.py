@@ -19,10 +19,17 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 from horizons.ai.aiplayer.mission import ShipMission
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
+
+
+class DomesticTradeMissionStates(Enum):
+	created = 0
+	moving_to_source_warehouse = 1
+	moving_to_destination_warehouse = 2
 
 
 class DomesticTrade(ShipMission):
@@ -31,7 +38,7 @@ class DomesticTrade(ShipMission):
 	loaded with resources, and then moved to the other one to unload the resources.
 	"""
 
-	missionStates = Enum('created', 'moving_to_source_warehouse', 'moving_to_destination_warehouse')
+	missionStates = DomesticTradeMissionStates
 
 	def __init__(self, source_settlement_manager, destination_settlement_manager, ship, success_callback, failure_callback):
 		super().__init__(success_callback, failure_callback, ship)
@@ -42,7 +49,7 @@ class DomesticTrade(ShipMission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_mission_domestic_trade(rowid, source_settlement_manager, destination_settlement_manager, ship, state) VALUES(?, ?, ?, ?, ?)",
-			self.worldid, self.source_settlement_manager.worldid, self.destination_settlement_manager.worldid, self.ship.worldid, self.state.index)
+			self.worldid, self.source_settlement_manager.worldid, self.destination_settlement_manager.worldid, self.ship.worldid, self.state.value)
 
 	@classmethod
 	def load(cls, db, worldid, success_callback, failure_callback):
@@ -54,7 +61,7 @@ class DomesticTrade(ShipMission):
 		db_result = db("SELECT source_settlement_manager, destination_settlement_manager, ship, state FROM ai_mission_domestic_trade WHERE rowid = ?", worldid)[0]
 		self.source_settlement_manager = WorldObject.get_object_by_id(db_result[0])
 		self.destination_settlement_manager = WorldObject.get_object_by_id(db_result[1])
-		self.state = self.missionStates[db_result[3]]
+		self.state = self.missionStates(db_result[3])
 		super().load(db, worldid, success_callback, failure_callback, WorldObject.get_object_by_id(db_result[2]))
 
 		if self.state == self.missionStates.moving_to_source_warehouse:

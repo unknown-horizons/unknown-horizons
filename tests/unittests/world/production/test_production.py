@@ -163,3 +163,15 @@ def test_production_finished_listener_called(production_instance):
     production_instance.on_production_finished()
 
     assert events == [True]
+
+
+def test_production_state_importance_order():
+    ordered = [
+        PRODUCTION.STATES.none,
+        PRODUCTION.STATES.waiting_for_res,
+        PRODUCTION.STATES.inventory_full,
+        PRODUCTION.STATES.producing,
+        PRODUCTION.STATES.paused,
+        PRODUCTION.STATES.done,
+    ]
+    assert [state.value for state in ordered] == list(range(len(ordered)))

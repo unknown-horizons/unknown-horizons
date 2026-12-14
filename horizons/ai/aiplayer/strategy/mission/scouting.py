@@ -20,7 +20,7 @@
 # ###################################################
 
 from horizons.ai.aiplayer.strategy.mission import FleetMission
-from horizons.ext.enum import Enum
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
 from horizons.world.units.unitexeptions import MoveNotPossible
@@ -33,7 +33,7 @@ class ScoutingMission(FleetMission):
 	1. Send fleet to a point on the map
 	2. Fleet returns to starting position of ships[0] (first ship)
 	"""
-	missionStates = Enum.get_extended(FleetMission.missionStates, 'sailing_to_target', 'going_back')
+	missionStates = extend_enum(FleetMission.missionStates, 'sailing_to_target', 'going_back')
 
 	def __init__(self, success_callback, failure_callback, ships, target_point):
 		super().__init__(success_callback, failure_callback, ships)

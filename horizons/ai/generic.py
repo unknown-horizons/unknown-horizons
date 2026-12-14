@@ -20,10 +20,10 @@
 # ###################################################
 
 import weakref
+from enum import Enum
 from typing import TYPE_CHECKING, Any
 
 from horizons.constants import GAME_SPEED
-from horizons.ext.enum import Enum
 from horizons.scheduler import Scheduler
 from horizons.util.python.callback import Callback
 from horizons.world.player import Player
@@ -33,10 +33,15 @@ if TYPE_CHECKING:
     from horizons.world.units.ship import Ship
 
 
+class ShipStates(Enum):
+	idle = 0
+	moving_random = 1
+
+
 class GenericAI(Player):
 	"""Class for AI players implementing generic stuff."""
 
-	shipStates = Enum('idle', 'moving_random')
+	shipStates = ShipStates
 
 	def __init__(self, *args: Any, **kwargs: Any) -> None:
 	    super().__init__(*args, **kwargs)

@@ -309,7 +309,7 @@ def test_save_persists_ship_states(
     ship.worldid = 55
 
     state = Mock()
-    state.index = 3
+    state.value = 3
 
     pirate.home_point = Point(1, 1)
 
@@ -344,9 +344,7 @@ def test_finish_loading_restores_ship_state(
     restored_ship = Mock()
 
     pirate.shipStates = Mock()
-    pirate.shipStates.__getitem__ = Mock(
-        return_value="idle"
-    )
+    pirate.shipStates.side_effect = lambda _state_id: "idle"
 
     db = Mock(
         return_value=[

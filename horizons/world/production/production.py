@@ -121,8 +121,8 @@ class Production(ChangeListener):
 			remaining_ticks = 1
 		db('INSERT INTO production(rowid, state, prod_line_id, remaining_ticks, \
 		      _pause_old_state, creation_tick, owner) VALUES(?, ?, ?, ?, ?, ?, ?)',
-		         None, self._state.index, self._prod_line.id, remaining_ticks,
-		         None if self._pause_old_state is None else self._pause_old_state.index,
+		         None, self._state.value, self._prod_line.id, remaining_ticks,
+		         None if self._pause_old_state is None else self._pause_old_state.value,
 			    translated_creation_tick, owner_id)
 
 		# save state history
@@ -139,8 +139,8 @@ class Production(ChangeListener):
 
 		db_data = db.get_production_by_id_and_owner(self.prod_id, worldid)
 		self._creation_tick = db_data[5]
-		self._state = PRODUCTION.STATES[db_data[0]]
-		self._pause_old_state = None if db_data[4] is None else PRODUCTION.STATES[db_data[4]]
+		self._state = PRODUCTION.STATES(db_data[0])
+		self._pause_old_state = None if db_data[4] is None else PRODUCTION.STATES(db_data[4])
 		if self._state == PRODUCTION.STATES.paused:
 			self._pause_remaining_ticks = db_data[3]
 		elif self._state == PRODUCTION.STATES.producing:
@@ -266,7 +266,7 @@ class Production(ChangeListener):
 		self._clean_state_history()
 		result = defaultdict(int)
 		current_tick = Scheduler().cur_tick
-		pause_state = PRODUCTION.STATES.paused.index
+		pause_state = PRODUCTION.STATES.paused.value
 		first_relevant_tick = self._get_first_relevant_tick(ignore_pause)
 		num_entries = len(self._state_history)
 
@@ -323,7 +323,7 @@ class Production(ChangeListener):
 			return first_relevant_tick
 
 		# ignore paused time
-		pause_state = PRODUCTION.STATES.paused.index
+		pause_state = PRODUCTION.STATES.paused.value
 		for i in range(len(self._state_history) - 1, -1, -1):
 			if self._state_history[i][1] != pause_state:
 				continue
@@ -345,7 +345,7 @@ class Production(ChangeListener):
 		if not self._prod_line.save_statistics:
 			return
 
-		state = self._state.index
+		state = self._state.value
 		current_tick = Scheduler().cur_tick
 
 		if self._state_history and self._state_history[-1][0] == current_tick:
