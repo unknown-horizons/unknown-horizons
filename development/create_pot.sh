@@ -36,8 +36,8 @@ for tool in python3 itstool xgettext; do
   fi
 done
 
-if ! python3 -c 'import sqlalchemy' >/dev/null 2>&1; then
-  echo "create_pot.sh requires SQLAlchemy." >&2
+if ! python3 -c 'import polib, sqlalchemy' >/dev/null 2>&1; then
+  echo "create_pot.sh requires polib and SQLAlchemy." >&2
   echo "Run 'uv sync --group translation' or use 'uv run --group translation development/create_pot.sh'." >&2
   exit 1
 fi
@@ -61,10 +61,7 @@ strip_itstool()
   # Fixup extracted python {format} strings from xml files (add right flag)
   python3 << END
 import re; FORMAT = re.compile(r'{.*}')
-try:
-  import polib
-except ImportError:
-  from horizons.ext import polib
+import polib
 po = polib.pofile('$1', wrapwidth=80)
 for entry in [e for e in po if not e.obsolete]:
   if FORMAT.search(entry.msgid) and 'python-brace-format' not in entry.flags:
