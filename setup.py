@@ -27,6 +27,7 @@ import os
 import platform
 import re
 import sys
+import tempfile
 from shutil import copytree, rmtree, which
 
 import distro
@@ -151,6 +152,32 @@ class _build_i18n(Command):
 
 		return mo_files
 
+	def merge_desktop_file(self, template, po_dir, output):
+		"""
+		Merge translations into a desktop entry file using msgfmt --desktop.
+
+		msgfmt reads the languages to merge from a LINGUAS file next to the
+		.po files, so a temporary directory with symlinks to the catalogs is
+		used instead of writing into the source tree.
+		"""
+		po_files = sorted(glob.glob(os.path.join(po_dir, "*.po")))
+		if not po_files:
+			self.warn("Can't generate desktop file, no .po files found in {}.".format(po_dir))
+			return
+		with tempfile.TemporaryDirectory() as tmp_po_dir:
+			languages = []
+			for po_file in po_files:
+				language = os.path.splitext(os.path.basename(po_file))[0]
+				os.symlink(os.path.abspath(po_file), os.path.join(tmp_po_dir, language + ".po"))
+				languages.append(language)
+			with open(os.path.join(tmp_po_dir, "LINGUAS"), "w") as linguas:
+				linguas.write("\n".join(languages) + "\n")
+			self.spawn([
+				"msgfmt", "--desktop",
+				"--template={}".format(template),
+				"-d", tmp_po_dir,
+				"-o", output])
+
 	def generate_atlases(self, size):
 		import subprocess
 		horizons_path = os.path.dirname(horizons.__file__)
@@ -172,12 +199,6 @@ class _build_i18n(Command):
 		except:
 			pass
 
-		if self.desktop_files and not which('intltool-merge'):
-			self.warn(
-				"Can't generate desktop files, needs intltool-merge. "
-				"Try installing the package 'intltool'.")
-			return
-
 		if self.bug_contact is not None:
 			os.environ["XGETTEXT_ARGS"] = "--msgid-bugs-address={}".format(self.bug_contact)
 		data_files = self.distribution.data_files
@@ -197,31 +218,29 @@ class _build_i18n(Command):
 				return
 
 		# merge .in with translation
-		for (option, switch) in ((self.desktop_files, "-d"),):
-			try:
-				file_set = eval(option)
-			except:
-				continue
-			for (target, po_dir, files) in file_set:
-				build_target = os.path.join("build", target)
-				if not os.path.exists(build_target):
-					os.makedirs(build_target)
-				files_merged = []
-				for file in files:
-					if file.endswith(".in"):
-						file_merged = os.path.basename(file[:-3])
-					else:
-						file_merged = os.path.basename(file)
-					file_merged = os.path.join(build_target, file_merged)
-					cmd = ["intltool-merge", switch, po_dir, file, file_merged]
-					mtime_merged = os.path.exists(file_merged) and \
-						os.path.getmtime(file_merged) or 0
-					mtime_file = os.path.getmtime(file)
-					if mo_files_generated or mtime_merged < mtime_file:
-						# Only build if output is older than input (.po,.in)
-						self.spawn(cmd)
-					files_merged.append(file_merged)
-				data_files.append((target, files_merged))
+		try:
+			file_set = eval(self.desktop_files)
+		except Exception:
+			file_set = []
+		for (target, po_dir, files) in file_set:
+			build_target = os.path.join("build", target)
+			if not os.path.exists(build_target):
+				os.makedirs(build_target)
+			files_merged = []
+			for file in files:
+				if file.endswith(".in"):
+					file_merged = os.path.basename(file[:-3])
+				else:
+					file_merged = os.path.basename(file)
+				file_merged = os.path.join(build_target, file_merged)
+				mtime_merged = os.path.exists(file_merged) and \
+					os.path.getmtime(file_merged) or 0
+				mtime_file = os.path.getmtime(file)
+				if mo_files_generated or mtime_merged < mtime_file:
+					# Only build if output is older than input (.po,.in)
+					self.merge_desktop_file(file, po_dir, file_merged)
+				files_merged.append(file_merged)
+			data_files.append((target, files_merged))
 
 		# Since specifying a .mofile dir is not supported, we manually move build/mo/
 		# to a place more appropriate in our opinion, currently content/lang/
