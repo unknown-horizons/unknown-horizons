@@ -465,7 +465,7 @@ def test_save_persists_targeted_warehouse(trader):
     trader.shipStates = Mock()
 
     state = Mock()
-    state.index = 1
+    state.value = 1
 
     trader.ships = {ship: state}
 
@@ -512,9 +512,7 @@ def test_load_ship_states_restores_moving_random():
     trader.shipStates.moving_to_warehouse = "moving_to_warehouse"
     trader.shipStates.reached_warehouse = "reached_warehouse"
 
-    trader.shipStates.__getitem__ = Mock(
-        return_value=trader.shipStates.moving_random
-    )
+    trader.shipStates.side_effect = lambda _state_id: trader.shipStates.moving_random
 
     db = Mock(
         return_value=[
@@ -549,9 +547,7 @@ def test_load_ship_states_restores_targeted_warehouse():
     trader.shipStates.moving_to_warehouse = "moving_to_warehouse"
     trader.shipStates.reached_warehouse = "reached_warehouse"
 
-    trader.shipStates.__getitem__ = Mock(
-        return_value=trader.shipStates.moving_to_warehouse
-    )
+    trader.shipStates.side_effect = lambda _state_id: trader.shipStates.moving_to_warehouse
 
     db = Mock(
         return_value=[
@@ -590,9 +586,7 @@ def test_load_ship_states_restores_reached_warehouse_scheduler():
     trader.shipStates.moving_to_warehouse = "moving_to_warehouse"
     trader.shipStates.reached_warehouse = "reached_warehouse"
 
-    trader.shipStates.__getitem__ = Mock(
-        return_value=trader.shipStates.reached_warehouse
-    )
+    trader.shipStates.side_effect = lambda _state_id: trader.shipStates.reached_warehouse
 
     db = Mock(
         return_value=[
@@ -626,9 +620,7 @@ def test_load_ship_states_requires_targeted_warehouse():
     trader.shipStates = Mock()
     trader.shipStates.moving_to_warehouse = "moving_to_warehouse"
 
-    trader.shipStates.__getitem__ = Mock(
-        return_value=trader.shipStates.moving_to_warehouse
-    )
+    trader.shipStates.side_effect = lambda _state_id: trader.shipStates.moving_to_warehouse
 
     db = Mock(
         return_value=[
@@ -648,7 +640,7 @@ def test_save_persists_ship_state_index(trader):
     ship.worldid = 123
 
     state = Mock()
-    state.index = 7
+    state.value = 7
 
     trader.ships = {ship: state}
 
@@ -702,3 +694,14 @@ def test_constructor_initializes_generic_and_trader_state():
     # The constructor must have created the initial ship through the real path.
     assert len(trader.ships) == 1
     assert trader.ships[ship] == Trader.shipStates.reached_warehouse
+
+
+def test_unknown_ship_state_raises_value_error(trader):
+    ship = Mock()
+    db = Mock(return_value=[(5, 999, None, None)])
+
+    with (
+        patch("horizons.ai.trader.WorldObject.get_object_by_id", return_value=ship),
+        pytest.raises(ValueError),
+    ):
+        trader.load_ship_states(db)

@@ -20,6 +20,7 @@
 # ###################################################
 
 import logging
+from enum import Enum
 
 from fife import fife
 
@@ -29,10 +30,15 @@ from horizons.ai.aiplayer.behavior.movecallbacks import BehaviorMoveCallback
 from horizons.ai.aiplayer.combat.unitmanager import UnitManager
 from horizons.component.namedcomponent import NamedComponent
 from horizons.constants import AI, LAYERS
-from horizons.ext.enum import Enum
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.python.defaultweakkeydictionary import DefaultWeakKeyDictionary
 from horizons.util.worldobject import WorldObject
+
+
+class CombatShipStates(Enum):
+	idle = 0
+	moving = 1
 
 
 class CombatManager:
@@ -44,7 +50,7 @@ class CombatManager:
 
 	# states to keep track of combat movement of each ship.
 
-	shipStates = Enum('idle', 'moving')
+	shipStates = CombatShipStates
 
 	combat_range = 18
 
@@ -77,7 +83,7 @@ class CombatManager:
 
 	def save(self, db):
 		for ship, state in self.ships.items():
-			db("INSERT INTO ai_combat_ship (owner_id, ship_id, state_id) VALUES (?, ?, ?)", self.owner.worldid, ship.worldid, state.index)
+			db("INSERT INTO ai_combat_ship (owner_id, ship_id, state_id) VALUES (?, ?, ?)", self.owner.worldid, ship.worldid, state.value)
 
 	def set_ship_state(self, ship, state):
 		self.ships[ship] = state
@@ -109,7 +115,7 @@ class CombatManager:
 		db_result = db("SELECT ship_id, state_id FROM ai_combat_ship WHERE owner_id = ?", self.owner.worldid)
 		for (ship_id, state_id,) in db_result:
 			ship = WorldObject.get_object_by_id(ship_id)
-			state = self.shipStates[state_id]
+			state = self.shipStates(state_id)
 
 			# add move callbacks corresponding to given state
 			if state == self.shipStates.moving:
@@ -351,7 +357,7 @@ class PirateCombatManager(CombatManager):
 	"""
 	log = logging.getLogger("ai.aiplayer.piratecombatmanager")
 
-	shipStates = Enum.get_extended(CombatManager.shipStates, 'chasing_ship', 'going_home')
+	shipStates = extend_enum(CombatManager.shipStates, 'chasing_ship', 'going_home')
 
 	def __init__(self, owner):
 		super().__init__(owner)

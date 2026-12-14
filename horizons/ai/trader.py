@@ -26,9 +26,9 @@ from horizons.ai.generic import GenericAI
 from horizons.command.unit import CreateUnit
 from horizons.component.tradepostcomponent import TradePostComponent
 from horizons.constants import BUILDINGS, TRADER, UNITS
-from horizons.ext.enum import Enum
 from horizons.messaging import NewSettlement
 from horizons.scheduler import Scheduler
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle
 from horizons.util.worldobject import WorldObject
@@ -51,7 +51,7 @@ class Trader(GenericAI):
 	@param name: Traders name, also needed for the Player class.
 	@param color: util.Color instance with the traders banner color, also needed for the Player class"""
 
-	shipStates = Enum.get_extended(GenericAI.shipStates, "moving_to_warehouse", "reached_warehouse")
+	shipStates = extend_enum(GenericAI.shipStates, "moving_to_warehouse", "reached_warehouse")
 
 	log = logging.getLogger("ai.trader")
 	regular_player: bool = False
@@ -113,7 +113,7 @@ class Trader(GenericAI):
 
 			# put them in the database
 			db("INSERT INTO trader_ships(rowid, state, remaining_ticks, targeted_warehouse) \
-			   VALUES(?, ?, ?, ?)", ship.worldid, ship_state.index, remaining_ticks, targeted_warehouse)
+			   VALUES(?, ?, ?, ?)", ship.worldid, ship_state.value, remaining_ticks, targeted_warehouse)
 
 	def _load(self, db, worldid: int) -> None:
 		super()._load(db, worldid)
@@ -124,7 +124,7 @@ class Trader(GenericAI):
 		# we have to use them here)
 		for ship_id, state_id, remaining_ticks, targeted_warehouse in \
 				db("SELECT rowid, state, remaining_ticks, targeted_warehouse FROM trader_ships"):
-			state = self.shipStates[state_id]
+			state = self.shipStates(state_id)
 			ship = WorldObject.get_object_by_id(ship_id)
 
 			self.ships[ship] = state

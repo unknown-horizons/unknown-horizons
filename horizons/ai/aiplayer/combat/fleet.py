@@ -21,15 +21,27 @@
 
 import logging
 from collections import defaultdict
+from enum import Enum
 from weakref import WeakKeyDictionary
 
 from horizons.component.namedcomponent import NamedComponent
-from horizons.ext.enum import Enum
 from horizons.scheduler import Scheduler
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle, Point
 from horizons.util.worldobject import WorldObject
 from horizons.world.units.unitexeptions import MoveNotPossible
+
+
+class FleetShipStates(Enum):
+	idle = 0
+	moving = 1
+	blocked = 2
+	reached = 3
+
+
+class FleetStates(Enum):
+	idle = 0
+	moving = 1
 
 
 class Fleet(WorldObject):
@@ -44,12 +56,12 @@ class Fleet(WorldObject):
 
 	# ship states inside a fleet, fleet doesn't care about AIPlayer.shipStates since it doesn't do any reasoning.
 	# all fleet cares about is to move ships from A to B.
-	shipStates = Enum('idle', 'moving', 'blocked', 'reached')
+	shipStates = FleetShipStates
 
 	RETRY_BLOCKED_TICKS = 16
 
 	# state for a fleet as a whole
-	fleetStates = Enum('idle', 'moving')
+	fleetStates = FleetStates
 
 	def __init__(self, ships, destroy_callback=None):
 		super().__init__()
@@ -73,7 +85,7 @@ class Fleet(WorldObject):
 		super().save(db)
 		# save the fleet
 		# save destination if fleet is moving somewhere
-		db("INSERT INTO fleet (fleet_id, owner_id, state_id) VALUES(?, ?, ?)", self.worldid, self.owner.worldid, self.state.index)
+		db("INSERT INTO fleet (fleet_id, owner_id, state_id) VALUES(?, ?, ?)", self.worldid, self.owner.worldid, self.state.value)
 
 		if self.state == self.fleetStates.moving and hasattr(self, 'destination'):
 			if isinstance(self.destination, Point):
@@ -91,7 +103,7 @@ class Fleet(WorldObject):
 		# save ships
 		for ship in self.get_ships():
 			db("INSERT INTO fleet_ship (ship_id, fleet_id, state_id) VALUES(?, ?, ?)",
-			   ship.worldid, self.worldid, self._ships[ship].index)
+			   ship.worldid, self.worldid, self._ships[ship].value)
 
 	def _load(self, worldid, owner, db, destroy_callback):
 		super().load(db, worldid)
@@ -108,13 +120,13 @@ class Fleet(WorldObject):
 		if ratio:
 			self.ratio = ratio
 
-		ships_states = [(WorldObject.get_object_by_id(ship_id), self.shipStates[ship_state_id])
+		ships_states = [(WorldObject.get_object_by_id(ship_id), self.shipStates(ship_state_id))
 		                for ship_id, ship_state_id
 		                in db("SELECT ship_id, state_id FROM fleet_ship WHERE fleet_id = ?", worldid)]
 		ships = [item[0] for item in ships_states]
 
 		self.__init(ships, destroy_callback)
-		self.state = self.fleetStates[state_id]
+		self.state = self.fleetStates(state_id)
 
 		for ship, state in ships_states:
 			self._ships[ship] = state

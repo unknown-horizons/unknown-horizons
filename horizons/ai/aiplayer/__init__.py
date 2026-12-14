@@ -31,9 +31,9 @@ from horizons.ai.aiplayer.strategy.strategymanager import StrategyManager
 from horizons.ai.generic import GenericAI
 from horizons.component.selectablecomponent import SelectableComponent
 from horizons.component.stancecomponent import NoneStance
-from horizons.ext.enum import Enum
 from horizons.messaging import MineEmpty, NewDisaster, SettlementRangeChanged
 from horizons.scheduler import Scheduler
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
 from horizons.world.units.fightingship import FightingShip
@@ -93,7 +93,7 @@ if TYPE_CHECKING:
 class AIPlayer(GenericAI):
 	"""This is the AI that builds settlements."""
 
-	shipStates = Enum.get_extended(GenericAI.shipStates, "on_a_mission",)
+	shipStates = extend_enum(GenericAI.shipStates, "on_a_mission")
 
 	log = logging.getLogger("ai.aiplayer")
 	tick_interval: int = 32
@@ -227,7 +227,7 @@ class AIPlayer(GenericAI):
 
 		# save the ships
 		for ship, state in self.ships.items():
-			db("INSERT INTO ai_ship(rowid, owner, state) VALUES(?, ?, ?)", ship.worldid, self.worldid, state.index)
+			db("INSERT INTO ai_ship(rowid, owner, state) VALUES(?, ?, ?)", ship.worldid, self.worldid, state.value)
 
 		# save the land managers
 		for land_manager in self.islands.values():
@@ -273,7 +273,7 @@ class AIPlayer(GenericAI):
 
 		for ship_id, state_id in db("SELECT rowid, state FROM ai_ship WHERE owner = ?", self.worldid):
 			ship = WorldObject.get_object_by_id(ship_id)
-			self.ships[ship] = self.shipStates[state_id]
+			self.ships[ship] = self.shipStates(state_id)
 
 		# load unit manager
 		self.unit_manager = UnitManager.load(db, self)
