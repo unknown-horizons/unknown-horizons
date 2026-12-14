@@ -23,10 +23,10 @@ import random
 
 import horizons.globals
 from horizons.constants import TIER
-from horizons.ext.speaklater import make_lazy_string
 from horizons.gui.util import load_uh_widget
 from horizons.gui.windows import Window
 from horizons.i18n import gettext as T, gettext_lazy as LazyT
+from horizons.i18n.lazy import LazyString
 from horizons.messaging import LoadingProgress
 
 # list of quotes and gameplay tips that are displayed while loading a game
@@ -68,7 +68,7 @@ GAMEPLAY_TIPS = {
 		LazyT("Press 'ESC' to access Game Menu."),
 		LazyT("Use 'SHIFT' to place multiple buildings."),
 		#TODO: This tip should be removed when all tiers are playable!!
-		make_lazy_string(lambda: T("Currently only the first {tier} tiers are playable.").format(tier=TIER.CURRENT_MAX + 1)),
+		LazyString(lambda: T("Currently only the first {tier} tiers are playable.").format(tier=TIER.CURRENT_MAX + 1)),
 		LazyT("You can pause the game with 'P'."),
 		LazyT("You can drag roads by holding the left mouse button."),
 		LazyT("You can build multiple buildings by holding the 'SHIFT' key."),
