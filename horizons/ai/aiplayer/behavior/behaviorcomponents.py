@@ -21,6 +21,7 @@
 
 import logging
 from collections import defaultdict
+from enum import Enum
 
 from horizons.ai.aiplayer.behavior.diplomacysettings import DiplomacySettings
 from horizons.ai.aiplayer.behavior.movecallbacks import BehaviorMoveCallback
@@ -32,7 +33,6 @@ from horizons.ai.aiplayer.strategy.mission.surpriseattack import SurpriseAttack
 from horizons.command.diplomacy import AddEnemyPair
 from horizons.component.namedcomponent import NamedComponent
 from horizons.constants import BUILDINGS
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle
 from horizons.world.units.unitexeptions import MoveNotPossible
@@ -451,6 +451,13 @@ class BehaviorSmart(BehaviorComponent):
 # Behaviors calculate single value against each of the players (you can think of it as of respect, or "relationship_score" values towards other player)
 # Each AI values different traits in others. Based on that value AI can break diplomacy with an ally, declare a war, or
 # act the other way around: form an alliance
+class DiplomacyActions(Enum):
+	wait = 0
+	war = 1
+	peace = 2
+	neutral = 3
+
+
 class BehaviorDiplomatic(BehaviorComponent):
 	"""
 	Behaviors that handle diplomacy.
@@ -461,7 +468,7 @@ class BehaviorDiplomatic(BehaviorComponent):
 	upper_boundary = DiplomacySettings.upper_boundary
 
 	# possible actions behavior can take
-	actions = Enum('wait', 'war', 'peace', 'neutral')
+	actions = DiplomacyActions
 
 	def calculate_relationship_score(self, balance, weights):
 		"""
