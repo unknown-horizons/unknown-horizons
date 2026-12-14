@@ -33,7 +33,9 @@ from horizons.gui.util import load_uh_widget
 from horizons.gui.widgets.messagewidget import MessageWidget
 from horizons.gui.widgets.minimap import Minimap
 from horizons.gui.windows import WindowManager
+from horizons.i18n import gettext as T
 from horizons.messaging import ZoomChanged
+from horizons.util import mapmetadata
 from horizons.util.lastactiveplayersettlementmanager import LastActivePlayerSettlementManager
 from horizons.util.living import LivingObject, livingProperty
 from horizons.util.loaders.tilesetloader import TileSetLoader
@@ -51,6 +53,8 @@ class IngameGui(LivingObject):
 		self.which = None
 		self.cursor = None
 		self.coordinates_tooltip = None
+		self._settings = None
+		self._settings_tab = None
 		self.keylistener = IngameKeyListener(self.session)
 		# used by NavigationTool
 		LastActivePlayerSettlementManager.create_instance(self.session)
@@ -103,6 +107,7 @@ class IngameGui(LivingObject):
 		self.mainhud = None
 		self._settings_tab.hide()
 		self._settings_tab = None
+		self._settings = None
 
 		self.windows.close_all()
 		self.minimap = None
@@ -136,7 +141,8 @@ class IngameGui(LivingObject):
 
 	def setup(self):
 		"""Called after the world editor was initialized."""
-		self._settings_tab = TabWidget(self, tabs=[SettingsTab(self.session.world_editor, self)])
+		self._settings = SettingsTab(self.session.world_editor, self)
+		self._settings_tab = TabWidget(self, tabs=[self._settings])
 		self._settings_tab.show()
 
 	def minimap_to_front(self):
@@ -146,6 +152,10 @@ class IngameGui(LivingObject):
 
 	def show_save_map_dialog(self):
 		"""Shows a dialog where the user can set the name of the saved map."""
+		error = self.validate_map_metadata()
+		if error is not None:
+			self.windows.open_error_popup(T("Invalid map metadata"), error)
+			return False
 		window = SelectSavegameDialog('editor-save', self.windows)
 		savegamename = self.windows.open(window)
 		if savegamename is None:
@@ -153,6 +163,18 @@ class IngameGui(LivingObject):
 		success = self.session.save(savegamename)
 		if success:
 				self.message_widget.add('SAVED_GAME')
+
+	def get_map_metadata(self):
+		"""Returns the map metadata currently set in the editor GUI."""
+		if getattr(self, '_settings', None) is None:
+			return {}
+		return self._settings.get_map_metadata()
+
+	def validate_map_metadata(self):
+		"""Returns an error message for invalid metadata, or None."""
+		if getattr(self, '_settings', None) is None:
+			return None
+		return self._settings.validate_map_metadata()
 
 	def on_escape(self):
 		pass
@@ -241,6 +263,28 @@ class SettingsTab(TabInterface):
 			self._ingame_gui.mainhud.name + '/mouseEntered/cursor': self._cursor_inside,
 			self._ingame_gui.mainhud.name + '/mouseExited/cursor': self._cursor_outside,
 		})
+
+		# Map metadata (stored in the map file on save)
+		self._players_recommended = self.widget.findChild(name='players_recommended')
+		self._players_recommended.text = str(
+			world_editor.map_properties.get(mapmetadata.PLAYERS_RECOMMENDED, ''))
+		self._generate_trees = self.widget.findChild(name='generate_trees')
+		self._generate_trees.marked = mapmetadata.trees_enabled(world_editor.map_properties)
+
+	def get_map_metadata(self):
+		"""Returns the metadata edited in this tab as a dict."""
+		metadata = {mapmetadata.RANDOM_TREES: 1 if self._generate_trees.marked else 0}
+		players = self._players_recommended.text.strip()
+		if players and mapmetadata.normalize_players_recommended(players) is not None:
+			metadata[mapmetadata.PLAYERS_RECOMMENDED] = players
+		return metadata
+
+	def validate_map_metadata(self):
+		"""Returns an error message if the metadata is invalid, else None."""
+		players = self._players_recommended.text.strip()
+		if players and mapmetadata.normalize_players_recommended(players) is None:
+			return T("The recommended number of players must be a number or a range like 4-6.")
+		return None
 
 	def _set_cursor_tile(self, tile):
 		self._tile_selected = 1

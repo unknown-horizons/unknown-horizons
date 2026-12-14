@@ -25,4 +25,10 @@
 		<ImageButton position="80,40" name="water" />
 	</ABox>
 	<Label text="(right click to stop)" name="cursor_hint" position="25,255" />
+
+	<Label text="Map metadata:" name="headline_metadata" position="25,275" />
+	<Label text="Players:" name="players_recommended_lbl" position="25,295" />
+	<TextField name="players_recommended" position="85,292" fixed_size="140,20" />
+	<CheckBox name="generate_trees" position="25,320" fixed_size="15,15" />
+	<Label text="Generate trees" name="generate_trees_lbl" position="45,320" />
 </Container>

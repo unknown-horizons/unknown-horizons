@@ -22,6 +22,7 @@
 import hashlib
 import os
 import os.path
+import sqlite3
 import tempfile
 from collections import defaultdict, deque
 
@@ -101,6 +102,16 @@ class SavegameAccessor(DbReader):
 			raise MapFileNotFound("Map file " + str(self._map_path) + " not found!")
 
 		self('ATTACH ? AS map_file', self._map_path)
+
+		# Metadata stored in the map file itself (players_recommended, RandomTrees, ...).
+		# Savegames created before the properties table existed simply have none.
+		self.map_properties = {}
+		try:
+			for name, value in self("SELECT name, value FROM map_file.properties"):
+				self.map_properties[name] = value
+		except sqlite3.OperationalError:
+			pass
+
 		if is_random_map:
 			self.map_name = random_island_sequence
 		elif os.path.isabs(self._map_path):

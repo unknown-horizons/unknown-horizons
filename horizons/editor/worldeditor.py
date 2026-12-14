@@ -31,6 +31,7 @@ from horizons.editor.intermediatemap import IntermediateMap
 from horizons.entities import Entities
 from horizons.gui.widgets.minimap import Minimap
 from horizons.scheduler import Scheduler
+from horizons.util import mapmetadata
 from horizons.util.dbreader import DbReader
 from horizons.util.python.callback import Callback
 
@@ -47,6 +48,10 @@ class WorldEditor:
 		self.brush_size = EDITOR.DEFAULT_BRUSH_SIZE
 
 		self._tile_delete_set = set()
+
+		# Metadata stored in the map file (players_recommended, RandomTrees, ...).
+		# Existing keys are preserved on save, even ones the editor does not know.
+		self.map_properties = dict(self.session.map_properties)
 
 		self.log = logging.getLogger("gui")
 
@@ -90,7 +95,7 @@ class WorldEditor:
 			yield (n, coords_list)
 			n += 1
 
-	def save_map(self, path, prefix):
+	def save_map(self, path, prefix, metadata=None):
 		map_file = os.path.join(path, prefix + '.sqlite')
 		if os.path.exists(map_file):
 			os.unlink(map_file) # the process relies on having an empty file
@@ -99,6 +104,17 @@ class WorldEditor:
 		with open('content/map-template.sql') as map_template:
 			db.execute_script(map_template.read())
 
+		properties = dict(self.map_properties)
+		for name, value in (metadata or {}).items():
+			if name == mapmetadata.PLAYERS_RECOMMENDED:
+				normalized = mapmetadata.normalize_players_recommended(value)
+				if normalized is None:
+					self.log.warning("Ignoring invalid %s value: %r", name, value)
+					continue
+				properties[name] = normalized
+			elif value is not None:
+				properties[name] = value
+
 		save_successful = True
 		try:
 			db('BEGIN')
@@ -106,6 +122,8 @@ class WorldEditor:
 				for x, y in coords_list:
 					tile = self.world.full_map[(x, y)]
 					db('INSERT INTO ground VALUES(?, ?, ?, ?, ?, ?)', island_id, x, y, tile.id, tile.shape, tile.rotation)
+			for name, value in properties.items():
+				db('INSERT INTO properties VALUES(?, ?)', name, str(value))
 			db('COMMIT')
 		except sqlite3.Error as e:
 			self.log.debug(f'Error: {e.args[0]}')

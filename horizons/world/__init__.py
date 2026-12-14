@@ -40,6 +40,7 @@ from horizons.messaging import LoadingProgress
 from horizons.scheduler import Scheduler
 from horizons.util.buildingindexer import BuildingIndexer
 from horizons.util.color import Color
+from horizons.util.mapmetadata import apply_content_properties
 from horizons.util.savegameaccessor import SavegameAccessor
 from horizons.util.shapes import Circle, Point, Rect
 from horizons.util.worldobject import WorldObject
@@ -156,6 +157,10 @@ class World(BuildingOwner, WorldObject):
 		if 'disasters_enabled' not in self.properties:
 			# set on first init
 			self.properties['disasters_enabled'] = disasters_enabled
+
+		# Map-level metadata (RandomTrees and friends) is stored in the map file,
+		# not in the savegame's map_properties table.
+		apply_content_properties(self.properties, savegame_db.map_properties)
 
 		self._load_players(savegame_db, force_player_id)
 

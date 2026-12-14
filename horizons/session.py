@@ -128,6 +128,9 @@ class Session(LivingObject):
 
 		self._old_autosave_interval = None
 
+		# Metadata of the map file currently loaded (players_recommended, ...).
+		self.map_properties = {}
+
 	def start(self):
 		"""Actually starts the game."""
 		self.timer.activate()
@@ -240,6 +243,7 @@ class Session(LivingObject):
 
 		self.log.debug("Session: Loading from %s", options.game_identifier)
 		savegame_db = SavegameAccessor(options.game_identifier, options.is_map, options) # Initialize new dbreader
+		self.map_properties = dict(savegame_db.map_properties)
 		savegame_data = SavegameManager.get_metadata(savegame_db.db_path)
 		self.view.resize_layers(savegame_db)
 

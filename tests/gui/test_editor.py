@@ -187,3 +187,36 @@ def test_fast_drag_leaves_no_gaps(gui):
 
 	column = [imap._map[(x, y)] for y in range(y0, y1 + 1)]
 	assert column == [3] * len(column), column
+
+
+@editor_test
+def test_map_metadata_roundtrip(gui):
+	"""Metadata edited in the settings tab is written to the saved map."""
+	import sqlite3
+	import tempfile
+
+	gui.find('editor_settings/players_recommended').write('3')
+	gui.find('editor_settings/generate_trees').marked = False
+
+	metadata = gui.session.ingame_gui.get_map_metadata()
+	assert metadata['players_recommended'] == '3'
+	assert metadata['RandomTrees'] == 0
+
+	path = tempfile.mkdtemp()
+	assert gui.session.world_editor.save_map(path, 'metadata-test', metadata)
+
+	db = sqlite3.connect(os.path.join(path, 'metadata-test.sqlite'))
+	try:
+		properties = dict(db.execute('SELECT name, value FROM properties'))
+	finally:
+		db.close()
+	assert properties['players_recommended'] == '3'
+	assert properties['RandomTrees'] == '0'
+
+
+@editor_test
+def test_invalid_players_recommended_is_reported(gui):
+	gui.find('editor_settings/players_recommended').write('many')
+
+	assert gui.session.ingame_gui.validate_map_metadata() is not None
+	assert 'players_recommended' not in gui.session.ingame_gui.get_map_metadata()
