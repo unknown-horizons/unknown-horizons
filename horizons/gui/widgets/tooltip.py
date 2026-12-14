@@ -221,13 +221,16 @@ class _Tooltip:
 		self.label.text = tooltip
 		self.label.adaptLayout()
 
+		# Use the measured widths instead of the label's own layout size: on the
+		# first layout pass of a newly shown tooltip the label still reports
+		# its previous text size.
 		content_width = max(
-			self.label.position[0] + self.label.width,
+			self.label.position[0] + label_width,
 			self.iconbox.position[0] + self.iconbox.width,
 		) + self.label.position[0]
 
 		content_height = max(
-			self.label.position[1] + self.label.height,
+			self.label.position[1] + self.probe.height,
 			self.iconbox.position[1] + self.iconbox.height,
 		) + self.label.position[1]
 

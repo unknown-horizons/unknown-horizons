@@ -62,6 +62,35 @@ def test_language_section_is_fully_visible(gui):
 
 
 @gui_test(timeout=60)
+def test_tooltip_resizes_when_content_grows(gui):
+	gui.trigger('menu/settings_button')
+	gui.trigger('settings_window/game_settings_right')
+	status = gui.find('settings_window/language_translation_status')
+
+	# First hover with the short base-language tooltip.
+	_select(gui, 'System default')
+	status.cooldown = 0
+	status.show_tooltip()
+	base_size = (status.label.size, status.bg.size, status.bg.height_tiles)
+	status.hide_tooltip()
+
+	# Then switch to a language with the longer per-domain tooltip.
+	_select(gui, 'Deutsch')
+	status.cooldown = 0
+	status.show_tooltip()
+	first_size = (status.label.size, status.bg.size, status.bg.height_tiles)
+	status.hide_tooltip()
+
+	status.cooldown = 0
+	status.show_tooltip()
+	second_size = (status.label.size, status.bg.size, status.bg.height_tiles)
+
+	assert first_size != base_size, 'the longer tooltip did not grow at all'
+	assert first_size == second_size, f'first hover {first_size} != second hover {second_size}'
+	gui.trigger('settings_window/cancelButton')
+
+
+@gui_test(timeout=60)
 def test_language_status_always_shows_text_and_tooltip(gui):
 	gui.trigger('menu/settings_button')
 	gui.trigger('settings_window/game_settings_right')
