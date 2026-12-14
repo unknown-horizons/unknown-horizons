@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Unknown Horizons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2012-12-04 23:52+0200\n"
 "PO-Revision-Date: 2012-12-08 00:46+0000\n"
@@ -12,7 +13,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Translate Toolkit 1.9.1-pre\n"
-"X-POOTLE-MTIME: 1354927600.0\n"
 
 msgid "game"
 msgstr "παιχνίδι"
@@ -980,9 +980,6 @@ msgstr ""
 msgid "expenses"
 msgstr ""
 
-msgid "fallback"
-msgstr ""
-
 msgid "fixed"
 msgstr ""
 
@@ -993,9 +990,6 @@ msgid "game menu"
 msgstr ""
 
 msgid "get-together"
-msgstr ""
-
-msgid "going to location"
 msgstr ""
 
 msgid "honeycombs"
@@ -1023,15 +1017,6 @@ msgid "map size"
 msgstr ""
 
 msgid "maximum"
-msgstr ""
-
-msgid "meant"
-msgstr ""
-
-msgid "meant as"
-msgstr ""
-
-msgid "missing"
 msgstr ""
 
 msgid "network port"
@@ -1068,9 +1053,6 @@ msgid "related buildings"
 msgstr ""
 
 msgid "remove"
-msgstr ""
-
-msgid "renderer"
 msgstr ""
 
 msgid "run out"
@@ -1120,16 +1102,3 @@ msgstr ""
 
 msgid "written"
 msgstr ""
-
-
-
-
-
-
-
-
-
-
-
-
-

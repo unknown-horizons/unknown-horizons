@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Unknown Horizons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2012-12-04 23:52+0200\n"
 "PO-Revision-Date: 2013-04-12 02:46+0000\n"
@@ -11,8 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Pootle 2.5.0-rc1\n"
-"X-POOTLE-MTIME: 1365734761.0\n"
 
 msgid "game"
 msgstr "游戏"
@@ -980,9 +979,6 @@ msgstr "进入"
 msgid "expenses"
 msgstr "费用"
 
-msgid "fallback"
-msgstr "备用"
-
 msgid "fixed"
 msgstr "固定"
 
@@ -994,9 +990,6 @@ msgstr "游戏菜单"
 
 msgid "get-together"
 msgstr "聚会"
-
-msgid "going to location"
-msgstr "到达指定位置"
 
 msgid "honeycombs"
 msgstr "蜂窝"
@@ -1024,15 +1017,6 @@ msgstr "地图大小"
 
 msgid "maximum"
 msgstr "maximum 最大值"
-
-msgid "meant"
-msgstr "打算"
-
-msgid "meant as"
-msgstr "意味着"
-
-msgid "missing"
-msgstr "缺少"
 
 msgid "network port"
 msgstr "网络端口"
@@ -1069,9 +1053,6 @@ msgstr "相关建筑物"
 
 msgid "remove"
 msgstr "删除"
-
-msgid "renderer"
-msgstr "渲染器"
 
 msgid "run out"
 msgstr "耗尽"
@@ -1120,4 +1101,3 @@ msgstr "胜利"
 
 msgid "written"
 msgstr "已写入"
-

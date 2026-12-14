@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Unknown Horizons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2012-12-04 23:52+0200\n"
 "PO-Revision-Date: 2013-05-05 12:04+0000\n"
@@ -11,8 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Pootle 2.5.0-rc1\n"
-"X-POOTLE-MTIME: 1367755452.0\n"
 
 msgid "game"
 msgstr "gioco"
@@ -980,9 +979,6 @@ msgstr "inviato"
 msgid "expenses"
 msgstr "spese"
 
-msgid "fallback"
-msgstr "ripiego"
-
 msgid "fixed"
 msgstr "risolto"
 
@@ -994,9 +990,6 @@ msgstr "menù di gioco"
 
 msgid "get-together"
 msgstr "incontro"
-
-msgid "going to location"
-msgstr "andando alla destinazione"
 
 msgid "honeycombs"
 msgstr "cellette degli alveari"
@@ -1024,15 +1017,6 @@ msgstr "dimensione mappa"
 
 msgid "maximum"
 msgstr "massimo"
-
-msgid "meant"
-msgstr "inteso"
-
-msgid "meant as"
-msgstr "inteso come"
-
-msgid "missing"
-msgstr "mancante"
 
 msgid "network port"
 msgstr "porta di rete"
@@ -1069,9 +1053,6 @@ msgstr "costruzioni correlate"
 
 msgid "remove"
 msgstr "rimuovi"
-
-msgid "renderer"
-msgstr "renderer"
 
 msgid "run out"
 msgstr "finire"
@@ -1120,45 +1101,3 @@ msgstr "vinto"
 
 msgid "written"
 msgstr "scritto"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
