@@ -30,12 +30,6 @@ def test_iteration_order():
     assert [member.name for member in Colors] == ['red', 'blue', 'green']
 
 
-def test_ordering_by_index():
-    assert Colors.red < Colors.blue
-    assert Colors.green > Colors.red
-    assert Colors.blue <= Colors.blue
-
-
 def test_cross_enum_members_are_not_equal():
     Other = Enum('red', 'blue', 'green')
     assert Colors.red != Other.red

@@ -74,7 +74,7 @@ class Fisher(BuildingResourceHandler, BuildableSingleOnCoast, BasicBuilding):
 			if production.get_age() < PRODUCTION.STATISTICAL_WINDOW * 1.5:
 				return 1
 			state_history = production.get_state_history_times(True)
-			total += state_history[PRODUCTION.STATES.producing.index]
+			total += state_history[PRODUCTION.STATES.producing.value]
 		return total / float(len(productions))
 
 

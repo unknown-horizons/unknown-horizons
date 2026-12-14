@@ -288,7 +288,7 @@ class Producer(Component):
 		current_state = PRODUCTION.STATES.none
 		for production in self.get_productions():
 			state = production.get_animating_state()
-			if state is not None and current_state < state:
+			if state is not None and current_state.value < state.value:
 				current_state = state
 		return current_state
 

@@ -22,26 +22,6 @@ class _UHEnum(_StdlibEnum, metaclass=_UHEnumMeta):
 	def index(self):
 		return self.value
 
-	def __lt__(self, other):
-		if not isinstance(other, _UHEnum):
-			return NotImplemented
-		return self.value < other.value
-
-	def __le__(self, other):
-		if not isinstance(other, _UHEnum):
-			return NotImplemented
-		return self.value <= other.value
-
-	def __gt__(self, other):
-		if not isinstance(other, _UHEnum):
-			return NotImplemented
-		return self.value > other.value
-
-	def __ge__(self, other):
-		if not isinstance(other, _UHEnum):
-			return NotImplemented
-		return self.value >= other.value
-
 
 def Enum(*keys):
 	return _UHEnum('Enum', {key: position for position, key in enumerate(keys)})

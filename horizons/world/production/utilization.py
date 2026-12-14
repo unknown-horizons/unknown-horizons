@@ -33,7 +33,7 @@ class Utilization:
 			return 0 # catch the border case, else there'll be a div by 0
 		for production in productions:
 			state_history = production.get_state_history_times(False)
-			total += state_history[PRODUCTION.STATES.producing.index]
+			total += state_history[PRODUCTION.STATES.producing.value]
 		return total / len(productions)
 
 	def capacity_utilization_below(self, limit, instance):
