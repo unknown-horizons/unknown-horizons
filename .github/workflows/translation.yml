@@ -62,7 +62,7 @@ jobs:
       # The glossary template defines the terms; every language file must have
       # the same terms, and every term must still occur in a translation template.
       - name: "🛠️ Glossary consistency (gating)"
-        run: uv run --no-project --with polib python development/check_glossary.py --check
+        run: uv run --no-project --with polib python development/translation/check_glossary.py --check
 
       # Pure informational run of msgfmt to get additional information about the translation files.
       - name: "📋 Translation statistics (informational)"

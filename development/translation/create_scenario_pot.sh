@@ -4,7 +4,7 @@
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -14,7 +14,7 @@
 # Usage: sh create_scenario_pot.sh scenario_name
 #
 # If you are looking for a way to compile the tutorial translations:
-# The file development/translate_scenario.py does this. There is, however,
+# The file development/translation/translate_scenario.py does this. There is, however,
 # no need to call that script directly since it is integrated with Weblate.
 
 # ###################################################

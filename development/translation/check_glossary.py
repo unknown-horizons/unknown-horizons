@@ -29,9 +29,9 @@ one entry per term.
 
 Usage::
 
-    development/check_glossary.py            # report
-    development/check_glossary.py --check    # CI: exit 1 on problems
-    development/check_glossary.py --prune    # drop unused terms, refresh template
+    development/translation/check_glossary.py            # report
+    development/translation/check_glossary.py --check    # CI: exit 1 on problems
+    development/translation/check_glossary.py --prune    # drop unused terms, refresh template
 """
 
 import argparse

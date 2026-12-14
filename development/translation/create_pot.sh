@@ -21,13 +21,13 @@
 # "MP-Server" (`uh/uh-server/`).
 # Update strings extracted from xml, yaml and sql files.
 #
-# You may want to run  development/update_translations.py  afterwards to
+# You may want to run  development/translation/update_translations.py  afterwards to
 # update all translation files against those new templates.
 
 set -e
 
 # script assumes working dir to be our base directory
-cd "$(dirname "$0")"/..
+cd "$(dirname "$0")"/../..
 
 for tool in python3 itstool xgettext; do
   if ! command -v "$tool" >/dev/null 2>&1; then
@@ -38,7 +38,7 @@ done
 
 if ! python3 -c 'import sqlalchemy' >/dev/null 2>&1; then
   echo "create_pot.sh requires SQLAlchemy." >&2
-  echo "Run 'uv sync --group translation' or use 'uv run --group translation development/create_pot.sh'." >&2
+  echo "Run 'uv sync --group translation' or use 'uv run --group translation development/translation/create_pot.sh'." >&2
   exit 1
 fi
 
@@ -85,11 +85,11 @@ reset_if_empty()
 }
 
 # XML files
-python3 development/extract_strings_from_xml.py "$XML_PY_FILE"
+python3 development/translation/extract_strings_from_xml.py "$XML_PY_FILE"
 echo "   * Regenerated xml translation file at $XML_PY_FILE."
 find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -name "*.xml" -print0 | xargs -0 \
-  itstool -i development/its-rule-pychan.xml \
-          -i development/its-rule-uh.xml \
+  itstool -i development/translation/its-rule-pychan.xml \
+          -i development/translation/its-rule-uh.xml \
           -o "$RESULT_FILE"
 echo "   * Wrote xml translation template to $RESULT_FILE."
 
@@ -100,7 +100,7 @@ xgettext --language=Desktop --output="$RESULT_FILE" \
 echo "   * Updated desktop entry strings in $RESULT_FILE."
 
 # YAML files
-python3 development/extract_strings_from_objects.py "$YAML_PY_FILE"
+python3 development/translation/extract_strings_from_objects.py "$YAML_PY_FILE"
 echo "   * Regenerated yaml translation file at $YAML_PY_FILE."
 
 echo "=> Creating UH gettext pot template file at $RESULT_FILE."
@@ -122,7 +122,7 @@ echo "=> Creating UH gettext pot template file at $RESULT_FILE."
              --keyword=T
 
 # SQL files
-python3 development/extract_strings_from_sqlite.py > "$SQL_POT_FILE"
+python3 development/translation/extract_strings_from_sqlite.py > "$SQL_POT_FILE"
 echo "   * Regenerated sql translation file at $SQL_POT_FILE."
 # Merge with python+xml file RESULT_FILE, do not update header
 xgettext --output="$RESULT_FILE" \

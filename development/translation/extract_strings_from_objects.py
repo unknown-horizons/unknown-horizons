@@ -25,7 +25,7 @@
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -61,7 +61,7 @@ HEADER = '''\
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -70,7 +70,7 @@ HEADER = '''\
 #          You need to update it to see changes to strings in-game.
 #          DO NOT MANUALLY UPDATE THIS FILE (by editing strings).
 #          The script to generate .pot templates calls the following:
-# ./development/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
+# ./development/translation/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
 #
 # NOTE: In string-freeze mode (shortly before releases, usually
 #       announced in a meeting), updates to this file must not happen

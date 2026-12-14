@@ -24,15 +24,13 @@
 import glob
 import os
 
-if os.path.basename(os.getcwd()) != 'development':
-	print('Please run the script from the "development" directory!')
-	quit()
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-if not os.path.isdir('../po/uh/'):
+if not os.path.isdir(os.path.join(REPO_ROOT, 'po', 'uh')):
 	print('The translations directory does not exist! Quitting..')
 	quit()
 
-os.chdir('..')
+os.chdir(REPO_ROOT)
 files = glob.glob('po/uh/*.po')
 for x in files:
 	file = x.rpartition("\\")[2]
