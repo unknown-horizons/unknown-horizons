@@ -29,7 +29,7 @@ RUN apt-get update && \
                        libpng-dev \
                        libglew-dev \
                        python3-enet \
-                       intltool \
+                       gettext \
                        python3-pillow
 
 # Install Fifengine and Fifechan

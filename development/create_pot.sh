@@ -93,6 +93,12 @@ find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -nam
           -o "$RESULT_FILE"
 echo "   * Wrote xml translation template to $RESULT_FILE."
 
+# Desktop entry
+xgettext --language=Desktop --output="$RESULT_FILE" \
+         --join-existing --omit-header --no-wrap \
+         content/packages/unknown-horizons.desktop.in
+echo "   * Updated desktop entry strings in $RESULT_FILE."
+
 # YAML files
 python3 development/extract_strings_from_objects.py "$YAML_PY_FILE"
 echo "   * Regenerated yaml translation file at $YAML_PY_FILE."
