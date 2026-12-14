@@ -21,7 +21,7 @@
 
 from horizons.ai.aiplayer.strategy.mission import FleetMission
 from horizons.command.diplomacy import AddEnemyPair
-from horizons.ext.enum import Enum
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Circle, Point
 from horizons.util.worldobject import WorldObject
@@ -37,7 +37,7 @@ class SurpriseAttack(FleetMission):
 	4. Return home (point B).
 	"""
 
-	missionStates = Enum.get_extended(FleetMission.missionStates, 'sailing_to_target', 'in_combat', 'breaking_diplomacy', 'going_back')
+	missionStates = extend_enum(FleetMission.missionStates, 'sailing_to_target', 'in_combat', 'breaking_diplomacy', 'going_back')
 
 	def __init__(self, success_callback, failure_callback, ships, target_point, return_point, enemy_player):
 		super().__init__(success_callback, failure_callback, ships)

@@ -20,7 +20,7 @@
 # ###################################################
 
 from horizons.ai.aiplayer.strategy.mission import FleetMission
-from horizons.ext.enum import Enum
+from horizons.util.enum import extend_enum
 from horizons.util.python.callback import Callback
 from horizons.util.shapes import Point
 from horizons.world.units.unitexeptions import MoveNotPossible
@@ -34,7 +34,7 @@ class PirateRoutine(FleetMission):
 	3. Go back home
 	"""
 
-	missionStates = Enum.get_extended(FleetMission.missionStates, 'sailing_to_target', 'chasing_ship', 'going_home')
+	missionStates = extend_enum(FleetMission.missionStates, 'sailing_to_target', 'chasing_ship', 'going_home')
 
 	# range at which the ship is considered "caught"
 	caught_range = 5

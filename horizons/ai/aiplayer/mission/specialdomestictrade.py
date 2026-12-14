@@ -19,12 +19,19 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 from horizons.ai.aiplayer.mission import ShipMission
 from horizons.component.namedcomponent import NamedComponent
 from horizons.component.storagecomponent import StorageComponent
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
+
+
+class SpecialDomesticTradeMissionStates(Enum):
+	created = 0
+	moving_to_source_settlement = 1
+	moving_to_destination_settlement = 2
 
 
 class SpecialDomesticTrade(ShipMission):
@@ -34,7 +41,7 @@ class SpecialDomesticTrade(ShipMission):
 	destination settlement.
 	"""
 
-	missionStates = Enum('created', 'moving_to_source_settlement', 'moving_to_destination_settlement')
+	missionStates = SpecialDomesticTradeMissionStates
 
 	def __init__(self, source_settlement_manager, destination_settlement_manager, ship, success_callback, failure_callback):
 		super().__init__(success_callback, failure_callback, ship)
@@ -45,7 +52,7 @@ class SpecialDomesticTrade(ShipMission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_mission_special_domestic_trade(rowid, source_settlement_manager, destination_settlement_manager, ship, state) VALUES(?, ?, ?, ?, ?)",
-			self.worldid, self.source_settlement_manager.worldid, self.destination_settlement_manager.worldid, self.ship.worldid, self.state.index)
+			self.worldid, self.source_settlement_manager.worldid, self.destination_settlement_manager.worldid, self.ship.worldid, self.state.value)
 
 	@classmethod
 	def load(cls, db, worldid, success_callback, failure_callback):
@@ -57,7 +64,7 @@ class SpecialDomesticTrade(ShipMission):
 		db_result = db("SELECT source_settlement_manager, destination_settlement_manager, ship, state FROM ai_mission_special_domestic_trade WHERE rowid = ?", worldid)[0]
 		self.source_settlement_manager = WorldObject.get_object_by_id(db_result[0])
 		self.destination_settlement_manager = WorldObject.get_object_by_id(db_result[1])
-		self.state = self.missionStates[db_result[3]]
+		self.state = self.missionStates(db_result[3])
 		super().load(db, worldid, success_callback, failure_callback, WorldObject.get_object_by_id(db_result[2]))
 
 		if self.state is self.missionStates.moving_to_source_settlement:

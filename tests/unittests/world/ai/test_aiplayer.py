@@ -353,3 +353,9 @@ def test_extended_ship_state_values_preserved():
     assert Trader.shipStates.moving_to_warehouse.value == 2
     assert Pirate.shipStates.on_a_mission.value == 2
     assert AIPlayer.shipStates.on_a_mission.value == 2
+
+
+def test_pirate_routine_last_state_index_is_stable():
+    from horizons.ai.aiplayer.strategy.mission.pirateroutine import PirateRoutine
+    assert PirateRoutine.missionStates.going_home.value == 4
+    assert PirateRoutine.missionStates(4) is PirateRoutine.missionStates.going_home

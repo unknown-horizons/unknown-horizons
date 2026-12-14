@@ -20,16 +20,21 @@
 # ###################################################
 
 import logging
+from enum import Enum
 
 from horizons.ai.aiplayer.mission import Mission
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
 
 
+class FleetMissionStates(Enum):
+	created = 0
+	fleeing_home = 1
+
+
 class FleetMission(Mission):
 
-	missionStates = Enum('created', 'fleeing_home')
+	missionStates = FleetMissionStates
 
 	# db_table name has to be overwritten by the concrete mission
 
@@ -69,7 +74,7 @@ class FleetMission(Mission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_fleet_mission (rowid, owner_id, fleet_id, state_id, combat_phase) VALUES(?, ?, ?, ?, ?)", self.worldid,
-			self.owner.worldid, self.fleet.worldid, self.state.index, self.combat_phase)
+			self.owner.worldid, self.fleet.worldid, self.state.value, self.combat_phase)
 
 	@classmethod
 	def load(cls, worldid, owner, db, success_callback, failure_callback):
@@ -85,7 +90,7 @@ class FleetMission(Mission):
 		fleet_id, state_id, combat_phase = db("SELECT fleet_id, state_id, combat_phase FROM ai_fleet_mission WHERE rowid = ?", worldid)[0]
 
 		self.fleet = WorldObject.get_object_by_id(fleet_id)
-		self.state = self.missionStates[state_id]
+		self.state = self.missionStates(state_id)
 		self.combat_phase = bool(combat_phase)
 
 	def _initialize_mission(self):

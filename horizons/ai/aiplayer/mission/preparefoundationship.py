@@ -19,12 +19,18 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+from enum import Enum
+
 from horizons.ai.aiplayer.mission import ShipMission
 from horizons.component.storagecomponent import StorageComponent
 from horizons.constants import RES
-from horizons.ext.enum import Enum
 from horizons.util.python.callback import Callback
 from horizons.util.worldobject import WorldObject
+
+
+class PrepareFoundationShipMissionStates(Enum):
+	created = 0
+	moving = 1
 
 
 class PrepareFoundationShip(ShipMission):
@@ -33,7 +39,7 @@ class PrepareFoundationShip(ShipMission):
 	it with the resources required to start another settlement.
 	"""
 
-	missionStates = Enum('created', 'moving')
+	missionStates = PrepareFoundationShipMissionStates
 
 	def __init__(self, settlement_manager, ship, feeder_island, success_callback, failure_callback):
 		super().__init__(success_callback, failure_callback, ship)
@@ -45,7 +51,7 @@ class PrepareFoundationShip(ShipMission):
 	def save(self, db):
 		super().save(db)
 		db("INSERT INTO ai_mission_prepare_foundation_ship(rowid, settlement_manager, ship, feeder_island, state) VALUES(?, ?, ?, ?, ?)",
-			self.worldid, self.settlement_manager.worldid, self.ship.worldid, self.feeder_island, self.state.index)
+			self.worldid, self.settlement_manager.worldid, self.ship.worldid, self.feeder_island, self.state.value)
 
 	@classmethod
 	def load(cls, db, worldid, success_callback, failure_callback):
@@ -58,7 +64,7 @@ class PrepareFoundationShip(ShipMission):
 		self.settlement_manager = WorldObject.get_object_by_id(db_result[0])
 		self.warehouse = self.settlement_manager.settlement.warehouse
 		self.feeder_island = db_result[2]
-		self.state = self.missionStates[db_result[3]]
+		self.state = self.missionStates(db_result[3])
 		super().load(db, worldid, success_callback, failure_callback,
 			WorldObject.get_object_by_id(db_result[1]))
 

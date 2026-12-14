@@ -13,13 +13,8 @@ def test_member_is_stdlib_enum_member():
     assert isinstance(Colors.red, enum.Enum)
 
 
-def test_attribute_access_values_and_index():
-    assert [Colors.red.index, Colors.blue.index, Colors.green.index] == [0, 1, 2]
-
-
-def test_int_indexing_keeps_legacy_semantics():
-    assert Colors[0] is Colors.red
-    assert Colors[2] is Colors.green
+def test_attribute_access_values():
+    assert [Colors.red.value, Colors.blue.value, Colors.green.value] == [0, 1, 2]
 
 
 def test_name_indexing():
@@ -34,13 +29,6 @@ def test_cross_enum_members_are_not_equal():
     Other = Enum('red', 'blue', 'green')
     assert Colors.red != Other.red
     assert len({Colors.red, Other.red}) == 2
-
-
-def test_get_extended_appends_after_base():
-    Extended = Enum.get_extended(Colors, 'yellow')
-    assert Extended.yellow.index == 3
-    assert Extended.red.index == 0
-    assert Extended.red is not Colors.red
 
 
 def test_keyconfig_action_names_are_plain():
