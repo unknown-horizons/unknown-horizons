@@ -180,7 +180,10 @@
 						<Label text="Language" position_technique="center:center" name="headline_language" font="headline" />
 						<hr />
 
-						<ScrollArea min_size="165,206">
+						<!-- 272px wide, not 276: the ScrollArea's clip area is 4px
+						     narrower than its layout width, which cuts off the right
+						     edge of the 12px scrollbar (verified in a frame capture). -->
+						<ScrollArea min_size="165,206" max_size="272,206">
 							<ListBox name="uni_language" is_focusable="0" />
 						</ScrollArea>
 

@@ -42,7 +42,7 @@ from contextlib import contextmanager
 import horizons.globals
 from horizons.constants import FONTDEFS, LANGUAGENAMES
 from horizons.i18n.lazy import LazyString
-from horizons.i18n.stats import get_overall
+from horizons.i18n.stats import get_domain_percentages, get_overall
 from horizons.messaging import LanguageChanged
 
 log = logging.getLogger("i18n")
@@ -190,3 +190,24 @@ def get_language_translation_stats(language_code: str) -> int | None:
 			return get_overall(data, language_code)
 	except FileNotFoundError:
 		return None
+
+
+def get_language_translation_breakdown(language_code: str) -> dict[str, float] | None:
+	"""
+	Return overall and per-domain translation percentages for given language.
+	"""
+	if language_code not in LANGCACHE:
+		raise Exception(f'Unknown language "{language_code}"')
+
+	try:
+		with open(os.path.join('content', 'lang', 'stats.json')) as f:
+			data = json.load(f)
+	except FileNotFoundError:
+		return None
+
+	breakdown: dict[str, float] = {}
+	overall = get_overall(data, language_code)
+	if overall is not None:
+		breakdown['overall'] = overall
+	breakdown.update(get_domain_percentages(data, language_code))
+	return breakdown

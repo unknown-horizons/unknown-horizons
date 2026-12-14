@@ -42,3 +42,14 @@ def get_overall(stats, language):
 	if value is None:
 		return None
 	return int(round(value))
+
+
+def get_domain_percentages(stats, language):
+	"""Return ``{domain: percent}`` for a language from a stats document."""
+	result = {}
+	for domain, languages in (stats.get('domains') or {}).items():
+		try:
+			result[domain] = languages[language]['percent']
+		except (KeyError, TypeError):
+			continue
+	return result

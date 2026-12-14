@@ -126,6 +126,33 @@ def test_get_overall_returns_rounded_percentage_and_none_for_unknown_language():
 	assert runtime_stats.get_overall(stats, 'xx') is None
 
 
+def test_get_domain_percentages_returns_every_present_domain():
+	stats = {'domains': {
+		'uh': {'de': {'percent': 86.5}},
+		'voices': {'de': {'percent': 100.0}},
+		'scenarios': {'fr': {'percent': 10.0}},
+	}}
+
+	assert runtime_stats.get_domain_percentages(stats, 'de') == {'uh': 86.5, 'voices': 100.0}
+	assert runtime_stats.get_domain_percentages(stats, 'xx') == {}
+
+
+def test_language_translation_breakdown_reads_domains_from_stats_json(tmp_path, monkeypatch):
+	lang_dir = tmp_path / 'content' / 'lang'
+	lang_dir.mkdir(parents=True)
+	(lang_dir / 'stats.json').write_text(json.dumps({
+		'schema': 2,
+		'domains': {'uh': {'de': {'percent': 86.5}}, 'voices': {'de': {'percent': 100.0}}},
+		'combined': {'overall': {'de': 81.2}},
+	}))
+	monkeypatch.chdir(tmp_path)
+	monkeypatch.setattr(horizons.i18n, 'LANGCACHE', {'de': 'irrelevant'})
+
+	assert horizons.i18n.get_language_translation_breakdown('de') == {
+		'overall': 81, 'uh': 86.5, 'voices': 100.0,
+	}
+
+
 def test_language_translation_stats_reads_overall_from_stats_json(tmp_path, monkeypatch):
 	lang_dir = tmp_path / 'content' / 'lang'
 	lang_dir.mkdir(parents=True)
