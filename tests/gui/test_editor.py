@@ -232,3 +232,42 @@ def test_save_dialog_rejects_invalid_players(gui):
 	assert dialog.validate_map_metadata() is not None
 	assert dialog.get_map_metadata() == {}
 	dialog._gui.hide()
+
+
+@editor_test
+def test_replaced_tile_instance_is_deleted_immediately(gui):
+	"""Replacing ground must not leave the old instance visible for a tick."""
+	gui.trigger('editor_settings/default_land')
+	gui.cursor_click(30, 30, 'left')
+	old_tile = gui.session.world.full_map[(30, 30)]
+
+	gui.trigger('editor_settings/water')
+	gui.cursor_click(30, 30, 'left')
+
+	assert old_tile._instance is None
+	new_tile = gui.session.world.full_map[(30, 30)]
+	assert new_tile is not old_tile
+	assert new_tile._instance is not None
+
+
+@editor_test
+def test_brush_operation_refreshes_camera_once(gui):
+	"""A whole brush operation is applied as one batch."""
+	gui.trigger('editor_settings/default_land')
+	gui.trigger('editor_settings/size_3')
+
+	cam = gui.session.view.cam
+	calls = []
+	original_refresh = cam.refresh
+
+	def counting_refresh():
+		calls.append(1)
+		original_refresh()
+
+	cam.refresh = counting_refresh
+	try:
+		gui.cursor_click(30, 30, 'left')
+	finally:
+		cam.refresh = original_refresh
+
+	assert len(calls) == 1

@@ -38,9 +38,11 @@ class FakeTile:
 class FakeWorldEditor:
 	def __init__(self):
 		self.placed = {}
+		self.batches = []
 
-	def set_tile(self, coords, tile_details):
-		self.placed[coords] = tile_details
+	def apply_tile_changes(self, changes):
+		self.batches.append(dict(changes))
+		self.placed.update(changes)
 
 
 class FakeSession:
@@ -124,6 +126,22 @@ def test_single_cell_creates_ramp():
 	assert imap._map[(12, 10)] == 1
 	assert imap._map[(13, 10)] == 0
 	assert_consistent(imap)
+
+
+def test_changes_are_applied_as_one_batch():
+	world, imap = make_map()
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.DEFAULT_LAND)
+
+	assert len(world.session.world_editor.batches) == 1
+	assert world.session.world_editor.batches[0]
+
+
+def test_unchanged_stroke_does_not_apply_another_batch():
+	world, imap = make_map()
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+
+	assert len(world.session.world_editor.batches) == 1
 
 
 def test_water_over_land():

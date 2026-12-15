@@ -187,14 +187,20 @@ class IntermediateMap:
 			for bx in (x - 1, x):
 				for by in (y - 1, y):
 					to_render.add((bx, by))
+		changes = {}
 		for coords in sorted(to_render):
-			self._update_tile(*coords)
+			change = self._update_tile(*coords)
+			if change is not None:
+				changes[change[0]] = change[1]
+		if changes:
+			self.session.world_editor.apply_tile_changes(changes)
 
 	def _update_tile(self, x, y):
+		"""Returns (coords, tile details) for the tile at x/y, or None if it is not drawn."""
 		if (x, y) not in self._map:
-			return
+			return None
 		if (x + 1, y + 1) not in self._map:
-			return
+			return None
 
 		data = []
 		for dy in range(2):
@@ -213,7 +219,7 @@ class IntermediateMap:
 				SAND: GROUND.SAND,
 				GRASS: GROUND.DEFAULT_LAND,
 			}[minimum]
-			self.session.world_editor.set_tile(coords, ground_class)
+			return coords, ground_class
 		else:
 			if max(data) != 1 or tuple(data) not in {
 					(0, 1, 0, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1),
@@ -235,7 +241,7 @@ class IntermediateMap:
 				(1, 0, 0, 0): (tile_type, 'curve_out', 225),
 				(0, 0, 1, 0): (tile_type, 'curve_out', 315),
 			}[tuple(data)]
-			self.session.world_editor.set_tile(coords, tile_def)
+			return coords, tile_def
 
 	def __str__(self):
 		res = ''

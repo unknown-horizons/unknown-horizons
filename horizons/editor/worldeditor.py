@@ -30,10 +30,8 @@ from horizons.constants import EDITOR
 from horizons.editor.intermediatemap import IntermediateMap
 from horizons.entities import Entities
 from horizons.gui.widgets.minimap import Minimap
-from horizons.scheduler import Scheduler
 from horizons.util import mapmetadata
 from horizons.util.dbreader import DbReader
-from horizons.util.python.callback import Callback
 
 
 class WorldEditor:
@@ -46,8 +44,6 @@ class WorldEditor:
 		self._center_view()
 
 		self.brush_size = EDITOR.DEFAULT_BRUSH_SIZE
-
-		self._tile_delete_set = set()
 
 		# Metadata stored in the map file (players_recommended, RandomTrees, ...).
 		# Existing keys are preserved on save, even ones the editor does not know.
@@ -135,31 +131,47 @@ class WorldEditor:
 		return save_successful
 
 	def _delete_tile_instance(self, old_tile):
-		self._tile_delete_set.remove(old_tile)
 		instance = old_tile._instance
-		layer = instance.getLocation().getLayer()
-		layer.deleteInstance(instance)
-		old_tile._instance = None
+		if instance is not None:
+			layer = instance.getLocation().getLayer()
+			layer.deleteInstance(instance)
+			old_tile._instance = None
 
-	def set_tile(self, coords, tile_details):
-		if coords not in self.world.full_map:
+	def apply_tile_changes(self, changes):
+		"""Apply a whole brush operation at once.
+
+		Old instances are deleted immediately (the one-tick delay used to make
+		replaced ground sparkle) and the camera is refreshed once per batch.
+		"""
+		if not changes:
 			return
 
-		old_tile = self.world.full_map[coords]
-		if old_tile and old_tile.id != -1 and old_tile._instance and old_tile not in self._tile_delete_set:
-			if (old_tile.id, old_tile.shape, old_tile.rotation) == tile_details:
-				return
-			self._tile_delete_set.add(old_tile)
-			Scheduler().add_new_object(Callback(self._delete_tile_instance, old_tile), self, run_in=0)
+		changed_coords = []
+		for coords, tile_details in changes.items():
+			if coords not in self.world.full_map:
+				continue
 
-		(ground_id, shape, rotation) = tile_details
-		if ground_id != 0:
-			ground = Entities.grounds[f'{ground_id:d}-{shape}'](self.session, *coords)
-			ground.act(rotation)
-			self.world.full_map[coords] = ground
-		else:
-			self.world.full_map[coords] = self.world.fake_tile_map[coords]
-		Minimap.update(coords)
+			old_tile = self.world.full_map[coords]
+			if old_tile and old_tile.id != -1 and old_tile._instance:
+				if (old_tile.id, old_tile.shape, old_tile.rotation) == tile_details:
+					continue
+				self._delete_tile_instance(old_tile)
 
-		# update cam, that's necessary because of the static layer WATER
-		self.session.view.cam.refresh()
+			(ground_id, shape, rotation) = tile_details
+			if ground_id != 0:
+				ground = Entities.grounds[f'{ground_id:d}-{shape}'](self.session, *coords)
+				ground.act(rotation)
+				self.world.full_map[coords] = ground
+			else:
+				self.world.full_map[coords] = self.world.fake_tile_map[coords]
+			changed_coords.append(coords)
+
+		for coords in changed_coords:
+			Minimap.update(coords)
+
+		if changed_coords:
+			# update cam, that's necessary because of the static layer WATER
+			self.session.view.cam.refresh()
+
+	def set_tile(self, coords, tile_details):
+		self.apply_tile_changes({coords: tile_details})
