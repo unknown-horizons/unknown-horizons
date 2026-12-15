@@ -44,6 +44,9 @@ class FakeWorldEditor:
 		self.batches.append(dict(changes))
 		self.placed.update(changes)
 
+	def repair_instances(self, coords_set):
+		pass
+
 
 class FakeSession:
 	def __init__(self):

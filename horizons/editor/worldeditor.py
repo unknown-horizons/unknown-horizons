@@ -27,7 +27,7 @@ from collections import deque
 
 from horizons.command.building import Build, Tear
 from horizons.command.unit import RemoveUnit
-from horizons.constants import BUILDINGS, EDITOR, NATURE_BUILDINGS
+from horizons.constants import BUILDINGS, EDITOR, LAYERS, NATURE_BUILDINGS
 from horizons.editor.intermediatemap import IntermediateMap
 from horizons.entities import Entities
 from horizons.gui.widgets.minimap import Minimap
@@ -187,6 +187,40 @@ class WorldEditor:
 		Tear(tile.object)(issuer=None)
 		self.resources_dirty = True
 		return True
+
+	def repair_instances(self, coords_set):
+		"""Reconcile the GROUND layer with full_map for the given coordinates.
+
+		Removes stale/duplicate instances left by an earlier batch and recreates
+		an instance when the tile has none. Cheap enough to run once per stroke.
+		"""
+		layer = self.session.view.layers[LAYERS.GROUND]
+		instances_by_pos = {}
+		for instance in layer.getInstances():
+			position = instance.getLocation().getLayerCoordinates()
+			instances_by_pos.setdefault((position.x, position.y), []).append(instance)
+
+		for coords in coords_set:
+			tile = self.world.full_map.get(coords)
+			if tile is None:
+				continue
+
+			expected = getattr(tile, '_instance', None)
+			instances = instances_by_pos.get(coords, [])
+
+			if expected is None:
+				for instance in instances:
+					layer.deleteInstance(instance)
+				continue
+
+			keep = None
+			for instance in instances:
+				if instance.this == expected.this:
+					keep = instance
+				else:
+					layer.deleteInstance(instance)
+			if keep is None:
+				tile.recreate_instance()
 
 	def _iter_resource_buildings(self):
 		"""Yield (type, x, y, rotation) for every nature building in the world."""

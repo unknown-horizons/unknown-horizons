@@ -606,3 +606,48 @@ def test_ring_on_water_with_small_brush(gui):
 	water = [(x, y) for x in range(-20, 21) for y in range(-20, 21)
 	         if x * x + y * y <= 20 * 20 and world.full_map[(x, y)].id in (0, 1, 2, 5)]
 	assert not water, (len(water), water[:10])
+
+	# every ground instance must be unique per coordinate
+	from horizons.constants import LAYERS
+	seen = set()
+	duplicates = []
+	for instance in gui.session.view.layers[LAYERS.GROUND].getInstances():
+		position = instance.getLocation().getLayerCoordinates()
+		key = (position.x, position.y)
+		if key in seen:
+			duplicates.append(key)
+		seen.add(key)
+	assert not duplicates, duplicates[:10]
+
+	# and every ground in the map must have exactly one instance on the layer
+	missing = [coords for coords, tile in world.full_map.items()
+	           if getattr(tile, '_instance', None) is not None and coords not in seen]
+	assert not missing, missing[:10]
+	extra = [coords for coords in seen
+	         if coords not in world.full_map or world.full_map[coords]._instance is None]
+	assert not extra, extra[:10]
+
+
+@editor_test
+def test_repair_removes_duplicate_ground_instances(gui):
+	"""Stroke-end repair keeps exactly one instance per ground coordinate."""
+	from horizons.constants import LAYERS
+
+	gui.trigger('editor_settings/default_land')
+	gui.cursor_click(30, 30, 'left')
+
+	world = gui.session.world
+	tile = world.full_map[(30, 30)]
+	layer = gui.session.view.layers[LAYERS.GROUND]
+
+	# plant a stale duplicate, as an older batch could leave behind
+	extra = layer.createInstance(tile._fife_objects[tile._tile_set_id],
+	                             fife.ExactModelCoordinate(30, 30, 0), "")
+	fife.InstanceVisual.create(extra)
+
+	gui.session.world_editor.repair_instances({(30, 30)})
+
+	instances = [i for i in layer.getInstances()
+	             if (i.getLocation().getLayerCoordinates().x,
+	                 i.getLocation().getLayerCoordinates().y) == (30, 30)]
+	assert len(instances) == 1
