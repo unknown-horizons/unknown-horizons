@@ -65,18 +65,6 @@ class SurfaceTile:
 	def act(self, rotation):
 		self._instance.setRotation(rotation)
 
-	def recreate_instance(self):
-		"""Recreate the FIFE instance of this tile (used by the editor repair pass)."""
-		rotation = self.rotation if self._instance is not None else 45
-		if self._instance is not None:
-			layer = self._instance.getLocation().getLayer()
-			layer.deleteInstance(self._instance)
-		layer = self.session.view.layers[self.layer]
-		self._instance = layer.createInstance(self._fife_objects[self._tile_set_id],
-		                                      fife.ExactModelCoordinate(self.x, self.y, 0), "")
-		fife.InstanceVisual.create(self._instance)
-		self._instance.setRotation(rotation)
-
 	@property
 	def rotation(self):
 		# workaround for FIFE's inconsistent rotation rounding

@@ -213,11 +213,6 @@ class IntermediateMap:
 			changed |= self._resolve_saddles(changed, 3)
 			self._render_corners(changed)
 
-		tiles = set()
-		for (x, y) in touched:
-			tiles.update(((x - 1, y - 1), (x, y - 1), (x - 1, y), (x, y)))
-		self.session.world_editor.repair_instances(tiles)
-
 	def _compute_outside(self):
 		"""Returns the low corners reachable from the canvas border.
 
