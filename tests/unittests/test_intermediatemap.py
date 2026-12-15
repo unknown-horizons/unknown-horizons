@@ -273,3 +273,17 @@ def test_grass_fill_inside_sand_ring():
 				assert imap._map[(25 + dx, 25 + dy)] >= 2, (
 					(dx, dy), imap._map[(25 + dx, 25 + dy)])
 	assert imap._map[(25, 25)] == 3
+
+
+def test_large_enclosed_area_is_filled():
+	import math
+
+	world, imap = make_map(200, 200)
+	imap.begin_stroke()
+	for angle in range(0, 360, 5):
+		x = int(round(100 + 60 * math.cos(math.radians(angle))))
+		y = int(round(100 + 60 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 2), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	assert imap._map[(100, 100)] == 3

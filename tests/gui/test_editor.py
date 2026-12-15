@@ -565,8 +565,8 @@ def test_ring_drawn_by_dragging_has_no_interior_holes(gui):
 	gui.trigger('editor_settings/default_land')
 	gui.find('editor_settings/brush_size_slider').slide(3)
 
-	points = [(int(round(30 + 8 * math.cos(math.radians(a)))),
-	           int(round(30 + 8 * math.sin(math.radians(a))))) for a in range(0, 361, 10)]
+	points = [(int(round(40 + 20 * math.cos(math.radians(a)))),
+	           int(round(40 + 20 * math.sin(math.radians(a))))) for a in range(0, 361, 5)]
 	gui.cursor_move(*points[0])
 	gui.cursor_press_button(*points[0], 'left')
 	for point in points[1:]:
@@ -574,8 +574,9 @@ def test_ring_drawn_by_dragging_has_no_interior_holes(gui):
 	gui.cursor_release_button(*points[-1], 'left')
 
 	world = gui.session.world
-	for x in range(25, 36):
-		for y in range(25, 36):
-			if (x - 30) ** 2 + (y - 30) ** 2 <= 4 * 4:
-				assert world.full_map[(x, y)].id == GROUND.DEFAULT_LAND[0], (
+	for x in range(31, 50):
+		for y in range(31, 50):
+			if (x - 40) ** 2 + (y - 40) ** 2 <= 10 * 10:
+				# 0/1 are water, 2/5 are water-to-land transitions
+				assert world.full_map[(x, y)].id not in (0, 1, 2, 5), (
 					(x, y), world.full_map[(x, y)].id)

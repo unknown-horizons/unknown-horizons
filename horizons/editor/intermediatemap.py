@@ -20,6 +20,7 @@
 # ###################################################
 
 from collections import deque
+import logging
 
 from horizons.constants import GROUND
 
@@ -27,6 +28,8 @@ DEEP_WATER = 0
 SHALLOW_WATER = 1
 SAND = 2
 GRASS = 3
+
+log = logging.getLogger('editor.intermediatemap')
 
 
 class IntermediateMap:
@@ -161,7 +164,7 @@ class IntermediateMap:
 		return modified_all
 
 	#: A water region larger than this is treated as open water, not a hole.
-	MAX_HOLE_SIZE = 4000
+	MAX_HOLE_SIZE = 100000
 	#: How far around a stroke to look for enclosed water.
 	HOLE_SEARCH_MARGIN = 4
 
@@ -274,7 +277,11 @@ class IntermediateMap:
 					queue.extend(((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)))
 
 				visited |= region
-				if too_big or not region:
+				if too_big:
+					log.warning("Not filling an enclosed water area larger than %d corners",
+					            self.MAX_HOLE_SIZE)
+					continue
+				if not region:
 					continue
 				for corner in region:
 					self._map[corner] = 3
