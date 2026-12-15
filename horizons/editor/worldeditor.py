@@ -33,7 +33,7 @@ from horizons.entities import Entities
 from horizons.gui.widgets.minimap import Minimap
 from horizons.util import mapmetadata
 from horizons.util.dbreader import DbReader
-from horizons.util.shapes import Point
+from horizons.util.shapes import Point, Rect
 
 
 class WorldEditor:
@@ -69,6 +69,28 @@ class WorldEditor:
 		min_y = min(list(zip(*self.world.full_map.keys(), strict=True))[1])
 		max_y = max(list(zip(*self.world.full_map.keys(), strict=True))[1])
 		self.session.view.center((min_x + max_x) // 2, (min_y + max_y) // 2)
+
+	def resize_map(self, min_x, min_y, max_x, max_y):
+		"""Grow the editable canvas. Returns False if the request is invalid."""
+		width = max_x - min_x + 1
+		height = max_y - min_y + 1
+		if width > EDITOR.MAX_MAP_SIZE or height > EDITOR.MAX_MAP_SIZE:
+			return False
+		if (min_x > self.world.min_x or min_y > self.world.min_y or
+		    max_x < self.world.max_x or max_y < self.world.max_y):
+			return False
+
+		self.world.add_fake_ground_area(min_x, min_y, max_x, max_y)
+		# resize uses the old world bounds to offset the existing heights
+		self.intermediate_map.resize(min_x, min_y, max_x, max_y)
+		self.world.min_x, self.world.min_y = min_x, min_y
+		self.world.max_x, self.world.max_y = max_x, max_y
+		self.world.map_dimensions = Rect.init_from_borders(min_x, min_y, max_x, max_y)
+
+		self.session.view.set_layer_size(min_x, min_y, max_x, max_y)
+		self.session.view.cam.refresh()
+		Minimap.update(None)
+		return True
 
 	def _iter_islands(self):
 		ground = {}

@@ -507,6 +507,7 @@ class EDITOR:
 	MIN_BRUSH_SIZE = 1
 	MAX_BRUSH_SIZE = 10
 	DEFAULT_BRUSH_SIZE = 1
+	MAX_MAP_SIZE = 512
 
 
 # Messagewidget and Logbook

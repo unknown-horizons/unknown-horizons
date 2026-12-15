@@ -606,3 +606,18 @@ def test_ring_on_water_with_small_brush(gui):
 	water = [(x, y) for x in range(-20, 21) for y in range(-20, 21)
 	         if x * x + y * y <= 20 * 20 and world.full_map[(x, y)].id in (0, 1, 2, 5)]
 	assert not water, (len(water), water[:10])
+
+
+@editor_test
+def test_painting_at_edge_grows_map(gui):
+	"""Painting at the canvas border must extend the editable map."""
+	world = gui.session.world
+	before = (world.min_x, world.min_y, world.max_x, world.max_y)
+	middle_y = (world.min_y + world.max_y) // 2
+
+	gui.trigger('editor_settings/default_land')
+	gui.cursor_click(before[0], middle_y, 'left')
+
+	assert world.min_x == before[0] - 10
+	assert world.map_dimensions.left == world.min_x
+	assert (world.min_x, middle_y) in world.full_map

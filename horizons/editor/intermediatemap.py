@@ -108,6 +108,9 @@ class IntermediateMap:
 		self._map = new_map
 		self.max_x = width - 1
 		self.max_y = height - 1
+		if self._stroke_touched is not None:
+			self._stroke_touched = {
+				(x + offset_x, y + offset_y) for (x, y) in self._stroke_touched}
 
 	def _update_intermediate_coords(self, coords, new_type):
 		new_value = min(new_type, self.distance_from_edge(coords))

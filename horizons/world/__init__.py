@@ -546,6 +546,37 @@ class World(BuildingOwner, WorldObject):
 		"""
 		return self.full_map.get((point.x, point.y))
 
+	def _find_water_anchor(self, coords):
+		"""Returns an existing fake-water anchor covering coords, or None."""
+		x, y = coords
+		for dx in (-1, 0, 1):
+			for dy in (-1, 0, 1):
+				tile = self.fake_tile_map.get((x + dx, y + dy))
+				if tile is None:
+					continue
+				anchor_x, anchor_y = tile.x, tile.y
+				if anchor_x + 1 <= x <= anchor_x + 10 and anchor_y - 9 <= y <= anchor_y:
+					return (anchor_x, anchor_y)
+		return None
+
+	def add_fake_ground_area(self, min_x, min_y, max_x, max_y):
+		"""Create fake water tiles for coordinates that are not on the map yet."""
+		fake_tile_class = Entities.grounds['-1-special']
+		default_grounds = Entities.grounds[
+			self.properties.get('default_ground', f'{GROUND.WATER[0]:d}-straight')]
+
+		for x in range(min_x, max_x + 1):
+			for y in range(min_y, max_y + 1):
+				coords = (x, y)
+				if coords in self.full_map:
+					continue
+				anchor = self._find_water_anchor(coords)
+				if anchor is None:
+					anchor = (x - 1, y + 9)
+					default_grounds(self.session, *anchor)
+				self.fake_tile_map[coords] = fake_tile_class(self.session, *anchor)
+				self.full_map[coords] = self.fake_tile_map[coords]
+
 	@property
 	def settlements(self):
 		"""Returns all settlements on world"""

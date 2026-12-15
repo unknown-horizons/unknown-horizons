@@ -108,7 +108,31 @@ class TileLayingTool(NavigationTool):
 		for coords in coords_list:
 			brush = Circle(Point(*coords), self.session.world_editor.brush_size - 1)
 			brush_cells.update(brush.tuple_iter())
+		self._grow_map_if_needed(brush_cells)
 		self.session.world_editor.intermediate_map.set_south_east_corner(brush_cells, self._tile_details)
+
+	def _grow_map_if_needed(self, brush_cells):
+		"""Extend the editor canvas when the brush reaches its edge."""
+		if not brush_cells:
+			return
+		world = self.session.world
+		editor = self.session.world_editor
+		margin = 2
+		step = 10
+
+		min_x = min(x for (x, y) in brush_cells)
+		max_x = max(x for (x, y) in brush_cells)
+		min_y = min(y for (x, y) in brush_cells)
+		max_y = max(y for (x, y) in brush_cells)
+
+		new_min_x = world.min_x - step if min_x <= world.min_x + margin else world.min_x
+		new_max_x = world.max_x + step if max_x >= world.max_x - margin else world.max_x
+		new_min_y = world.min_y - step if min_y <= world.min_y + margin else world.min_y
+		new_max_y = world.max_y + step if max_y >= world.max_y - margin else world.max_y
+
+		if (new_min_x, new_min_y, new_max_x, new_max_y) != (
+				world.min_x, world.min_y, world.max_x, world.max_y):
+			editor.resize_map(new_min_x, new_min_y, new_max_x, new_max_y)
 
 	@staticmethod
 	def _line_coords(start, end):
