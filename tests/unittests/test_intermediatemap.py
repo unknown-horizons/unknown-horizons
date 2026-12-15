@@ -287,3 +287,28 @@ def test_large_enclosed_area_is_filled():
 	imap.finish_stroke()
 
 	assert imap._map[(100, 100)] == 3
+
+
+def test_closed_path_fills_polygon_interior():
+	import math
+
+	world, imap = make_map(50, 50)
+	path = [(int(round(25 + 10 * math.cos(math.radians(a)))),
+	         int(round(25 + 10 * math.sin(math.radians(a))))) for a in range(0, 360, 5)]
+
+	filled = imap.fill_polygon(path)
+
+	assert (25, 25) in filled
+	assert imap._map[(25, 25)] == 3
+	assert_consistent(imap)
+
+
+def test_open_path_does_not_fill():
+	import math
+
+	world, imap = make_map(50, 50)
+	path = [(int(round(25 + 10 * math.cos(math.radians(a)))),
+	         int(round(25 + 10 * math.sin(math.radians(a))))) for a in range(0, 180, 5)]
+
+	assert imap.fill_polygon(path) == set()
+	assert imap._map[(25, 25)] == 0

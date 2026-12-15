@@ -189,14 +189,20 @@ class IntermediateMap:
 		self._stroke_touched = None
 		self._stroke_painted_land = False
 
-	def finish_stroke(self):
+	def finish_stroke(self, path=None):
 		"""Fill water holes enclosed by a land stroke."""
 		touched = self._stroke_touched
 		painted_land = self._stroke_painted_land
 		self._stroke_touched = None
 		self._stroke_painted_land = False
 
-		if not touched or not painted_land:
+		if not painted_land:
+			return
+
+		if path:
+			self.fill_polygon(path)
+
+		if not touched:
 			return
 
 		filled = self._fill_enclosed_holes(touched)
@@ -286,6 +292,85 @@ class IntermediateMap:
 				for corner in region:
 					self._map[corner] = 3
 					filled.add(corner)
+		return filled
+
+	@staticmethod
+	def _line_points(start, end):
+		"""All corners on the line from start to end (8-connected)."""
+		(x0, y0), (x1, y1) = start, end
+		steps = max(abs(x1 - x0), abs(y1 - y0))
+		if steps == 0:
+			return [start]
+		return [(round(x0 + (x1 - x0) * i / steps), round(y0 + (y1 - y0) * i / steps))
+		        for i in range(steps + 1)]
+
+	def fill_polygon(self, path):
+		"""Fill the interior of a closed brush path.
+
+		@param path: brush centre coordinates of one stroke, in world coordinates
+		@return: set of filled corners
+
+		The path itself is the wall, so the result does not depend on how the
+		tile ramp happened to settle. Only a path that ends near its start is
+		filled; an open path has no interior.
+		"""
+		path = [self._get_intermediate_coords(coords) for coords in path]
+		cleaned = []
+		for coords in path:
+			if not cleaned or cleaned[-1] != coords:
+				cleaned.append(coords)
+
+		if len(cleaned) < 8:
+			return set()
+		if max(abs(cleaned[0][0] - cleaned[-1][0]), abs(cleaned[0][1] - cleaned[-1][1])) > 2:
+			return set()
+
+		wall = set()
+		for start, end in zip(cleaned, cleaned[1:] + [cleaned[0]]):
+			wall.update(self._line_points(start, end))
+
+		min_x = min(x for (x, y) in wall) - 1
+		max_x = max(x for (x, y) in wall) + 1
+		min_y = min(y for (x, y) in wall) - 1
+		max_y = max(y for (x, y) in wall) + 1
+
+		outside = set()
+		queue = []
+		for x in range(min_x, max_x + 1):
+			queue.extend(((x, min_y), (x, max_y)))
+		for y in range(min_y, max_y + 1):
+			queue.extend(((min_x, y), (max_x, y)))
+		while queue:
+			corner = queue.pop()
+			if corner in outside or corner in wall:
+				continue
+			if not (min_x <= corner[0] <= max_x and min_y <= corner[1] <= max_y):
+				continue
+			outside.add(corner)
+			x, y = corner
+			queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+
+		interior = set()
+		for x in range(min_x, max_x + 1):
+			for y in range(min_y, max_y + 1):
+				corner = (x, y)
+				if corner not in wall and corner not in outside:
+					interior.add(corner)
+
+		if not interior:
+			return set()
+		if len(interior) > self.MAX_HOLE_SIZE:
+			log.warning("Not filling a drawn area larger than %d corners", self.MAX_HOLE_SIZE)
+			return set()
+
+		filled = {corner for corner in (wall | interior) if corner in self._map}
+		for corner in filled:
+			self._map[corner] = 3
+
+		changed = set(filled)
+		changed |= self._clamp_around(filled, 3)
+		changed |= self._resolve_saddles(changed, 3)
+		self._render_corners(changed)
 		return filled
 
 	def set_south_east_corner(self, raw_coords_list, tile_details):

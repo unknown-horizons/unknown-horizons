@@ -129,6 +129,10 @@ class SavegameAccessor(DbReader):
 			self.map_name = SavegameManager.get_savegamename_from_filename(self._map_path)
 
 		map_padding = self("SELECT value FROM map_properties WHERE name = 'padding'")
+		if not map_padding:
+			# a map file may carry its own padding property
+			padding = self.map_properties.get('padding')
+			map_padding = [(padding,)] if padding is not None else None
 		self.map_padding = int(map_padding[0][0]) if map_padding else MAP.PADDING
 
 		self._load_building()

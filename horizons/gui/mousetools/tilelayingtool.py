@@ -52,6 +52,7 @@ class TileLayingTool(NavigationTool):
 		else:
 			self._tile_details = GROUND.DEFAULT_LAND
 		self._last_pos = None
+		self._stroke_path = None
 		self._set_cursor_image()
 
 	def _set_cursor_image(self):
@@ -79,12 +80,14 @@ class TileLayingTool(NavigationTool):
 	def remove(self):
 		self._remove_coloring()
 		self._last_pos = None
+		self._stroke_path = None
 		self.session.world_editor.intermediate_map.cancel_stroke()
 		self._grid_renderer.setEnabled(self._grid_was_enabled)
 		horizons.globals.fife.set_cursor_image('default')
 		super().remove()
 
 	def on_escape(self):
+		self._stroke_path = None
 		self.session.world_editor.intermediate_map.cancel_stroke()
 		self.session.ingame_gui.set_cursor()
 
@@ -99,6 +102,8 @@ class TileLayingTool(NavigationTool):
 
 	def _place_tiles(self, coords_list):
 		"""Place the brush at every position in coords_list as one operation."""
+		if self._stroke_path is not None:
+			self._stroke_path.extend(coords_list)
 		brush_cells = set()
 		for coords in coords_list:
 			brush = Circle(Point(*coords), self.session.world_editor.brush_size - 1)
@@ -137,6 +142,7 @@ class TileLayingTool(NavigationTool):
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT and not evt.isConsumedByWidgets():
 			self.session.world_editor.intermediate_map.begin_stroke()
+			self._stroke_path = []
 			coords = self.get_world_location(evt).to_tuple()
 			self._last_pos = coords
 			self._place_tile(coords)
@@ -164,7 +170,9 @@ class TileLayingTool(NavigationTool):
 	def mouseReleased(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT:
 			self._last_pos = None
-			self.session.world_editor.intermediate_map.finish_stroke()
+			path = self._stroke_path
+			self._stroke_path = None
+			self.session.world_editor.intermediate_map.finish_stroke(path)
 		super().mouseReleased(evt)
 
 	def update_coloring(self, evt):
