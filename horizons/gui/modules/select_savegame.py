@@ -32,17 +32,19 @@ from horizons.gui.widgets.imagebutton import CancelButton, DeleteButton, OkButto
 from horizons.gui.windows import Dialog
 from horizons.i18n import gettext as T, ngettext as NT
 from horizons.savegamemanager import SavegameManager
+from horizons.util import mapmetadata
 from horizons.util.python.callback import Callback
 from horizons.util.savegameupgrader import SavegameUpgrader
 
 
 class SelectSavegameDialog(Dialog):
 
-	def __init__(self, mode, windows):
+	def __init__(self, mode, windows, map_properties=None):
 		super().__init__(windows)
 
 		assert mode in ('load', 'save', 'editor-save')
 		self._mode = mode
+		self._map_properties = dict(map_properties or {})
 
 		self._gui = load_uh_widget('select_savegame.xml')
 
@@ -67,7 +69,32 @@ class SelectSavegameDialog(Dialog):
 		else:
 			w.parent.hideChild(w)
 
+		self._players_recommended = self._gui.findChild(name='players_recommended')
+		w = self._gui.findChild(name='map_metadata_box')
+		if self._mode == 'editor-save':
+			w.parent.showChild(w)
+			self._gui.distributeData({
+				'players_recommended': str(self._map_properties.get(mapmetadata.PLAYERS_RECOMMENDED, '')),
+			})
+		else:
+			w.parent.hideChild(w)
+
 		self.last_click_event = None
+
+	def get_map_metadata(self):
+		"""Returns the metadata entered in the dialog as a dict."""
+		metadata = {}
+		players = self._players_recommended.text.strip()
+		if players and mapmetadata.normalize_players_recommended(players) is not None:
+			metadata[mapmetadata.PLAYERS_RECOMMENDED] = players
+		return metadata
+
+	def validate_map_metadata(self):
+		"""Returns an error message if the metadata is invalid, else None."""
+		players = self._players_recommended.text.strip()
+		if players and mapmetadata.normalize_players_recommended(players) is None:
+			return T("The recommended number of players must be a number or a range like 4-6.")
+		return None
 
 	def prepare(self):
 		if self._mode == 'load':
@@ -160,6 +187,12 @@ class SelectSavegameDialog(Dialog):
 			selected_savegame = self._gui.collectData('savegamelist')
 			assert selected_savegame != -1, "No savegame selected in savegamelist"
 			selected_savegame = self._map_files[selected_savegame]
+
+		if self._mode == 'editor-save':
+			error = self.validate_map_metadata()
+			if error is not None:
+				self._windows.open_error_popup(T("Invalid map metadata"), error)
+				return self._windows.open(self)
 
 		return selected_savegame
 

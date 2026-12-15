@@ -125,6 +125,7 @@ class WorldEditor:
 			for name, value in properties.items():
 				db('INSERT INTO properties VALUES(?, ?)', name, str(value))
 			db('COMMIT')
+			self.map_properties = properties
 		except sqlite3.Error as e:
 			self.log.debug(f'Error: {e.args[0]}')
 			save_successful = False

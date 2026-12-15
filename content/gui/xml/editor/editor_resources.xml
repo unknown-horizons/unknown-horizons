@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container size="250,350" name="editor_resources">
+	<TabBG amount="4" />
+
+	<Container position="0, 20" fixed_size="250,350">
+		<Label text="Place resources:" name="headline_resources" position="25,55" />
+
+		<HBox position="25,85">
+			<Icon image="content/gui/icons/editor/resources.png" />
+			<Label text="Tree" />
+		</HBox>
+		<HBox position="25,125">
+			<Icon image="content/gui/icons/resources/32/028.png" />
+			<Label text="Fish deposit" />
+		</HBox>
+		<Label text="Clay deposit" position="25,165" />
+		<Label text="Stone deposit" position="25,190" />
+		<Label text="Mountain" position="25,215" />
+
+		<Label text="Placement will be available with #2199." name="resources_hint"
+			position="25,255" wrap_text="1" />
+	</Container>
+</Container>

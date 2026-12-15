@@ -190,20 +190,26 @@ def test_fast_drag_leaves_no_gaps(gui):
 
 
 @editor_test
-def test_map_metadata_roundtrip(gui):
-	"""Metadata edited in the settings tab is written to the saved map."""
+def test_save_dialog_metadata_roundtrip(gui):
+	"""Metadata entered in the save dialog is written to the saved map."""
 	import sqlite3
 	import tempfile
 
-	gui.find('editor_settings/players_recommended').write('3')
-	gui.find('editor_settings/generate_trees').marked = False
+	from horizons.gui.modules import SelectSavegameDialog
 
-	metadata = gui.session.ingame_gui.get_map_metadata()
-	assert metadata['players_recommended'] == '3'
-	assert metadata['RandomTrees'] == 0
+	world_editor = gui.session.world_editor
+	world_editor.map_properties = {'players_recommended': '1', 'RandomTrees': '0'}
+
+	dialog = SelectSavegameDialog('editor-save', gui.session.ingame_gui.windows,
+	                              world_editor.map_properties)
+	assert dialog.get_map_metadata() == {'players_recommended': '1'}
+
+	dialog._players_recommended.text = '3'
+	metadata = dialog.get_map_metadata()
+	assert metadata == {'players_recommended': '3'}
 
 	path = tempfile.mkdtemp()
-	assert gui.session.world_editor.save_map(path, 'metadata-test', metadata)
+	assert world_editor.save_map(path, 'metadata-test', metadata)
 
 	db = sqlite3.connect(os.path.join(path, 'metadata-test.sqlite'))
 	try:
@@ -211,12 +217,18 @@ def test_map_metadata_roundtrip(gui):
 	finally:
 		db.close()
 	assert properties['players_recommended'] == '3'
+	# untouched keys from the map file are preserved
 	assert properties['RandomTrees'] == '0'
+	dialog._gui.hide()
 
 
 @editor_test
-def test_invalid_players_recommended_is_reported(gui):
-	gui.find('editor_settings/players_recommended').write('many')
+def test_save_dialog_rejects_invalid_players(gui):
+	from horizons.gui.modules import SelectSavegameDialog
 
-	assert gui.session.ingame_gui.validate_map_metadata() is not None
-	assert 'players_recommended' not in gui.session.ingame_gui.get_map_metadata()
+	dialog = SelectSavegameDialog('editor-save', gui.session.ingame_gui.windows, {})
+	dialog._players_recommended.text = 'many'
+
+	assert dialog.validate_map_metadata() is not None
+	assert dialog.get_map_metadata() == {}
+	dialog._gui.hide()
