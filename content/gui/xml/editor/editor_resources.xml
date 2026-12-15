@@ -1,36 +1,36 @@
 <?xml version="1.0"?>
-<Container size="250,400" name="editor_resources">
-	<TabBG amount="5" />
+<Container size="250,450" name="editor_resources">
+	<TabBG amount="6" />
 
-	<Container position="0, 20" fixed_size="250,400">
+	<Container position="0, 20" fixed_size="250,450">
 		<Label text="Place resources:" name="headline_resources" position="25,55" />
 
-		<HBox position="25,90">
+		<HBox position="25,85">
 			<ImageButton name="tree" size="32,32" path="icons/editor/resources" helptext="Tree" />
 			<Label text="Tree" />
 		</HBox>
-		<HBox position="25,135">
+		<HBox position="25,130">
 			<ImageButton name="fish_deposit" size="32,32"
 				path="icons/resources/32/028" helptext="Fish deposit" />
 			<Label text="Fish deposit" />
 		</HBox>
-		<HBox position="25,180">
+		<HBox position="25,175">
 			<ImageButton name="clay_deposit" size="32,32"
 				path="icons/resources/32/020" helptext="Clay deposit" />
 			<Label text="Clay deposit" />
 		</HBox>
-		<HBox position="25,225">
+		<HBox position="25,220">
 			<ImageButton name="stone_deposit" size="32,32"
 				path="icons/resources/32/051" helptext="Stone deposit" />
 			<Label text="Stone deposit" />
 		</HBox>
-		<HBox position="25,270">
+		<HBox position="25,265">
 			<ImageButton name="mountain" size="32,32"
 				path="icons/resources/32/051" helptext="Mountain" />
 			<Label text="Mountain" />
 		</HBox>
 
 		<Label text="Right click removes a resource." name="resources_hint"
-			position="25,330" wrap_text="1" />
+			position="25,320" wrap_text="1" />
 	</Container>
 </Container>
