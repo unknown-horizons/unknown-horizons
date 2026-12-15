@@ -312,3 +312,26 @@ def test_open_path_does_not_fill():
 
 	assert imap.fill_polygon(path) == set()
 	assert imap._map[(25, 25)] == 0
+
+
+def test_resize_preserves_existing_heights():
+	world, imap = make_map(20, 20)
+	imap.set_south_east_corner([(10, 10)], GROUND.DEFAULT_LAND)
+	before = dict(imap._map)
+
+	imap.resize(world.min_x - 10, world.min_y - 10, world.max_x + 10, world.max_y + 10)
+	world.min_x -= 10
+	world.min_y -= 10
+	world.max_x += 10
+	world.max_y += 10
+
+	for (x, y), value in before.items():
+		assert imap._map[(x + 10, y + 10)] == value
+	assert imap.max_x == 39
+	assert imap.max_y == 39
+
+
+def test_resize_only_grows():
+	world, imap = make_map(20, 20)
+	with pytest.raises(ValueError):
+		imap.resize(world.min_x + 1, world.min_y, world.max_x, world.max_y)

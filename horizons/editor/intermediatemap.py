@@ -84,6 +84,31 @@ class IntermediateMap:
 		x, y = coords
 		return max(0, min(x, self.max_x - x, y, self.max_y - y))
 
+	def resize(self, min_x, min_y, max_x, max_y):
+		"""Grow the intermediate map to new world bounds, keeping existing heights."""
+		if (min_x > self.world.min_x or min_y > self.world.min_y or
+		    max_x < self.world.max_x or max_y < self.world.max_y):
+			raise ValueError('resize only supports growing the map')
+
+		old_map = self._map
+		offset_x = self.world.min_x - min_x
+		offset_y = self.world.min_y - min_y
+		width = max_x - min_x + 1
+		height = max_y - min_y + 1
+
+		new_map = {}
+		for y in range(height + 2):
+			for x in range(width + 2):
+				old = old_map.get((x - offset_x, y - offset_y))
+				if old is not None:
+					new_map[(x, y)] = old
+				else:
+					new_map[(x, y)] = self._get_tile_repr((x + min_x - 1, y + min_y - 1))
+
+		self._map = new_map
+		self.max_x = width - 1
+		self.max_y = height - 1
+
 	def _update_intermediate_coords(self, coords, new_type):
 		new_value = min(new_type, self.distance_from_edge(coords))
 		if self._map[coords] == new_value:
