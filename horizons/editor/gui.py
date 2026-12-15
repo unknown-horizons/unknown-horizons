@@ -229,11 +229,11 @@ class SettingsTab(TabInterface):
 		self._tile_selected = 0
 
 		# Brush size
-		for i in range(EDITOR.MIN_BRUSH_SIZE, EDITOR.MAX_BRUSH_SIZE + 1):
-			b = self.widget.findChild(name=f'size_{i:d}')
-			b.capture(Callback(self._change_brush_size, i))
-
-		# Activate radio button for default brush size
+		self._brush_slider = self.widget.findChild(name='brush_size_slider')
+		self._brush_slider.steps = [
+			float(i) for i in range(EDITOR.MIN_BRUSH_SIZE, EDITOR.MAX_BRUSH_SIZE + 1)]
+		self._brush_value_label = self.widget.findChild(name='brush_size_value')
+		self._brush_slider.capture(self._on_brush_size_changed)
 		self._change_brush_size(self._world_editor.brush_size)
 
 		# Tile selection
@@ -277,19 +277,14 @@ class SettingsTab(TabInterface):
 		set_id = horizons.globals.db.get_random_tile_set(ground_id)
 		return list(tile_sets[set_id][action_id][rotation].keys())[0]
 
+	def _on_brush_size_changed(self):
+		self._change_brush_size(int(self._brush_slider.value))
+
 	def _change_brush_size(self, size):
 		"""Change the brush size and update the gui."""
-		images = {
-		  'box_highlighted': 'content/gui/icons/ship/smallbutton_a.png',
-		  'box': 'content/gui/icons/ship/smallbutton.png',
-		}
-
-		b = self.widget.findChild(name=f'size_{self._world_editor.brush_size:d}')
-		b.up_image = images['box']
-
 		self._world_editor.brush_size = size
-		b = self.widget.findChild(name=f'size_{self._world_editor.brush_size:d}')
-		b.up_image = images['box_highlighted']
+		self._brush_slider.value = float(size)
+		self._brush_value_label.text = str(size)
 
 
 class ResourcesTab(TabInterface):

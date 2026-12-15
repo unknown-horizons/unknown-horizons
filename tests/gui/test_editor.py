@@ -39,16 +39,16 @@ def test_place_tiles(gui):
 	gui.cursor_click(27, 37, 'left')
 	gui.cursor_click(27, 38, 'left')
 
-	gui.trigger('editor_settings/size_2')
+	gui.find('editor_settings/brush_size_slider').slide(2)
 	gui.trigger('editor_settings/sand')
 	gui.cursor_click(34, 34, 'left')
 
-	gui.trigger('editor_settings/size_3')
+	gui.find('editor_settings/brush_size_slider').slide(3)
 	gui.trigger('editor_settings/default_land')
 	gui.cursor_click(34, 27, 'left')
 
 	# Map edge and largest brush size
-	gui.trigger(f'editor_settings/size_{EDITOR.MAX_BRUSH_SIZE}')
+	gui.find('editor_settings/brush_size_slider').slide(EDITOR.MAX_BRUSH_SIZE)
 	gui.cursor_click(-8, 78, 'left')
 
 
@@ -148,7 +148,7 @@ def test_drag_land(gui):
 	"""Drawing land continuously must keep the terrain consistent."""
 
 	gui.trigger('editor_settings/default_land')
-	gui.trigger('editor_settings/size_3')
+	gui.find('editor_settings/brush_size_slider').slide(3)
 	for start, end in [((20, 20), (60, 20)), ((60, 20), (60, 50)),
 	                   ((60, 50), (20, 50)), ((20, 50), (20, 25)), ((20, 25), (45, 40))]:
 		gui.cursor_drag(start, end, 'left')
@@ -172,7 +172,7 @@ def test_fast_drag_leaves_no_gaps(gui):
 	end = (-5, 40)
 
 	gui.trigger('editor_settings/default_land')
-	gui.trigger('editor_settings/size_1')
+	gui.find('editor_settings/brush_size_slider').slide(1)
 
 	imap = gui.session.world_editor.intermediate_map
 	x, y0 = imap._get_intermediate_coords(start)
@@ -254,7 +254,7 @@ def test_replaced_tile_instance_is_deleted_immediately(gui):
 def test_brush_operation_refreshes_camera_once(gui):
 	"""A whole brush operation is applied as one batch."""
 	gui.trigger('editor_settings/default_land')
-	gui.trigger('editor_settings/size_3')
+	gui.find('editor_settings/brush_size_slider').slide(3)
 
 	cam = gui.session.view.cam
 	calls = []
@@ -271,3 +271,27 @@ def test_brush_operation_refreshes_camera_once(gui):
 		cam.refresh = original_refresh
 
 	assert len(calls) == 1
+
+
+@editor_test
+def test_brush_slider_updates_brush_size(gui):
+	gui.find('editor_settings/brush_size_slider').slide(EDITOR.MAX_BRUSH_SIZE)
+
+	assert gui.session.world_editor.brush_size == EDITOR.MAX_BRUSH_SIZE
+	assert gui.find('editor_settings/brush_size_value').text == str(EDITOR.MAX_BRUSH_SIZE)
+
+
+@editor_test
+def test_max_brush_paints_consistent_terrain(gui):
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(EDITOR.MAX_BRUSH_SIZE)
+	gui.cursor_click(40, 40, 'left')
+
+	imap = gui.session.world_editor.intermediate_map
+	for (x, y) in imap._map:
+		block = [imap._map.get((x + dx, y + dy)) for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1))]
+		if any(value is None for value in block):
+			continue
+		assert min(block) >= 0, ((x, y), block)
+		assert max(block) - min(block) <= 1, ((x, y), block)
+		assert not (block[0] == block[3] and block[1] == block[2] and block[0] != block[1]), ((x, y), block)
