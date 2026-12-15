@@ -22,7 +22,6 @@
 import json
 
 import polib
-import pytest
 
 import horizons.i18n
 from development import translation_stats

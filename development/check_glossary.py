@@ -38,7 +38,7 @@ import argparse
 import glob
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import polib
@@ -159,7 +159,7 @@ def clean_metadata(po):
 def write_template(path, terms, creation_date=None):
 	"""Rewrite the terminology template with a clean header and sorted terms."""
 	if creation_date is None:
-		creation_date = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M+0000')
+		creation_date = datetime.now(UTC).strftime('%Y-%m-%d %H:%M+0000')
 	po = polib.POFile()
 	po.metadata = {
 		'Project-Id-Version': 'Unknown Horizons',

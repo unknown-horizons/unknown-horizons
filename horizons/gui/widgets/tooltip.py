@@ -30,7 +30,9 @@ from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 from horizons.gui.widgets.icongroup import TooltipBG
 from horizons.gui.widgets.tooltip_sizing import (
-	center_tile_count, clamp_center_tiles, fit_label_width,
+	center_tile_count,
+	clamp_center_tiles,
+	fit_label_width,
 )
 
 PREFERRED_MAX_WIDTH = 400

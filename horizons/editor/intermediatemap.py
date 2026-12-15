@@ -19,8 +19,8 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-from collections import deque
 import logging
+from collections import deque
 
 from horizons.constants import GROUND
 
@@ -354,7 +354,7 @@ class IntermediateMap:
 			return set()
 
 		wall = set()
-		for start, end in zip(cleaned, cleaned[1:] + [cleaned[0]]):
+		for start, end in zip(cleaned, cleaned[1:] + [cleaned[0]], strict=True):
 			wall.update(self._line_points(start, end))
 
 		min_x = min(x for (x, y) in wall) - 1
