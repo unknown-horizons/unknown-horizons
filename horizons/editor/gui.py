@@ -23,10 +23,10 @@
 from unittest import mock
 
 import horizons.globals
-from horizons.constants import EDITOR, GROUND, VIEW
+from horizons.constants import BUILDINGS, EDITOR, GROUND, VIEW
 from horizons.gui.keylisteners import IngameKeyListener, KeyConfig
 from horizons.gui.modules import HelpDialog, PauseMenu, SelectSavegameDialog
-from horizons.gui.mousetools import SelectionTool, TileLayingTool
+from horizons.gui.mousetools import ResourceTool, SelectionTool, TileLayingTool
 from horizons.gui.tabs import TabWidget
 from horizons.gui.tabs.tabinterface import TabInterface
 from horizons.gui.util import load_uh_widget
@@ -179,6 +179,9 @@ class IngameGui(LivingObject):
 				self.toggle_pause()
 		elif action == _Actions.HELP:
 			self.toggle_help()
+		elif action == _Actions.GRID:
+			gridrenderer = self.session.view.renderer['GridRenderer']
+			gridrenderer.setEnabled(not gridrenderer.isEnabled())
 		else:
 			return False
 		return True
@@ -191,7 +194,8 @@ class IngameGui(LivingObject):
 		self.cursor.remove()
 		klass = {
 			'default': SelectionTool,
-			'tile_layer': TileLayingTool
+			'tile_layer': TileLayingTool,
+			'resource_tool': ResourceTool,
 		}[which]
 		self.cursor = klass(self.session, *args, **kwargs)
 		# A mouse tool may adjust the cursor scale temporarily; restore the user setting.
@@ -294,11 +298,26 @@ class ResourcesTab(TabInterface):
 	icon_path = 'icons/editor/resources'
 	lazy_loading = False
 
+	RESOURCES = (
+		('tree', BUILDINGS.TREE),
+		('fish_deposit', BUILDINGS.FISH_DEPOSIT),
+		('clay_deposit', BUILDINGS.CLAY_DEPOSIT),
+		('stone_deposit', BUILDINGS.STONE_DEPOSIT),
+		('mountain', BUILDINGS.MOUNTAIN),
+	)
+
 	def __init__(self, world_editor, ingame_gui):
 		super().__init__(widget=self.widget)
 		# the active state is shown by the tab background, reuse the same icon
 		self.path_active = self.path
 		self._world_editor = world_editor
 		self._ingame_gui = ingame_gui
+
+		for name, building_id in self.RESOURCES:
+			self.widget.findChild(name=name).capture(
+				Callback(self._select_resource, building_id))
+
+	def _select_resource(self, building_id):
+		self._ingame_gui.set_cursor('resource_tool', building_id)
 
 

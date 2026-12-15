@@ -233,6 +233,24 @@ def add_resource_deposits(world, resource_multiplier):
 	place_objects(mountain_locations, num_extra_mountains, Mountain)
 
 
+def add_saved_resources(world, resources):
+	"""Create the resources stored in a map file.
+
+	@param resources: iterable of (building id, x, y, rotation)
+	"""
+	for (type_id, x, y, rotation) in resources:
+		building_class = Entities.buildings.get(type_id)
+		if building_class is None:
+			continue
+		if type_id == BUILDINGS.FISH_DEPOSIT:
+			owner = world
+		else:
+			owner = world.get_island(Point(x, y))
+			if owner is None:
+				continue
+		Build(building_class, x, y, owner, rotation, ownerless=True)(issuer=None)
+
+
 def add_nature_objects(world, natural_resource_multiplier):
 	"""
 	Place trees, wild animals, fish deposits, clay deposits, and mountains.

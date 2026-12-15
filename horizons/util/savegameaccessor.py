@@ -19,6 +19,7 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import hashlib
 import os
 import os.path
@@ -111,6 +112,14 @@ class SavegameAccessor(DbReader):
 				self.map_properties[name] = value
 		except sqlite3.OperationalError:
 			pass
+
+		# Resources placed in the map editor. None means "no table" (legacy map),
+		# an empty list means "the author removed all random resources".
+		self.map_resources = None
+		with contextlib.suppress(sqlite3.OperationalError):
+			self.map_resources = [
+				(type_id, x, y, rotation)
+				for (type_id, x, y, rotation) in self("SELECT type, x, y, rotation FROM map_file.resource")]
 
 		if is_random_map:
 			self.map_name = random_island_sequence

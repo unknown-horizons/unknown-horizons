@@ -118,6 +118,7 @@ class World(BuildingOwner, WorldObject):
 
 		self.session = None
 		self.properties = None
+		self.map_resources = None
 		self.players = None
 		self.player = None
 		self.ground_map = None
@@ -161,6 +162,8 @@ class World(BuildingOwner, WorldObject):
 		# Map-level metadata (RandomTrees and friends) is stored in the map file,
 		# not in the savegame's map_properties table.
 		apply_content_properties(self.properties, savegame_db.map_properties)
+		# Resources stored in the map file, or None for legacy maps.
+		self.map_resources = savegame_db.map_resources
 
 		self._load_players(savegame_db, force_player_id)
 
@@ -420,9 +423,8 @@ class World(BuildingOwner, WorldObject):
 			loggers_to_silence[logger_name] = logger.getEffectiveLevel()
 			logger.setLevel(logging.WARN)
 
-		# add a random number of environmental objects
-		if natural_resource_multiplier != 0:
-			self._add_nature_objects(natural_resource_multiplier)
+		# add environmental objects: the ones stored in the map, or a random set
+		self._add_nature_objects(natural_resource_multiplier)
 
 		# reset loggers, see above
 		for logger_name, level in loggers_to_silence.items():
@@ -468,7 +470,10 @@ class World(BuildingOwner, WorldObject):
 		return ret_coords
 
 	def _add_nature_objects(self, natural_resource_multiplier):
-		worldutils.add_nature_objects(self, natural_resource_multiplier)
+		if self.map_resources is not None:
+			worldutils.add_saved_resources(self, self.map_resources)
+		elif natural_resource_multiplier != 0:
+			worldutils.add_nature_objects(self, natural_resource_multiplier)
 
 	def set_forced_player(self, force_player_id):
 		if force_player_id is not None:

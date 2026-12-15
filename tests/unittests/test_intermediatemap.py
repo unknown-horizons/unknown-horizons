@@ -218,3 +218,32 @@ def test_every_block_around_a_change_is_rerendered():
 				for by in (y - 1, y):
 					if (bx, by) in imap._map and (bx + 1, by + 1) in imap._map:
 						assert (bx, by) in world.session.world_editor.placed, ((bx, by), (x, y))
+
+
+def test_ring_stroke_fills_enclosed_interior():
+	import math
+
+	world, imap = make_map(40, 40)
+	for angle in range(0, 360, 5):
+		x = int(round(20 + 8 * math.cos(math.radians(angle))))
+		y = int(round(20 + 8 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+
+	for dx in range(-4, 5):
+		for dy in range(-4, 5):
+			if dx * dx + dy * dy <= 16:
+				assert imap._map[(20 + dx, 20 + dy)] == 3, (
+					(dx, dy), imap._map[(20 + dx, 20 + dy)])
+
+
+def test_fill_does_not_cross_an_open_coast():
+	world, imap = make_map(40, 40)
+	# an open arc, not a closed ring
+	for angle in range(0, 180, 5):
+		import math
+		x = int(round(20 + 10 * math.cos(math.radians(angle))))
+		y = int(round(20 + 10 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+
+	# the water inside the arc is connected to the ocean and must stay water
+	assert imap._map[(20, 18)] == 0

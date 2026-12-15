@@ -158,6 +158,55 @@ class IntermediateMap:
 							candidates.add((bx, by))
 		return modified_all
 
+	#: A low region larger than this is treated as open water, not a hole.
+	MAX_HOLE_SIZE = 4000
+
+	def _fill_enclosed_holes(self, source_coords, target):
+		"""Fill low regions that are fully enclosed by corners of *target* height.
+
+		Drawing an island outline otherwise leaves the interior as water holes.
+		Only land painting is filled; open water is discarded by the size cap.
+		"""
+		if target != 3:
+			return set()
+
+		visited = set()
+		filled = set()
+		for (sx, sy) in source_coords:
+			for dx in (-1, 0, 1):
+				for dy in (-1, 0, 1):
+					start = (sx + dx, sy + dy)
+					if start in visited or self._map.get(start, target) >= target:
+						continue
+
+					region = set()
+					queue = [start]
+					open_region = False
+					while queue:
+						current = queue.pop()
+						if current in region:
+							continue
+						value = self._map.get(current)
+						if value is None:  # outside the canvas
+							open_region = True
+							break
+						if value >= target:
+							continue
+						region.add(current)
+						if len(region) > self.MAX_HOLE_SIZE:
+							open_region = True
+							break
+						x, y = current
+						queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1),
+						              (x + 1, y + 1), (x + 1, y - 1), (x - 1, y + 1), (x - 1, y - 1)))
+
+					visited |= region
+					if not open_region and region:
+						for coords in region:
+							self._map[coords] = target
+						filled |= region
+		return filled
+
 	def set_south_east_corner(self, raw_coords_list, tile_details):
 		new_type = tile_details[0] if tile_details[0] != 6 else 2
 		coords_list = []
@@ -181,6 +230,7 @@ class IntermediateMap:
 
 		changed |= self._clamp_around(initial_coords_list, new_type)
 		changed |= self._resolve_saddles(set(initial_coords_list) | changed, new_type)
+		changed |= self._fill_enclosed_holes(initial_coords_list, new_type)
 
 		to_render = set()
 		for x, y in changed:

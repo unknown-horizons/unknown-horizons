@@ -115,3 +115,37 @@ def test_savegame_accessor_exposes_map_properties(tmp_path):
 		assert accessor.map_properties[LEGACY_TREES_ENABLED] == '0'
 	finally:
 		accessor.close()
+
+
+def test_savegame_accessor_exposes_map_resources(tmp_path):
+	from horizons.util.dbreader import DbReader
+	from horizons.util.savegameaccessor import SavegameAccessor
+
+	map_path = tmp_path / 'map.sqlite'
+	db = DbReader(str(map_path))
+	with open('content/map-template.sql') as map_template:
+		db.execute_script(map_template.read())
+	db('INSERT INTO resource VALUES(?, ?, ?, ?)', 17, 1, 2, 45)
+	db.close()
+
+	accessor = SavegameAccessor(str(map_path), True)
+	try:
+		assert accessor.map_resources == [(17, 1, 2, 45)]
+	finally:
+		accessor.close()
+
+
+def test_savegame_accessor_without_resource_table(tmp_path):
+	from horizons.util.dbreader import DbReader
+	from horizons.util.savegameaccessor import SavegameAccessor
+
+	map_path = tmp_path / 'legacy.sqlite'
+	db = DbReader(str(map_path))
+	db('CREATE TABLE properties (name TEXT, value TEXT)')
+	db.close()
+
+	accessor = SavegameAccessor(str(map_path), True)
+	try:
+		assert accessor.map_resources is None
+	finally:
+		accessor.close()

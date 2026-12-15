@@ -6,18 +6,31 @@
 		<Label text="Place resources:" name="headline_resources" position="25,55" />
 
 		<HBox position="25,85">
-			<Icon image="content/gui/icons/editor/resources.png" />
+			<ImageButton name="tree" size="32,32" path="icons/editor/resources" helptext="Tree" />
 			<Label text="Tree" />
 		</HBox>
 		<HBox position="25,125">
-			<Icon image="content/gui/icons/resources/32/028.png" />
+			<ImageButton name="fish_deposit" size="32,32"
+				path="icons/resources/32/028" helptext="Fish deposit" />
 			<Label text="Fish deposit" />
 		</HBox>
-		<Label text="Clay deposit" position="25,165" />
-		<Label text="Stone deposit" position="25,190" />
-		<Label text="Mountain" position="25,215" />
+		<HBox position="25,165">
+			<ImageButton name="clay_deposit" size="32,32"
+				path="icons/resources/32/020" helptext="Clay deposit" />
+			<Label text="Clay deposit" />
+		</HBox>
+		<HBox position="25,205">
+			<ImageButton name="stone_deposit" size="32,32"
+				path="icons/resources/32/051" helptext="Stone deposit" />
+			<Label text="Stone deposit" />
+		</HBox>
+		<HBox position="25,245">
+			<ImageButton name="mountain" size="32,32"
+				path="icons/resources/32/051" helptext="Mountain" />
+			<Label text="Mountain" />
+		</HBox>
 
-		<Label text="Placement will be available with #2199." name="resources_hint"
-			position="25,255" wrap_text="1" />
+		<Label text="Right click removes a resource." name="resources_hint"
+			position="25,290" wrap_text="1" />
 	</Container>
 </Container>

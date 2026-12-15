@@ -11,3 +11,10 @@ CREATE TABLE properties (
 	"name" TEXT NOT NULL,
 	"value" TEXT NOT NULL
 );
+
+CREATE TABLE resource (
+	"type" INT NOT NULL,
+	"x" INT NOT NULL,
+	"y" INT NOT NULL,
+	"rotation" INT NOT NULL
+);

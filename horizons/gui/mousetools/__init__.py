@@ -24,8 +24,9 @@ from .buildingtool import BuildingTool as BuildingTool
 from .cursortool import CursorTool as CursorTool
 from .navigationtool import NavigationTool as NavigationTool
 from .pipettetool import PipetteTool as PipetteTool
-from .selectiontool import SelectionTool as SelectionTool
-from .tearingtool import TearingTool as TearingTool
 
 # Editor tools
+from .resourcetool import ResourceTool as ResourceTool
+from .selectiontool import SelectionTool as SelectionTool
+from .tearingtool import TearingTool as TearingTool
 from .tilelayingtool import TileLayingTool as TileLayingTool

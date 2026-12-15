@@ -295,3 +295,263 @@ def test_max_brush_paints_consistent_terrain(gui):
 		assert min(block) >= 0, ((x, y), block)
 		assert max(block) - min(block) <= 1, ((x, y), block)
 		assert not (block[0] == block[3] and block[1] == block[2] and block[0] != block[1]), ((x, y), block)
+
+
+@editor_test
+def test_place_remove_and_save_resource(gui):
+	"""A resource placed in the editor is persisted and can be removed."""
+	import sqlite3
+	import tempfile
+
+	from horizons.constants import BUILDINGS
+
+	world = gui.session.world
+
+	def find_grass():
+		for (x, y), tile in world.full_map.items():
+			if tile.id != GROUND.DEFAULT_LAND[0] or tile.object is not None:
+				continue
+			neighbours = [world.full_map.get((x + dx, y + dy))
+			              for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+			if all(t is not None and t.id == GROUND.DEFAULT_LAND[0] for t in neighbours):
+				return (x, y)
+		return None
+
+	coords = find_grass()
+	assert coords is not None
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	gui.cursor_click(*coords, 'left')
+
+	building = world.full_map[coords].object
+	assert building is not None
+	assert building.id == BUILDINGS.TREE
+
+	path = tempfile.mkdtemp()
+	assert gui.session.world_editor.save_map(path, 'resource-test')
+	db = sqlite3.connect(os.path.join(path, 'resource-test.sqlite'))
+	try:
+		resources = set(db.execute('SELECT type, x, y FROM resource'))
+	finally:
+		db.close()
+	assert (BUILDINGS.TREE, coords[0], coords[1]) in resources
+
+	gui.cursor_click(*coords, 'right')
+	assert world.full_map[coords].object is None
+
+
+@editor_test
+def test_real_click_places_tree(gui):
+	"""A real screen click must target the tile under the cursor."""
+	from horizons.constants import BUILDINGS
+
+	world = gui.session.world
+	screen_width = horizons.globals.fife.engine_settings.getScreenWidth()
+	screen_height = horizons.globals.fife.engine_settings.getScreenHeight()
+
+	def find_grass():
+		for (x, y), tile in world.full_map.items():
+			if tile.id != GROUND.DEFAULT_LAND[0] or tile.object is not None:
+				continue
+			neighbours = [world.full_map.get((x + dx, y + dy))
+			              for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+			if not all(t is not None and t.id == GROUND.DEFAULT_LAND[0] for t in neighbours):
+				continue
+			screen = gui.session.view.cam.toScreenCoordinates(
+				fife.ExactModelCoordinate(x + 0.5, y + 0.5))
+			# keep the click inside the viewport and away from the right-side panel
+			if 20 < screen.x < screen_width - 300 and 20 < screen.y < screen_height - 20:
+				return (x, y), screen
+		return None, None
+
+	coords, screen = find_grass()
+	assert coords is not None
+	assert gui.session.world_editor.can_place_resource(BUILDINGS.TREE, coords), coords
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+
+	gui.cursor_map_coords.disable()
+	try:
+		gui.cursor_press_button(int(screen.x), int(screen.y), 'left')
+		gui.cursor_release_button(int(screen.x), int(screen.y), 'left')
+	finally:
+		gui.cursor_map_coords.enable()
+
+	assert world.full_map[coords].object is not None
+
+
+@editor_test
+def test_place_tree_after_terrain_edit(gui):
+	"""Terrain edits keep island bookkeeping usable for resource placement."""
+	from horizons.constants import BUILDINGS
+
+	world = gui.session.world
+	coords = None
+	for (x, y), tile in world.full_map.items():
+		if tile.id != GROUND.DEFAULT_LAND[0] or tile.object is not None:
+			continue
+		if all(world.full_map.get((x + dx, y + dy)) is not None and
+		       world.full_map[(x + dx, y + dy)].id == GROUND.DEFAULT_LAND[0]
+		       for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+			coords = (x, y)
+			break
+	assert coords is not None
+
+	gui.trigger('editor_settings/water')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+	gui.cursor_click(*coords, 'left')
+
+	gui.trigger('editor_settings/default_land')
+	gui.cursor_click(*coords, 'left')
+
+	assert world.full_map[coords].id == GROUND.DEFAULT_LAND[0], world.full_map[coords].id
+
+	from horizons.util.shapes import Point
+	island = world.get_island(Point(*coords))
+	assert island is not None
+	assert gui.session.world_editor.can_place_resource(BUILDINGS.TREE, coords), (
+		island, world.full_map[coords].classes)
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	gui.cursor_click(*coords, 'left')
+
+	assert world.full_map[coords].object is not None
+	assert world.full_map[coords].object.id == BUILDINGS.TREE
+
+
+@editor_test
+def test_g_key_toggles_grid(gui):
+	grid = gui.session.view.renderer['GridRenderer']
+	before = grid.isEnabled()
+
+	gui.press_key(gui.Key.G)
+	assert grid.isEnabled() is not before
+
+	gui.press_key(gui.Key.G)
+	assert grid.isEnabled() is before
+
+
+@editor_test
+def test_place_tree_on_painted_water(gui):
+	"""Grass painted next to an island must be usable for resource placement."""
+	from horizons.constants import BUILDINGS
+
+	world = gui.session.world
+	coords = None
+	for (x, y), tile in world.full_map.items():
+		if tile.id > 0:
+			continue
+		neighbours = [world.full_map.get((x + dx, y + dy))
+		              for dx in (-1, 0, 1) for dy in (-1, 0, 1)]
+		if any(t is not None and t.id > 0 for t in neighbours):
+			coords = (x, y)
+			break
+	assert coords is not None
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+	gui.cursor_click(*coords, 'left')
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	gui.cursor_click(*coords, 'left')
+
+	assert world.full_map[coords].object is not None
+	assert world.full_map[coords].object.id == BUILDINGS.TREE
+
+
+@editor_test
+def test_place_tree_on_new_island(gui):
+	"""Land painted in open water gets an island and can carry resources."""
+	from horizons.constants import BUILDINGS
+	from horizons.util.shapes import Point
+
+	world = gui.session.world
+	coords = None
+	for (x, y), tile in world.full_map.items():
+		if tile.id > 0:
+			continue
+		if not (world.min_x + 8 < x < world.max_x - 8 and world.min_y + 8 < y < world.max_y - 8):
+			continue
+		if any(world.full_map.get((x + dx, y + dy)) is not None and
+		       world.full_map[(x + dx, y + dy)].id > 0
+		       for dx in range(-5, 6) for dy in range(-5, 6)):
+			continue
+		coords = (x, y)
+		break
+	assert coords is not None
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(5)
+	gui.cursor_click(*coords, 'left')
+
+	assert world.get_island(Point(*coords)) is not None
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	gui.cursor_click(*coords, 'left')
+
+	assert world.full_map[coords].object is not None
+	assert world.full_map[coords].object.id == BUILDINGS.TREE
+
+
+@editor_test
+def test_resource_stress_on_new_island(gui):
+	"""Placing, removing and ticking resources on a painted island must not crash."""
+	from horizons.util.shapes import Point
+
+	world = gui.session.world
+	coords = None
+	for (x, y), tile in world.full_map.items():
+		if tile.id > 0:
+			continue
+		if not (world.min_x + 8 < x < world.max_x - 8 and world.min_y + 8 < y < world.max_y - 8):
+			continue
+		if any(world.full_map.get((x + dx, y + dy)) is not None and
+		       world.full_map[(x + dx, y + dy)].id > 0
+		       for dx in range(-8, 9) for dy in range(-8, 9)):
+			continue
+		coords = (x, y)
+		break
+	assert coords is not None
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(6)
+	gui.cursor_click(*coords, 'left')
+
+	island = world.get_island(Point(*coords))
+	assert island is not None
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	for dx in range(-3, 4):
+		for dy in range(-3, 4):
+			gui.cursor_click(coords[0] + dx, coords[1] + dy, 'left')
+
+	gui.run(seconds=1)
+	island.check_wild_animal_population()
+
+	gui.cursor_click(*coords, 'right')
+	gui.run(seconds=1)
+
+
+@editor_test
+def test_drawing_a_ring_fills_its_interior(gui):
+	"""Painting an island outline must close the water holes inside it."""
+	import math
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+	for angle in range(0, 360, 15):
+		x = int(round(30 + 8 * math.cos(math.radians(angle))))
+		y = int(round(30 + 8 * math.sin(math.radians(angle))))
+		gui.cursor_click(x, y, 'left')
+
+	imap = gui.session.world_editor.intermediate_map
+	cx, cy = imap._get_intermediate_coords((30, 30))
+	for dx in range(-3, 4):
+		for dy in range(-3, 4):
+			assert imap._map[(cx + dx, cy + dy)] == 3, ((dx, dy), imap._map[(cx + dx, cy + dy)])
