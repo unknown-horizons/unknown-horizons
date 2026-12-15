@@ -118,10 +118,11 @@ class BuildingIndexer:
 		Returns the number of buildings in range of the position
 		@param coords: tuple, the center point
 		"""
-		if coords in self._map:
-			if self._changed:
-				self._update()
-			return self._map[coords].get_num_buildings_in_range()
+		if coords not in self._map:
+			return 0
+		if self._changed:
+			self._update()
+		return self._map[coords].get_num_buildings_in_range()
 
 
 class BuildingIndex:

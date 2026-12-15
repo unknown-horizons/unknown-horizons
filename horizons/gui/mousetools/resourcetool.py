@@ -22,7 +22,7 @@
 from fife import fife
 
 import horizons.globals
-from horizons.constants import BUILDINGS
+from horizons.constants import BUILDINGS, LAYERS
 
 from .navigationtool import NavigationTool
 
@@ -83,13 +83,16 @@ class ResourceTool(NavigationTool):
 		self._remove_coloring()
 		coords = self._get_tile(evt)
 		tile = self.session.world.full_map.get(coords)
-		if tile is None or not hasattr(tile, '_instance') or tile._instance is None:
+		if tile is None or getattr(tile, 'layer', None) != LAYERS.GROUND:
+			return
+		instance = getattr(tile, '_instance', None)
+		if instance is None:
 			return
 		if self.session.world_editor.can_place_resource(self._building_id, coords):
 			color = self.PLACEABLE_COLOR
 		else:
 			color = self.BLOCKED_COLOR
-		self._renderer.addColored(tile._instance, *color)
+		self._renderer.addColored(instance, *color)
 
 	def _remove_coloring(self):
 		self._renderer.removeAllColored()

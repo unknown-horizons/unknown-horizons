@@ -621,3 +621,78 @@ def test_painting_at_edge_grows_map(gui):
 	assert world.min_x == before[0] - 10
 	assert world.map_dimensions.left == world.min_x
 	assert (world.min_x, middle_y) in world.full_map
+
+
+@editor_test
+def test_tree_tool_on_water_does_not_crash(gui):
+	"""Hovering and clicking the tree tool on water must be a no-op."""
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+
+	water = next(coords for coords, tile in gui.session.world.full_map.items() if tile.id <= 0)
+	gui.cursor_move(*water)
+	gui.cursor_click(*water, 'left')
+
+
+@editor_test
+def test_tree_tool_hover_over_water_with_real_coords(gui):
+	"""Hovering water with the real camera mapping must not crash."""
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+
+	width = horizons.globals.fife.engine_settings.getScreenWidth()
+	height = horizons.globals.fife.engine_settings.getScreenHeight()
+	gui.cursor_map_coords.disable()
+	try:
+		checked = 0
+		for coords, tile in gui.session.world.full_map.items():
+			if tile.id > 0:
+				continue
+			screen = gui.session.view.cam.toScreenCoordinates(
+				fife.ExactModelCoordinate(coords[0], coords[1]))
+			if not (0 <= screen.x < width - 300 and 0 <= screen.y < height):
+				continue
+			print('hover water', coords, int(screen.x), int(screen.y), flush=True)
+			gui.cursor_move(int(screen.x), int(screen.y))
+			checked += 1
+			if checked >= 200:
+				break
+		assert checked > 0
+	finally:
+		gui.cursor_map_coords.enable()
+
+
+@editor_test
+def test_editor_does_not_spawn_wild_animals(gui):
+	"""The editor must not run the wild animal simulation."""
+	from horizons.util.shapes import Point
+
+	world = gui.session.world
+	coords = None
+	for (x, y), tile in world.full_map.items():
+		if tile.id > 0:
+			continue
+		if not (world.min_x + 8 < x < world.max_x - 8 and world.min_y + 8 < y < world.max_y - 8):
+			continue
+		if any(world.full_map.get((x + dx, y + dy)) is not None and
+		       world.full_map[(x + dx, y + dy)].id > 0
+		       for dx in range(-5, 6) for dy in range(-5, 6)):
+			continue
+		coords = (x, y)
+		break
+	assert coords is not None
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(5)
+	gui.cursor_click(*coords, 'left')
+
+	island = world.get_island(Point(*coords))
+	assert island is not None
+
+	gui.session.ingame_gui._settings_tab.show_tab(1)
+	gui.trigger('editor_resources/tree')
+	gui.cursor_click(*coords, 'left')
+	assert world.full_map[coords].object is not None
+
+	island.check_wild_animal_population()
+	assert not island.wild_animals

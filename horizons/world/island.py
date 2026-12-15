@@ -483,6 +483,8 @@ class Island(BuildingOwner, WorldObject):
 
 	def check_wild_animal_population(self):
 		"""Creates a wild animal if they died out."""
+		if getattr(self.session, 'is_editor', False):
+			return
 		self.log.debug("Checking wild animal population: %s", len(self.wild_animals))
 		if self.wild_animals:
 			# Some animals still alive, nothing to revive.

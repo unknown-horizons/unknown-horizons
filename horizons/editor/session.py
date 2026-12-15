@@ -35,6 +35,7 @@ class EditorSession(Session):
 	def __init__(self, *args, **kwargs):
 		kwargs['ingame_gui_class'] = IngameGui
 		super().__init__(*args, **kwargs)
+		self.is_editor = True
 		self.world_editor = None
 
 	def create_manager(self):
