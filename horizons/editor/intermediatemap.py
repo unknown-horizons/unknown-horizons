@@ -34,6 +34,8 @@ class IntermediateMap:
 	def __init__(self, world):
 		self.world = world
 		self.session = world.session
+		self._stroke_touched = None
+		self._stroke_painted_land = False
 		self._init_map()
 
 	def _get_tile_repr(self, coords):
@@ -158,53 +160,131 @@ class IntermediateMap:
 							candidates.add((bx, by))
 		return modified_all
 
-	#: A low region larger than this is treated as open water, not a hole.
+	#: A water region larger than this is treated as open water, not a hole.
 	MAX_HOLE_SIZE = 4000
+	#: How far around a stroke to look for enclosed water.
+	HOLE_SEARCH_MARGIN = 4
 
-	def _fill_enclosed_holes(self, source_coords, target):
-		"""Fill low regions that are fully enclosed by corners of *target* height.
+	def _tile_exists(self, tile):
+		x, y = tile
+		return all((x + dx, y + dy) in self._map for dx in (0, 1) for dy in (0, 1))
 
-		Drawing an island outline otherwise leaves the interior as water holes.
-		Only land painting is filled; open water is discarded by the size cap.
+	def _is_water_tile(self, tile):
+		"""A tile is water if its lowest corner is deep or shallow water."""
+		x, y = tile
+		block = [self._map.get((x + dx, y + dy)) for dx in (0, 1) for dy in (0, 1)]
+		if any(value is None for value in block):
+			return False
+		return min(block) <= 1
+
+	def begin_stroke(self):
+		"""Start tracking the corners painted by one mouse stroke."""
+		self._stroke_touched = set()
+		self._stroke_painted_land = False
+
+	def cancel_stroke(self):
+		self._stroke_touched = None
+		self._stroke_painted_land = False
+
+	def finish_stroke(self):
+		"""Fill water holes enclosed by a land stroke."""
+		touched = self._stroke_touched
+		painted_land = self._stroke_painted_land
+		self._stroke_touched = None
+		self._stroke_painted_land = False
+
+		if not touched or not painted_land:
+			return
+
+		filled = self._fill_enclosed_holes(touched)
+		if filled:
+			# the fill boundary needs the same smoothing as a normal stroke
+			changed = set(filled)
+			changed |= self._clamp_around(filled, 3)
+			changed |= self._resolve_saddles(changed, 3)
+			self._render_corners(changed)
+
+	def _compute_ocean(self):
+		"""Returns the water tiles reachable from the canvas border."""
+		ocean = set()
+		width = self.max_x + 1
+		height = self.max_y + 1
+
+		border = set()
+		for x in range(width + 1):
+			border.add((x, 0))
+			border.add((x, height))
+		for y in range(height + 1):
+			border.add((0, y))
+			border.add((width, y))
+
+		for start in border:
+			if start in ocean or not self._tile_exists(start) or not self._is_water_tile(start):
+				continue
+			queue = [start]
+			while queue:
+				tile = queue.pop()
+				if tile in ocean:
+					continue
+				if not self._tile_exists(tile) or not self._is_water_tile(tile):
+					continue
+				ocean.add(tile)
+				x, y = tile
+				queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+		return ocean
+
+	def _fill_enclosed_holes(self, touched):
+		"""Turn water regions enclosed by the stroke into solid land.
+
+		A tile is water while its lowest corner is 0/1.  The ocean is every
+		water tile reachable from the canvas border, so a region outside it is
+		enclosed by land - a thin ramp or a sand beach both count as the wall.
 		"""
-		if target != 3:
-			return set()
+		ocean = self._compute_ocean()
+		margin = self.HOLE_SEARCH_MARGIN
+
+		candidates = set()
+		for (cx, cy) in touched:
+			for dx in range(-margin, margin + 1):
+				for dy in range(-margin, margin + 1):
+					tile = (cx + dx, cy + dy)
+					if tile in ocean:
+						continue
+					if self._tile_exists(tile) and self._is_water_tile(tile):
+						candidates.add(tile)
 
 		visited = set()
 		filled = set()
-		for (sx, sy) in source_coords:
-			for dx in (-1, 0, 1):
-				for dy in (-1, 0, 1):
-					start = (sx + dx, sy + dy)
-					if start in visited or self._map.get(start, target) >= target:
-						continue
+		for seed in sorted(candidates):
+			if seed in visited:
+				continue
 
-					region = set()
-					queue = [start]
-					open_region = False
-					while queue:
-						current = queue.pop()
-						if current in region:
-							continue
-						value = self._map.get(current)
-						if value is None:  # outside the canvas
-							open_region = True
-							break
-						if value >= target:
-							continue
-						region.add(current)
-						if len(region) > self.MAX_HOLE_SIZE:
-							open_region = True
-							break
-						x, y = current
-						queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1),
-						              (x + 1, y + 1), (x + 1, y - 1), (x - 1, y + 1), (x - 1, y - 1)))
+			region = set()
+			queue = [seed]
+			too_big = False
+			while queue:
+				tile = queue.pop()
+				if tile in region or tile in ocean:
+					continue
+				if not self._tile_exists(tile) or not self._is_water_tile(tile):
+					continue
+				region.add(tile)
+				if len(region) > self.MAX_HOLE_SIZE:
+					too_big = True
+					break
+				x, y = tile
+				queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
 
-					visited |= region
-					if not open_region and region:
-						for coords in region:
-							self._map[coords] = target
-						filled |= region
+			visited |= region
+			if too_big or not region:
+				continue
+			for (tx, ty) in region:
+				for dx in (0, 1):
+					for dy in (0, 1):
+						corner = (tx + dx, ty + dy)
+						if self._map[corner] < 3:
+							self._map[corner] = 3
+							filled.add(corner)
 		return filled
 
 	def set_south_east_corner(self, raw_coords_list, tile_details):
@@ -230,8 +310,15 @@ class IntermediateMap:
 
 		changed |= self._clamp_around(initial_coords_list, new_type)
 		changed |= self._resolve_saddles(set(initial_coords_list) | changed, new_type)
-		changed |= self._fill_enclosed_holes(initial_coords_list, new_type)
 
+		self._render_corners(changed)
+
+		if self._stroke_touched is not None:
+			self._stroke_touched |= changed
+			if new_type == 3:
+				self._stroke_painted_land = True
+
+	def _render_corners(self, changed):
 		to_render = set()
 		for x, y in changed:
 			for bx in (x - 1, x):

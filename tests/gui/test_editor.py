@@ -555,3 +555,27 @@ def test_drawing_a_ring_fills_its_interior(gui):
 	for dx in range(-3, 4):
 		for dy in range(-3, 4):
 			assert imap._map[(cx + dx, cy + dy)] == 3, ((dx, dy), imap._map[(cx + dx, cy + dy)])
+
+
+@editor_test
+def test_ring_drawn_by_dragging_has_no_interior_holes(gui):
+	"""Dragging a full circle must not leave water holes inside the island."""
+	import math
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+
+	points = [(int(round(30 + 8 * math.cos(math.radians(a)))),
+	           int(round(30 + 8 * math.sin(math.radians(a))))) for a in range(0, 361, 10)]
+	gui.cursor_move(*points[0])
+	gui.cursor_press_button(*points[0], 'left')
+	for point in points[1:]:
+		gui.cursor.mouseDragged(gui._make_mouse_event(*point, 'left'))
+	gui.cursor_release_button(*points[-1], 'left')
+
+	world = gui.session.world
+	for x in range(25, 36):
+		for y in range(25, 36):
+			if (x - 30) ** 2 + (y - 30) ** 2 <= 4 * 4:
+				assert world.full_map[(x, y)].id == GROUND.DEFAULT_LAND[0], (
+					(x, y), world.full_map[(x, y)].id)

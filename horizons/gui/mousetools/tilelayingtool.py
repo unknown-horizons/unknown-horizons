@@ -79,11 +79,13 @@ class TileLayingTool(NavigationTool):
 	def remove(self):
 		self._remove_coloring()
 		self._last_pos = None
+		self.session.world_editor.intermediate_map.cancel_stroke()
 		self._grid_renderer.setEnabled(self._grid_was_enabled)
 		horizons.globals.fife.set_cursor_image('default')
 		super().remove()
 
 	def on_escape(self):
+		self.session.world_editor.intermediate_map.cancel_stroke()
 		self.session.ingame_gui.set_cursor()
 
 	def mouseMoved(self, evt):
@@ -134,6 +136,7 @@ class TileLayingTool(NavigationTool):
 
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT and not evt.isConsumedByWidgets():
+			self.session.world_editor.intermediate_map.begin_stroke()
 			coords = self.get_world_location(evt).to_tuple()
 			self._last_pos = coords
 			self._place_tile(coords)
@@ -161,6 +164,7 @@ class TileLayingTool(NavigationTool):
 	def mouseReleased(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT:
 			self._last_pos = None
+			self.session.world_editor.intermediate_map.finish_stroke()
 		super().mouseReleased(evt)
 
 	def update_coloring(self, evt):

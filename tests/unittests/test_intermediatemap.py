@@ -224,10 +224,12 @@ def test_ring_stroke_fills_enclosed_interior():
 	import math
 
 	world, imap = make_map(40, 40)
+	imap.begin_stroke()
 	for angle in range(0, 360, 5):
 		x = int(round(20 + 8 * math.cos(math.radians(angle))))
 		y = int(round(20 + 8 * math.sin(math.radians(angle))))
 		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
 
 	for dx in range(-4, 5):
 		for dy in range(-4, 5):
@@ -238,12 +240,35 @@ def test_ring_stroke_fills_enclosed_interior():
 
 def test_fill_does_not_cross_an_open_coast():
 	world, imap = make_map(40, 40)
+	imap.begin_stroke()
 	# an open arc, not a closed ring
 	for angle in range(0, 180, 5):
 		import math
 		x = int(round(20 + 10 * math.cos(math.radians(angle))))
 		y = int(round(20 + 10 * math.sin(math.radians(angle))))
 		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
 
 	# the water inside the arc is connected to the ocean and must stay water
 	assert imap._map[(20, 18)] == 0
+
+
+def test_grass_fill_inside_sand_ring():
+	import math
+
+	world, imap = make_map(50, 50)
+	imap.begin_stroke()
+	for angle in range(0, 360, 5):
+		x = int(round(25 + 10 * math.cos(math.radians(angle))))
+		y = int(round(25 + 10 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.SAND)
+
+	# painting grass inside a beach-enclosed island fills the interior
+	imap.set_south_east_corner(circle(25, 25, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	for dx in range(-5, 6):
+		for dy in range(-5, 6):
+			if dx * dx + dy * dy <= 25:
+				assert imap._map[(25 + dx, 25 + dy)] == 3, (
+					(dx, dy), imap._map[(25 + dx, 25 + dy)])
