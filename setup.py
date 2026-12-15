@@ -37,9 +37,8 @@ from setuptools.command.build import build
 sys.path.insert(0, os.path.realpath(os.path.dirname(__file__)))
 
 import horizons
-from horizons.constants import VERSION
-
 from development.translation_stats import build_stats, write_stats
+from horizons.constants import VERSION
 
 # Ensure we are in the correct directory
 os.chdir(os.path.realpath(os.path.dirname(__file__)))
