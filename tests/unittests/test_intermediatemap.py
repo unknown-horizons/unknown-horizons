@@ -270,5 +270,6 @@ def test_grass_fill_inside_sand_ring():
 	for dx in range(-5, 6):
 		for dy in range(-5, 6):
 			if dx * dx + dy * dy <= 25:
-				assert imap._map[(25 + dx, 25 + dy)] == 3, (
+				assert imap._map[(25 + dx, 25 + dy)] >= 2, (
 					(dx, dy), imap._map[(25 + dx, 25 + dy)])
+	assert imap._map[(25, 25)] == 3

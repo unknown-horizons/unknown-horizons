@@ -204,87 +204,81 @@ class IntermediateMap:
 			changed |= self._resolve_saddles(changed, 3)
 			self._render_corners(changed)
 
-	def _compute_ocean(self):
-		"""Returns the water tiles reachable from the canvas border."""
-		ocean = set()
-		width = self.max_x + 1
-		height = self.max_y + 1
+	def _compute_outside(self):
+		"""Returns the low corners reachable from the canvas border.
 
-		border = set()
-		for x in range(width + 1):
-			border.add((x, 0))
-			border.add((x, height))
-		for y in range(height + 1):
-			border.add((0, y))
-			border.add((width, y))
+		A corner at height 2 (sand) or 3 (grass) is a wall, so the inside of a
+		drawn island is not part of the result even when its rim is only a ramp.
+		"""
+		outside = set()
+		width = self.max_x + 2
+		height = self.max_y + 2
 
-		for start in border:
-			if start in ocean or not self._tile_exists(start) or not self._is_water_tile(start):
+		queue = []
+		for x in range(width):
+			queue.append((x, 0))
+			queue.append((x, height - 1))
+		for y in range(height):
+			queue.append((0, y))
+			queue.append((width - 1, y))
+
+		while queue:
+			corner = queue.pop()
+			if corner in outside or corner not in self._map:
 				continue
-			queue = [start]
-			while queue:
-				tile = queue.pop()
-				if tile in ocean:
-					continue
-				if not self._tile_exists(tile) or not self._is_water_tile(tile):
-					continue
-				ocean.add(tile)
-				x, y = tile
-				queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
-		return ocean
+			if self._map[corner] >= 2:
+				continue
+			outside.add(corner)
+			x, y = corner
+			queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+		return outside
 
 	def _fill_enclosed_holes(self, touched):
-		"""Turn water regions enclosed by the stroke into solid land.
+		"""Turn water corners enclosed by the stroke into solid land.
 
-		A tile is water while its lowest corner is 0/1.  The ocean is every
-		water tile reachable from the canvas border, so a region outside it is
-		enclosed by land - a thin ramp or a sand beach both count as the wall.
+		The outside is every low corner reachable from the canvas border with
+		sand/grass as walls.  Anything low that is not outside is enclosed and
+		gets filled (size-capped), which closes the interior of a drawn ring.
 		"""
-		ocean = self._compute_ocean()
+		outside = self._compute_outside()
 		margin = self.HOLE_SEARCH_MARGIN
 
-		candidates = set()
-		for (cx, cy) in touched:
-			for dx in range(-margin, margin + 1):
-				for dy in range(-margin, margin + 1):
-					tile = (cx + dx, cy + dy)
-					if tile in ocean:
-						continue
-					if self._tile_exists(tile) and self._is_water_tile(tile):
-						candidates.add(tile)
+		min_x = min(x for (x, y) in touched) - margin
+		max_x = max(x for (x, y) in touched) + margin
+		min_y = min(y for (x, y) in touched) - margin
+		max_y = max(y for (x, y) in touched) + margin
 
-		visited = set()
+		visited = set(outside)
 		filled = set()
-		for seed in sorted(candidates):
-			if seed in visited:
-				continue
-
-			region = set()
-			queue = [seed]
-			too_big = False
-			while queue:
-				tile = queue.pop()
-				if tile in region or tile in ocean:
+		for y in range(min_y, max_y + 1):
+			for x in range(min_x, max_x + 1):
+				start = (x, y)
+				if start in visited or start not in self._map or self._map[start] >= 2:
 					continue
-				if not self._tile_exists(tile) or not self._is_water_tile(tile):
-					continue
-				region.add(tile)
-				if len(region) > self.MAX_HOLE_SIZE:
-					too_big = True
-					break
-				x, y = tile
-				queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
 
-			visited |= region
-			if too_big or not region:
-				continue
-			for (tx, ty) in region:
-				for dx in (0, 1):
-					for dy in (0, 1):
-						corner = (tx + dx, ty + dy)
-						if self._map[corner] < 3:
-							self._map[corner] = 3
-							filled.add(corner)
+				region = set()
+				queue = [start]
+				too_big = False
+				while queue:
+					corner = queue.pop()
+					if corner in region or corner in outside:
+						continue
+					value = self._map.get(corner)
+					if value is None or value >= 2:
+						continue
+					region.add(corner)
+					if len(region) > self.MAX_HOLE_SIZE:
+						too_big = True
+						break
+					cx, cy = corner
+					queue.extend(((cx + 1, cy), (cx - 1, cy), (cx, cy + 1), (cx, cy - 1)))
+
+				visited |= region
+				if too_big or not region:
+					continue
+				for corner in region:
+					self._map[corner] = 3
+					filled.add(corner)
 		return filled
 
 	def set_south_east_corner(self, raw_coords_list, tile_details):
