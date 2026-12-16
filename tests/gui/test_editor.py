@@ -812,7 +812,7 @@ def test_solid_grass_pixels_are_green(gui):
 	width, height = image.size
 	sampled = 0
 	bad = []
-	for (x, y), tile in world.full_map.items():
+	for (x, y) in world.full_map:
 		ix = x - world.min_x
 		iy = y - world.min_y
 		block = [gui.session.world_editor.intermediate_map._map.get((ix + dx, iy + dy))
