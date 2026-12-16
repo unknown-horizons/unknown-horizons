@@ -39,10 +39,14 @@ class FakeWorldEditor:
 	def __init__(self):
 		self.placed = {}
 		self.batches = []
+		self.world = None
 
 	def apply_tile_changes(self, changes):
 		self.batches.append(dict(changes))
 		self.placed.update(changes)
+		if self.world is not None:
+			for coords, (gid, shape, rotation) in changes.items():
+				self.world.full_map[coords] = FakeTile(gid, shape, rotation)
 
 
 class FakeSession:
@@ -61,6 +65,7 @@ class FakeWorld:
 
 def make_map(width=20, height=20):
 	world = FakeWorld(width, height)
+	world.session.world_editor.world = world
 	return world, IntermediateMap(world)
 
 
@@ -335,3 +340,38 @@ def test_resize_only_grows():
 	world, imap = make_map(20, 20)
 	with pytest.raises(ValueError):
 		imap.resize(world.min_x + 1, world.min_y, world.max_x, world.max_y)
+
+
+def test_get_tile_repr_is_inverse_of_update_tile():
+	patterns = [
+		(0, 1, 0, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1),
+		(0, 1, 1, 1), (1, 1, 0, 1), (1, 1, 1, 0), (1, 0, 1, 1),
+		(0, 0, 0, 1), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0),
+	]
+	for minimum in (0, 1, 2):
+		for pattern in patterns:
+			block = tuple(value + minimum for value in pattern)
+			world, imap = make_map(30, 30)
+			x = y = 10
+			imap._map[(x, y)] = block[0]
+			imap._map[(x + 1, y)] = block[1]
+			imap._map[(x, y + 1)] = block[2]
+			imap._map[(x + 1, y + 1)] = block[3]
+			change = imap._update_tile(x, y)
+			if change is None:
+				continue
+			coords, (gid, shape, rotation) = change
+			world.full_map[coords] = FakeTile(gid, shape, rotation)
+			assert imap._get_tile_repr(coords) == block[0], (block, gid, shape, rotation)
+
+
+def test_sync_tiles_repairs_stale_ground():
+	world, imap = make_map(30, 30)
+	imap.set_south_east_corner(circle(15, 15, 3), GROUND.DEFAULT_LAND)
+	coords = (15, 15)
+	assert world.full_map[coords].id == 3
+
+	world.full_map[coords] = FakeTile(0)
+	imap._sync_tiles({coords})
+
+	assert world.full_map[coords].id == 3

@@ -126,6 +126,10 @@ class Island(BuildingOwner, WorldObject):
 		self.num_trees = 0
 
 		if not preview:
+			# path nodes must exist before settlements/buildings are loaded
+			self.path_nodes = IslandPathNodes(self)
+			self.barrier_nodes = IslandBarrierNodes(self)
+
 			# Create building indexers.
 			from horizons.world.units.animal import WildAnimal
 			self.building_indexers = {}
@@ -159,10 +163,6 @@ class Island(BuildingOwner, WorldObject):
 		buildings = db("SELECT rowid, type FROM building WHERE location = ?", island_id)
 		for (building_worldid, building_typeid) in buildings:
 			load_building(self.session, db, building_typeid, building_worldid)
-
-		# This isn't needed for map previews, but it is in actual games.
-		self.path_nodes = IslandPathNodes(self)
-		self.barrier_nodes = IslandBarrierNodes(self)
 
 		# Repopulate wild animals every 2 mins if they die out.
 		Scheduler().add_new_object(self.check_wild_animal_population, self,

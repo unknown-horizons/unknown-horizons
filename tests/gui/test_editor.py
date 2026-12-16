@@ -578,7 +578,7 @@ def test_ring_drawn_by_dragging_has_no_interior_holes(gui):
 		for y in range(31, 50):
 			if (x - 40) ** 2 + (y - 40) ** 2 <= 10 * 10:
 				# 0/1 are water, 2/5 are water-to-land transitions
-				assert world.full_map[(x, y)].id not in (0, 1, 2, 5), (
+				assert not is_water_tile(world.full_map[(x, y)]), (
 					(x, y), world.full_map[(x, y)].id)
 
 
@@ -604,7 +604,7 @@ def test_ring_on_water_with_small_brush(gui):
 
 	world = gui.session.world
 	water = [(x, y) for x in range(-20, 21) for y in range(-20, 21)
-	         if x * x + y * y <= 20 * 20 and world.full_map[(x, y)].id in (0, 1, 2, 5)]
+	         if x * x + y * y <= 20 * 20 and is_water_tile(world.full_map[(x, y)])]
 	assert not water, (len(water), water[:10])
 
 
@@ -696,3 +696,136 @@ def test_editor_does_not_spawn_wild_animals(gui):
 
 	island.check_wild_animal_population()
 	assert not island.wild_animals
+
+
+@water_editor_test
+def test_ring_with_gap_leaves_holes(gui):
+	"""Reproduce: a nearly closed circle leaves water inside."""
+	import math
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(2)
+
+	# stop 30 degrees early, like a human missing the start point
+	points = [(int(round(30 * math.cos(math.radians(a)))),
+	           int(round(30 * math.sin(math.radians(a))))) for a in range(0, 330, 5)]
+	gui.cursor_move(*points[0])
+	gui.cursor_press_button(*points[0], 'left')
+	for point in points[1:]:
+		gui.cursor.mouseDragged(gui._make_mouse_event(*point, 'left'))
+	gui.cursor_release_button(*points[-1], 'left')
+
+	world = gui.session.world
+	water = [(x, y) for x in range(-20, 21) for y in range(-20, 21)
+	         if x * x + y * y <= 20 * 20 and is_water_tile(world.full_map[(x, y)])]
+	print('interior water tiles:', len(water), water[:10], flush=True)
+	assert water
+
+
+def is_water_tile(tile):
+	"""Water-ish ground: deep/shallow water, their coast transitions and fake water."""
+	return tile.id <= 0 or tile.id in (1, 2, 5)
+
+
+@water_editor_test
+def test_spiral_fill_leaves_holes(gui):
+	"""Reproduce: filling a circle by spiralling leaves water holes."""
+	import math
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+
+	points = []
+	for radius in range(30, 4, -4):
+		for angle in range(0, 360, 5):
+			points.append((int(round(radius * math.cos(math.radians(angle)))),
+			               int(round(radius * math.sin(math.radians(angle))))))
+
+	gui.cursor_move(*points[0])
+	gui.cursor_press_button(*points[0], 'left')
+	for point in points[1:]:
+		gui.cursor.mouseDragged(gui._make_mouse_event(*point, 'left'))
+	gui.cursor_release_button(*points[-1], 'left')
+
+	world = gui.session.world
+	bare = [(x, y, world.full_map[(x, y)].id) for x in range(-25, 26) for y in range(-25, 26)
+	        if x * x + y * y <= 20 * 20 and world.full_map[(x, y)].id != 3]
+	print('spiral non-solid interior:', len(bare), bare[:15], flush=True)
+	assert not bare, len(bare)
+
+
+SMALL_MAP = os.path.join(os.path.dirname(__file__), 'ingame', 'fixtures', 'empty-map-50.sqlite')
+small_editor_test = gui_test(additional_cmdline=["--edit-map", SMALL_MAP])
+
+
+@small_editor_test
+def test_ring_on_small_fresh_map(gui):
+	"""A circle on a fresh 50x50 map must be a solid island."""
+	import math
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+
+	points = [(int(round(15 * math.cos(math.radians(a)))),
+	           int(round(15 * math.sin(math.radians(a))))) for a in range(0, 361, 5)]
+	gui.cursor_move(*points[0])
+	gui.cursor_press_button(*points[0], 'left')
+	for point in points[1:]:
+		gui.cursor.mouseDragged(gui._make_mouse_event(*point, 'left'))
+	gui.cursor_release_button(*points[-1], 'left')
+
+	world = gui.session.world
+	bare = [(x, y, world.full_map[(x, y)].id) for x in range(-10, 11) for y in range(-10, 11)
+	        if x * x + y * y <= 10 * 10 and world.full_map[(x, y)].id != 3]
+	print('small fresh map non-solid interior:', len(bare), bare[:15], flush=True)
+	assert not bare, len(bare)
+
+
+@water_editor_test
+def test_solid_grass_pixels_are_green(gui):
+	"""Correlate the framebuffer with the corner field: solid tiles must be green."""
+	import math
+
+	from PIL import Image
+
+	gui.trigger('editor_settings/default_land')
+	gui.find('editor_settings/brush_size_slider').slide(3)
+
+	points = []
+	for radius in range(20, 2, -3):
+		for angle in range(0, 360, 10):
+			points.append((int(round(radius * math.cos(math.radians(angle)))),
+			               int(round(radius * math.sin(math.radians(angle))))))
+	gui.cursor_move(*points[0])
+	gui.cursor_press_button(*points[0], 'left')
+	for point in points[1:]:
+		gui.cursor.mouseDragged(gui._make_mouse_event(*point, 'left'))
+	gui.cursor_release_button(*points[-1], 'left')
+	gui.run()
+
+	path = '/tmp/opencode/editor-correlation.png'
+	horizons.globals.fife.engine.getRenderBackend().captureScreen(path)
+	image = Image.open(path).convert('RGB')
+
+	world = gui.session.world
+	cam = gui.session.view.cam
+	width, height = image.size
+	sampled = 0
+	bad = []
+	for (x, y), tile in world.full_map.items():
+		ix = x - world.min_x
+		iy = y - world.min_y
+		block = [gui.session.world_editor.intermediate_map._map.get((ix + dx, iy + dy))
+		         for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1))]
+		if any(value is None for value in block) or min(block) < 3:
+			continue
+		screen = cam.toScreenCoordinates(fife.ExactModelCoordinate(x + 0.5, y + 0.5))
+		px, py = int(screen.x), int(screen.y)
+		if not (0 <= px < width - 300 and 0 <= py < height):
+			continue
+		sampled += 1
+		r, g, b = image.getpixel((px, py))
+		if g < b or g < 60:
+			bad.append(((x, y), (r, g, b)))
+	assert sampled > 100, sampled
+	assert not bad, (len(bad), bad[:10])

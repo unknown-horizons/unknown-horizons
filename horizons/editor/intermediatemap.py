@@ -57,12 +57,15 @@ class IntermediateMap:
 		else:
 			offset = 0 if tile.id == 2 else (1 if tile.id == 5 else 2)
 			rotation = tile.rotation // 90
+			# _init_map stores this value at (x, y), the tile's north-west corner,
+			# so return that corner of the block (index 0 of the table in
+			# _update_tile), not any of the others.
 			if tile.shape == 'straight':
-				return offset + (1, 0, 0, 1)[rotation] # 2 low, 2 high
+				return offset + (0, 1, 1, 0)[rotation] # 2 low, 2 high
 			elif tile.shape == 'curve_in':
-				return offset + (1, 1, 0, 1)[rotation] # 1 low, 3 high
+				return offset + (0, 1, 1, 1)[rotation] # 1 low, 3 high
 			else:
-				return offset + (1, 0, 0, 0)[rotation] # 3 low, 1 high
+				return offset + (0, 0, 1, 0)[rotation] # 3 low, 1 high
 
 	def _init_map(self):
 		self._map = {}
@@ -234,6 +237,9 @@ class IntermediateMap:
 			return
 
 		filled = self._fill_enclosed_holes(touched)
+		# a second pass with grass as the only wall removes the leftover
+		# beach-level notches between overlapping brush laps
+		filled |= self._fill_enclosed_holes(touched, barrier=3)
 		if filled:
 			# the fill boundary needs the same smoothing as a normal stroke
 			changed = set(filled)
@@ -241,11 +247,37 @@ class IntermediateMap:
 			changed |= self._resolve_saddles(changed, 3)
 			self._render_corners(changed)
 
-	def _compute_outside(self):
+		# Repair any tile that no longer matches the corner field. Cheap: only
+		# the tiles sharing a touched corner are re-derived, and unchanged
+		# ones are skipped by apply_tile_changes.
+		area = set()
+		for (x, y) in touched:
+			for dx in (-1, 0):
+				for dy in (-1, 0):
+					area.add((x + dx, y + dy))
+		self._sync_tiles(area)
+
+	def _sync_tiles(self, coords_set):
+		"""Re-derive the rendered tile for coordinates that may be stale."""
+		changes = {}
+		for (x, y) in coords_set:
+			if (x, y) not in self._map or (x + 1, y + 1) not in self._map:
+				continue
+			change = self._update_tile(x, y)
+			if change is None:
+				continue
+			tile = self.world.full_map.get(change[0])
+			if tile is not None and (tile.id, tile.shape, tile.rotation) == change[1]:
+				continue
+			changes[change[0]] = change[1]
+		if changes:
+			self.session.world_editor.apply_tile_changes(changes)
+
+	def _compute_outside(self, barrier=2):
 		"""Returns the low corners reachable from the canvas border.
 
-		A corner at height 2 (sand) or 3 (grass) is a wall, so the inside of a
-		drawn island is not part of the result even when its rim is only a ramp.
+		Corner height *barrier* and above is a wall, so the inside of a drawn
+		island is not part of the result even when its rim is only a ramp.
 		"""
 		outside = set()
 		width = self.max_x + 2
@@ -263,21 +295,21 @@ class IntermediateMap:
 			corner = queue.pop()
 			if corner in outside or corner not in self._map:
 				continue
-			if self._map[corner] >= 2:
+			if self._map[corner] >= barrier:
 				continue
 			outside.add(corner)
 			x, y = corner
 			queue.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
 		return outside
 
-	def _fill_enclosed_holes(self, touched):
-		"""Turn water corners enclosed by the stroke into solid land.
+	def _fill_enclosed_holes(self, touched, barrier=2):
+		"""Turn water corners enclosed by land into solid land.
 
 		The outside is every low corner reachable from the canvas border with
-		sand/grass as walls.  Anything low that is not outside is enclosed and
-		gets filled (size-capped), which closes the interior of a drawn ring.
+		corners at *barrier* or above as walls.  Anything below the barrier that
+		is not outside is enclosed and gets filled (size-capped).
 		"""
-		outside = self._compute_outside()
+		outside = self._compute_outside(barrier)
 		margin = self.HOLE_SEARCH_MARGIN
 
 		min_x = min(x for (x, y) in touched) - margin
@@ -290,7 +322,7 @@ class IntermediateMap:
 		for y in range(min_y, max_y + 1):
 			for x in range(min_x, max_x + 1):
 				start = (x, y)
-				if start in visited or start not in self._map or self._map[start] >= 2:
+				if start in visited or start not in self._map or self._map[start] >= barrier:
 					continue
 
 				region = set()
@@ -301,7 +333,7 @@ class IntermediateMap:
 					if corner in region or corner in outside:
 						continue
 					value = self._map.get(corner)
-					if value is None or value >= 2:
+					if value is None or value >= barrier:
 						continue
 					region.add(corner)
 					if len(region) > self.MAX_HOLE_SIZE:
