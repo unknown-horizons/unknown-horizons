@@ -2,3 +2,5 @@ include unknown-horizons
 include run_uh.py
 recursive-include content *
 recursive-include po/uh *.po *.pot
+include development/__init__.py
+include development/translation_stats.py

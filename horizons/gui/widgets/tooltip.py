@@ -29,13 +29,19 @@ import horizons.globals
 from horizons.extscheduler import ExtScheduler
 from horizons.gui.util import get_res_icon_path
 from horizons.gui.widgets.icongroup import TooltipBG
-from horizons.gui.widgets.tooltip_sizing import center_tile_count, clamp_center_tiles
+from horizons.gui.widgets.tooltip_sizing import (
+	center_tile_count,
+	clamp_center_tiles,
+	fit_label_width,
+)
 
 PREFERRED_MAX_WIDTH = 400
 SCREEN_WIDTH_FRACTION = 0.6
 SCREEN_MARGIN = 5
 TOOLTIP_H_PADDING = 10
 MIN_LABEL_WIDTH = 40
+# The wrapping label's text area is a few pixels narrower than its width.
+TOOLTIP_LABEL_SLACK = 12
 
 
 def _get_screen_width():
@@ -207,7 +213,8 @@ class _Tooltip:
 		# has to come from a non-wrapping probe.
 		self.probe.text = tooltip
 		self.probe.adaptLayout()
-		label_width = max(MIN_LABEL_WIDTH, min(self.probe.width, max_label_width))
+		label_width = fit_label_width(
+			self.probe.width, max_label_width, MIN_LABEL_WIDTH, TOOLTIP_LABEL_SLACK)
 
 		# The label wraps at its parent's width, so give the ABox a wide canvas
 		# before measuring; it is resized to the content below.
@@ -216,13 +223,16 @@ class _Tooltip:
 		self.label.text = tooltip
 		self.label.adaptLayout()
 
+		# Use the measured widths instead of the label's own layout size: on the
+		# first layout pass of a newly shown tooltip the label still reports
+		# its previous text size.
 		content_width = max(
-			self.label.position[0] + self.label.width,
+			self.label.position[0] + label_width,
 			self.iconbox.position[0] + self.iconbox.width,
 		) + self.label.position[0]
 
 		content_height = max(
-			self.label.position[1] + self.label.height,
+			self.label.position[1] + self.probe.height,
 			self.iconbox.position[1] + self.iconbox.height,
 		) + self.label.position[1]
 

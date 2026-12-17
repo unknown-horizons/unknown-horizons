@@ -297,3 +297,13 @@ class View(ChangeListener):
 
 			rect = fife.Rect(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
 			layer.getCellCache().setSize(rect)
+
+	def set_layer_size(self, min_x, min_y, max_x, max_y):
+		"""Resize the cell caches to the given map rectangle (editor growth)."""
+		rect = fife.Rect(min_x, min_y, max_x - min_x + 1, max_y - min_y + 1)
+		for layer_id, layer in enumerate(self.layers):
+			if not layer.getCellCache():
+				continue
+			if layer_id == LAYERS.WATER:
+				continue  # static water layer, see resize_layers
+			layer.getCellCache().setSize(rect)

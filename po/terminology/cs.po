@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Unknown Horizons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2012-12-04 23:52+0200\n"
 "PO-Revision-Date: 2013-03-08 11:47+0000\n"
@@ -11,8 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Pootle 2.5.0-rc1\n"
-"X-POOTLE-MTIME: 1362743261.0\n"
 
 msgid "game"
 msgstr "hra"
@@ -980,9 +979,6 @@ msgstr "vešel"
 msgid "expenses"
 msgstr "výdaje, náklady"
 
-msgid "fallback"
-msgstr "záložní, náhradní"
-
 msgid "fixed"
 msgstr "opraveno"
 
@@ -994,9 +990,6 @@ msgstr "herní menu"
 
 msgid "get-together"
 msgstr "setkání, sraz, slezina"
-
-msgid "going to location"
-msgstr "jde do oblasti"
 
 msgid "honeycombs"
 msgstr "včelí plástve"
@@ -1024,15 +1017,6 @@ msgstr "velikost mapy"
 
 msgid "maximum"
 msgstr "maximum"
-
-msgid "meant"
-msgstr "myšleno"
-
-msgid "meant as"
-msgstr "myšleno jako"
-
-msgid "missing"
-msgstr "chybí"
 
 msgid "network port"
 msgstr "síťový port"
@@ -1069,9 +1053,6 @@ msgstr "související budovy"
 
 msgid "remove"
 msgstr "odstranit"
-
-msgid "renderer"
-msgstr "vykreslit, vykreslovač"
 
 msgid "run out"
 msgstr "dojít, spotřebovat, vyčerpat"
@@ -1120,47 +1101,3 @@ msgstr "vyhrál"
 
 msgid "written"
 msgstr "napsáno"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

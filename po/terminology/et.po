@@ -1,6 +1,7 @@
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: Unknown Horizons\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2012-12-04 23:52+0200\n"
 "PO-Revision-Date: 2013-03-03 17:35+0000\n"
@@ -11,8 +12,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Pootle 2.5.0-rc1\n"
-"X-POOTLE-MTIME: 1362332134.0\n"
 
 msgid "game"
 msgstr "mäng"
@@ -980,9 +979,6 @@ msgstr ""
 msgid "expenses"
 msgstr "kulud"
 
-msgid "fallback"
-msgstr ""
-
 msgid "fixed"
 msgstr "fikseeritud"
 
@@ -993,9 +989,6 @@ msgid "game menu"
 msgstr ""
 
 msgid "get-together"
-msgstr ""
-
-msgid "going to location"
 msgstr ""
 
 msgid "honeycombs"
@@ -1024,15 +1017,6 @@ msgstr "kaardi suurus"
 
 msgid "maximum"
 msgstr "maksimaalne"
-
-msgid "meant"
-msgstr "mõeldud"
-
-msgid "meant as"
-msgstr "mõeldud kui"
-
-msgid "missing"
-msgstr "puuduv"
 
 msgid "network port"
 msgstr "võrguport"
@@ -1069,9 +1053,6 @@ msgstr ""
 
 msgid "remove"
 msgstr "eemalda"
-
-msgid "renderer"
-msgstr "renderdaja"
 
 msgid "run out"
 msgstr "otsa saama"
@@ -1120,38 +1101,3 @@ msgstr "võitnud"
 
 msgid "written"
 msgstr ""
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

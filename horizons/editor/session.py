@@ -35,6 +35,7 @@ class EditorSession(Session):
 	def __init__(self, *args, **kwargs):
 		kwargs['ingame_gui_class'] = IngameGui
 		super().__init__(*args, **kwargs)
+		self.is_editor = True
 		self.world_editor = None
 
 	def create_manager(self):
@@ -73,6 +74,6 @@ class EditorSession(Session):
 				   "{website}").format(website="http://unknown-horizons.org/support/")
 			self.ingame_gui.open_error_popup(headline, descr, advice)
 
-	def save(self, savegamename):
-		success = self.world_editor.save_map(PATHS.USER_MAPS_DIR, savegamename)
+	def save(self, savegamename, metadata=None):
+		success = self.world_editor.save_map(PATHS.USER_MAPS_DIR, savegamename, metadata)
 		return success

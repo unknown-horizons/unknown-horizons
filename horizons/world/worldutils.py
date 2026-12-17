@@ -233,6 +233,24 @@ def add_resource_deposits(world, resource_multiplier):
 	place_objects(mountain_locations, num_extra_mountains, Mountain)
 
 
+def add_saved_resources(world, resources):
+	"""Create the resources stored in a map file.
+
+	@param resources: iterable of (building id, x, y, rotation)
+	"""
+	for (type_id, x, y, rotation) in resources:
+		building_class = Entities.buildings.get(type_id)
+		if building_class is None:
+			continue
+		if type_id == BUILDINGS.FISH_DEPOSIT:
+			owner = world
+		else:
+			owner = world.get_island(Point(x, y))
+			if owner is None:
+				continue
+		Build(building_class, x, y, owner, rotation, ownerless=True)(issuer=None)
+
+
 def add_nature_objects(world, natural_resource_multiplier):
 	"""
 	Place trees, wild animals, fish deposits, clay deposits, and mountains.
@@ -263,7 +281,8 @@ def add_nature_objects(world, natural_resource_multiplier):
 				if should_build_tree and Tree.check_build(world.session, tile, check_settlement=False):
 					building = Build(Tree, x, y, island, 45 + world.session.random.randint(0, 3) * 90,
 									 ownerless=True)(issuer=None)
-					if world.session.random.randint(0, WILD_ANIMAL.POPULATION_INIT_RATIO) == 0: # add animal to every nth tree
+					if not world.session.is_editor and \
+							world.session.random.randint(0, WILD_ANIMAL.POPULATION_INIT_RATIO) == 0: # add animal to every nth tree
 						CreateUnit(island.worldid, UNITS.WILD_ANIMAL, x, y)(issuer=None)
 					if world.session.random.random() > WILD_ANIMAL.FOOD_AVAILABLE_ON_START:
 						building.get_component(StorageComponent).inventory.alter(RES.WILDANIMALFOOD, -1)

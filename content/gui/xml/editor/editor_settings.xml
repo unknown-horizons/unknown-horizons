@@ -4,17 +4,9 @@
 
 	<Container position="0, 20" fixed_size="250,350">
 		<Label text="Select brush size:" name="headline_brush_size" position="25,55" />
-		<ImageButton name="size_1" size="32,32" position="25, 75"
-			path="icons/ship/smallbutton" />
-		<Label position="33, 108" text="1" name="lbl_1" comment="noi18n" />
-
-		<ImageButton name="size_2" size="32,32" position="67, 75"
-			path="icons/ship/smallbutton" />
-		<Label position="75, 108" text="2" name="lbl_2" comment="noi18n" />
-
-		<ImageButton name="size_3" size="32,32" position="110, 75"
-			path="icons/ship/smallbutton" />
-		<Label position="115, 108" text="3" name="lbl_3" comment="noi18n" />
+		<StepSlider name="brush_size_slider" position="25,80" size="200,20"
+			marker_length="25" is_focusable="0" />
+		<Label text="1" name="brush_size_value" position="115,105" />
 	</Container>
 
 	<Label text="Select terrain:" name="headline_terrain" position="25,155" />

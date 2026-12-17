@@ -19,9 +19,11 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+import contextlib
 import hashlib
 import os
 import os.path
+import sqlite3
 import tempfile
 from collections import defaultdict, deque
 
@@ -101,6 +103,24 @@ class SavegameAccessor(DbReader):
 			raise MapFileNotFound("Map file " + str(self._map_path) + " not found!")
 
 		self('ATTACH ? AS map_file', self._map_path)
+
+		# Metadata stored in the map file itself (players_recommended, RandomTrees, ...).
+		# Savegames created before the properties table existed simply have none.
+		self.map_properties = {}
+		try:
+			for name, value in self("SELECT name, value FROM map_file.properties"):
+				self.map_properties[name] = value
+		except sqlite3.OperationalError:
+			pass
+
+		# Resources placed in the map editor. None means "no table" (legacy map),
+		# an empty list means "the author removed all random resources".
+		self.map_resources = None
+		with contextlib.suppress(sqlite3.OperationalError):
+			self.map_resources = [
+				(type_id, x, y, rotation)
+				for (type_id, x, y, rotation) in self("SELECT type, x, y, rotation FROM map_file.resource")]
+
 		if is_random_map:
 			self.map_name = random_island_sequence
 		elif os.path.isabs(self._map_path):
@@ -109,6 +129,10 @@ class SavegameAccessor(DbReader):
 			self.map_name = SavegameManager.get_savegamename_from_filename(self._map_path)
 
 		map_padding = self("SELECT value FROM map_properties WHERE name = 'padding'")
+		if not map_padding:
+			# a map file may carry its own padding property
+			padding = self.map_properties.get('padding')
+			map_padding = [(padding,)] if padding is not None else None
 		self.map_padding = int(map_padding[0][0]) if map_padding else MAP.PADDING
 
 		self._load_building()

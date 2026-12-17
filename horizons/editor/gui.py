@@ -23,10 +23,10 @@
 from unittest import mock
 
 import horizons.globals
-from horizons.constants import EDITOR, GROUND, VIEW
+from horizons.constants import BUILDINGS, EDITOR, GROUND, VIEW
 from horizons.gui.keylisteners import IngameKeyListener, KeyConfig
 from horizons.gui.modules import HelpDialog, PauseMenu, SelectSavegameDialog
-from horizons.gui.mousetools import SelectionTool, TileLayingTool
+from horizons.gui.mousetools import ResourceTool, SelectionTool, TileLayingTool
 from horizons.gui.tabs import TabWidget
 from horizons.gui.tabs.tabinterface import TabInterface
 from horizons.gui.util import load_uh_widget
@@ -51,6 +51,9 @@ class IngameGui(LivingObject):
 		self.which = None
 		self.cursor = None
 		self.coordinates_tooltip = None
+		self._settings = None
+		self._resources = None
+		self._settings_tab = None
 		self.keylistener = IngameKeyListener(self.session)
 		# used by NavigationTool
 		LastActivePlayerSettlementManager.create_instance(self.session)
@@ -101,8 +104,11 @@ class IngameGui(LivingObject):
 		})
 		self.mainhud.hide()
 		self.mainhud = None
-		self._settings_tab.hide()
-		self._settings_tab = None
+		if self._settings_tab is not None:
+			self._settings_tab.hide()
+			self._settings_tab = None
+		self._settings = None
+		self._resources = None
 
 		self.windows.close_all()
 		self.minimap = None
@@ -136,7 +142,9 @@ class IngameGui(LivingObject):
 
 	def setup(self):
 		"""Called after the world editor was initialized."""
-		self._settings_tab = TabWidget(self, tabs=[SettingsTab(self.session.world_editor, self)])
+		self._settings = SettingsTab(self.session.world_editor, self)
+		self._resources = ResourcesTab(self.session.world_editor, self)
+		self._settings_tab = TabWidget(self, tabs=[self._settings, self._resources])
 		self._settings_tab.show()
 
 	def minimap_to_front(self):
@@ -146,11 +154,12 @@ class IngameGui(LivingObject):
 
 	def show_save_map_dialog(self):
 		"""Shows a dialog where the user can set the name of the saved map."""
-		window = SelectSavegameDialog('editor-save', self.windows)
+		window = SelectSavegameDialog('editor-save', self.windows,
+		                              self.session.world_editor.map_properties)
 		savegamename = self.windows.open(window)
 		if savegamename is None:
 			return False # user aborted dialog
-		success = self.session.save(savegamename)
+		success = self.session.save(savegamename, window.get_map_metadata())
 		if success:
 				self.message_widget.add('SAVED_GAME')
 
@@ -170,6 +179,9 @@ class IngameGui(LivingObject):
 				self.toggle_pause()
 		elif action == _Actions.HELP:
 			self.toggle_help()
+		elif action == _Actions.GRID:
+			gridrenderer = self.session.view.renderer['GridRenderer']
+			gridrenderer.setEnabled(not gridrenderer.isEnabled())
 		else:
 			return False
 		return True
@@ -182,7 +194,8 @@ class IngameGui(LivingObject):
 		self.cursor.remove()
 		klass = {
 			'default': SelectionTool,
-			'tile_layer': TileLayingTool
+			'tile_layer': TileLayingTool,
+			'resource_tool': ResourceTool,
 		}[which]
 		self.cursor = klass(self.session, *args, **kwargs)
 		# A mouse tool may adjust the cursor scale temporarily; restore the user setting.
@@ -205,11 +218,14 @@ class IngameGui(LivingObject):
 
 class SettingsTab(TabInterface):
 	widget = 'editor_settings.xml'
+	icon_path = 'icons/editor/land'
 	# SettingsTab needs access widget upon init, thus disable lazy_loading
 	lazy_loading = False
 
 	def __init__(self, world_editor, ingame_gui):
 		super().__init__(widget=self.widget)
+		# the active state is shown by the tab background, reuse the same icon
+		self.path_active = self.path
 
 		self._world_editor = world_editor
 		self._current_tile = 'sand'
@@ -217,11 +233,11 @@ class SettingsTab(TabInterface):
 		self._tile_selected = 0
 
 		# Brush size
-		for i in range(EDITOR.MIN_BRUSH_SIZE, EDITOR.MAX_BRUSH_SIZE + 1):
-			b = self.widget.findChild(name=f'size_{i:d}')
-			b.capture(Callback(self._change_brush_size, i))
-
-		# Activate radio button for default brush size
+		self._brush_slider = self.widget.findChild(name='brush_size_slider')
+		self._brush_slider.steps = [
+			float(i) for i in range(EDITOR.MIN_BRUSH_SIZE, EDITOR.MAX_BRUSH_SIZE + 1)]
+		self._brush_value_label = self.widget.findChild(name='brush_size_value')
+		self._brush_slider.capture(self._on_brush_size_changed)
 		self._change_brush_size(self._world_editor.brush_size)
 
 		# Tile selection
@@ -265,16 +281,43 @@ class SettingsTab(TabInterface):
 		set_id = horizons.globals.db.get_random_tile_set(ground_id)
 		return list(tile_sets[set_id][action_id][rotation].keys())[0]
 
+	def _on_brush_size_changed(self):
+		self._change_brush_size(int(self._brush_slider.value))
+
 	def _change_brush_size(self, size):
 		"""Change the brush size and update the gui."""
-		images = {
-		  'box_highlighted': 'content/gui/icons/ship/smallbutton_a.png',
-		  'box': 'content/gui/icons/ship/smallbutton.png',
-		}
-
-		b = self.widget.findChild(name=f'size_{self._world_editor.brush_size:d}')
-		b.up_image = images['box']
-
 		self._world_editor.brush_size = size
-		b = self.widget.findChild(name=f'size_{self._world_editor.brush_size:d}')
-		b.up_image = images['box_highlighted']
+		self._brush_slider.value = float(size)
+		self._brush_value_label.text = str(size)
+
+
+class ResourcesTab(TabInterface):
+	"""Tab for placing resource deposits by hand (see #2199)."""
+
+	widget = 'editor_resources.xml'
+	icon_path = 'icons/editor/resources'
+	lazy_loading = False
+
+	RESOURCES = (
+		('tree', BUILDINGS.TREE),
+		('fish_deposit', BUILDINGS.FISH_DEPOSIT),
+		('clay_deposit', BUILDINGS.CLAY_DEPOSIT),
+		('stone_deposit', BUILDINGS.STONE_DEPOSIT),
+		('mountain', BUILDINGS.MOUNTAIN),
+	)
+
+	def __init__(self, world_editor, ingame_gui):
+		super().__init__(widget=self.widget)
+		# the active state is shown by the tab background, reuse the same icon
+		self.path_active = self.path
+		self._world_editor = world_editor
+		self._ingame_gui = ingame_gui
+
+		for name, building_id in self.RESOURCES:
+			self.widget.findChild(name=name).capture(
+				Callback(self._select_resource, building_id))
+
+	def _select_resource(self, building_id):
+		self._ingame_gui.set_cursor('resource_tool', building_id)
+
+

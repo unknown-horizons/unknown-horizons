@@ -52,6 +52,7 @@ class TileLayingTool(NavigationTool):
 		else:
 			self._tile_details = GROUND.DEFAULT_LAND
 		self._last_pos = None
+		self._stroke_path = None
 		self._set_cursor_image()
 
 	def _set_cursor_image(self):
@@ -79,11 +80,15 @@ class TileLayingTool(NavigationTool):
 	def remove(self):
 		self._remove_coloring()
 		self._last_pos = None
+		self._stroke_path = None
+		self.session.world_editor.intermediate_map.cancel_stroke()
 		self._grid_renderer.setEnabled(self._grid_was_enabled)
 		horizons.globals.fife.set_cursor_image('default')
 		super().remove()
 
 	def on_escape(self):
+		self._stroke_path = None
+		self.session.world_editor.intermediate_map.cancel_stroke()
 		self.session.ingame_gui.set_cursor()
 
 	def mouseMoved(self, evt):
@@ -97,11 +102,37 @@ class TileLayingTool(NavigationTool):
 
 	def _place_tiles(self, coords_list):
 		"""Place the brush at every position in coords_list as one operation."""
+		if self._stroke_path is not None:
+			self._stroke_path.extend(coords_list)
 		brush_cells = set()
 		for coords in coords_list:
 			brush = Circle(Point(*coords), self.session.world_editor.brush_size - 1)
 			brush_cells.update(brush.tuple_iter())
+		self._grow_map_if_needed(brush_cells)
 		self.session.world_editor.intermediate_map.set_south_east_corner(brush_cells, self._tile_details)
+
+	def _grow_map_if_needed(self, brush_cells):
+		"""Extend the editor canvas when the brush reaches its edge."""
+		if not brush_cells:
+			return
+		world = self.session.world
+		editor = self.session.world_editor
+		margin = 2
+		step = 10
+
+		min_x = min(x for (x, y) in brush_cells)
+		max_x = max(x for (x, y) in brush_cells)
+		min_y = min(y for (x, y) in brush_cells)
+		max_y = max(y for (x, y) in brush_cells)
+
+		new_min_x = world.min_x - step if min_x <= world.min_x + margin else world.min_x
+		new_max_x = world.max_x + step if max_x >= world.max_x - margin else world.max_x
+		new_min_y = world.min_y - step if min_y <= world.min_y + margin else world.min_y
+		new_max_y = world.max_y + step if max_y >= world.max_y - margin else world.max_y
+
+		if (new_min_x, new_min_y, new_max_x, new_max_y) != (
+				world.min_x, world.min_y, world.max_x, world.max_y):
+			editor.resize_map(new_min_x, new_min_y, new_max_x, new_max_y)
 
 	@staticmethod
 	def _line_coords(start, end):
@@ -134,6 +165,8 @@ class TileLayingTool(NavigationTool):
 
 	def mousePressed(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT and not evt.isConsumedByWidgets():
+			self.session.world_editor.intermediate_map.begin_stroke()
+			self._stroke_path = []
 			coords = self.get_world_location(evt).to_tuple()
 			self._last_pos = coords
 			self._place_tile(coords)
@@ -161,6 +194,9 @@ class TileLayingTool(NavigationTool):
 	def mouseReleased(self, evt):
 		if evt.getButton() == fife.MouseEvent.LEFT:
 			self._last_pos = None
+			path = self._stroke_path
+			self._stroke_path = None
+			self.session.world_editor.intermediate_map.finish_stroke(path)
 		super().mouseReleased(evt)
 
 	def update_coloring(self, evt):

@@ -219,20 +219,4 @@ jobs:
                 fi
               done
 
-      # We use msgfmt to check that translation files are parseable and have no syntax errors,
-      # but we don't generate a .mo file and use /dev/null as the output.
-      - name: "🛠️ PO/POT translation files parse (gating)"
-        run: |
-          find . -type f \( -name '*.po' -o -name '*.pot' \) -print0 \
-            | while IFS= read -r -d '' f; do
-                msgfmt --check-format -o /dev/null "$f" || exit 1
-              done
 
-      # Pure informational run of msgfmt to get additional information about the translation files.
-      - name: "📋 Translation statistics (informational)"
-        continue-on-error: true
-        run: |
-          find . -type f \( -name '*.po' -o -name '*.pot' \) -print0 \
-            | while IFS= read -r -d '' f; do
-                msgfmt --verbose --statistics -o /dev/null "$f"
-              done

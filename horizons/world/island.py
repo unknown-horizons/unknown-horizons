@@ -87,8 +87,49 @@ class Island(BuildingOwner, WorldObject):
 		self.terrain_cache = None
 		self.available_land_cache = None
 		self.__init(db, island_id, preview)
+		self._init_from_ground(db, island_id, preview)
+
+	@classmethod
+	def from_ground_map(cls, session, island_id, ground_map):
+		"""Create an island for land that only exists in the editor so far.
+
+		The map file has no rows for it yet; the editor writes them as ordinary
+		ground when saving the map.
+		"""
+		from horizons.util.dbreader import DbReader
+
+		db = DbReader(':memory:')
+		db('CREATE TABLE settlement (rowid INTEGER PRIMARY KEY, island INT)')
+		db('CREATE TABLE building (rowid INTEGER PRIMARY KEY, type INT, location INT)')
+		try:
+			self = cls.__new__(cls)
+			super(Island, self).__init__(worldid=island_id)
+			self.session = session
+			self.terrain_cache = None
+			self.available_land_cache = None
+			self.ground_map = dict(ground_map)
+			min_x = min(x for (x, y) in self.ground_map)
+			max_x = max(x for (x, y) in self.ground_map)
+			min_y = min(y for (x, y) in self.ground_map)
+			max_y = max(y for (x, y) in self.ground_map)
+			self.position = Rect.init_from_borders(min_x, min_y, max_x, max_y)
+			self._init_cache()
+			self._init_from_ground(db, island_id, preview=False)
+			return self
+		finally:
+			db.close()
+
+	def _init_from_ground(self, db, island_id, preview):
+		self.deposits = defaultdict(dict)
+		self.settlements = []
+		self.wild_animals = []
+		self.num_trees = 0
 
 		if not preview:
+			# path nodes must exist before settlements/buildings are loaded
+			self.path_nodes = IslandPathNodes(self)
+			self.barrier_nodes = IslandBarrierNodes(self)
+
 			# Create building indexers.
 			from horizons.world.units.animal import WildAnimal
 			self.building_indexers = {}
@@ -122,6 +163,10 @@ class Island(BuildingOwner, WorldObject):
 		buildings = db("SELECT rowid, type FROM building WHERE location = ?", island_id)
 		for (building_worldid, building_typeid) in buildings:
 			load_building(self.session, db, building_typeid, building_worldid)
+
+		# Repopulate wild animals every 2 mins if they die out.
+		Scheduler().add_new_object(self.check_wild_animal_population, self,
+		                           run_in=Scheduler().get_ticks(120), loops=-1)
 
 	def __init(self, db, island_id, preview):
 		"""
@@ -158,15 +203,6 @@ class Island(BuildingOwner, WorldObject):
 		min_y = min(list(zip(*self.ground_map.keys(), strict=True))[1])
 		max_y = max(list(zip(*self.ground_map.keys(), strict=True))[1])
 		self.position = Rect.init_from_borders(min_x, min_y, max_x, max_y)
-
-		if not preview:
-			# This isn't needed for map previews, but it is in actual games.
-			self.path_nodes = IslandPathNodes(self)
-			self.barrier_nodes = IslandBarrierNodes(self)
-
-			# Repopulate wild animals every 2 mins if they die out.
-			Scheduler().add_new_object(self.check_wild_animal_population, self,
-			                           run_in=Scheduler().get_ticks(120), loops=-1)
 
 		"""TUTORIAL:
 		The next step will be an overview of the component system, which you will need
@@ -447,6 +483,8 @@ class Island(BuildingOwner, WorldObject):
 
 	def check_wild_animal_population(self):
 		"""Creates a wild animal if they died out."""
+		if getattr(self.session, 'is_editor', False):
+			return
 		self.log.debug("Checking wild animal population: %s", len(self.wild_animals))
 		if self.wild_animals:
 			# Some animals still alive, nothing to revive.

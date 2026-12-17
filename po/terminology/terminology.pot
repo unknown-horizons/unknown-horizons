@@ -1,0 +1,1102 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Unknown Horizons\n"
+"Report-Msgid-Bugs-To: team@unknown-horizons.org\n"
+"POT-Creation-Date: 2026-12-14 21:37+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Unknown Horizons glossary tooling\n"
+
+msgid "Captain's log"
+msgstr ""
+
+msgid "SHIFT"
+msgstr ""
+
+msgid "access"
+msgstr ""
+
+msgid "account"
+msgstr ""
+
+msgid "active"
+msgstr ""
+
+msgid "add"
+msgstr ""
+
+msgid "afford"
+msgstr ""
+
+msgid "all settlements"
+msgstr ""
+
+msgid "alliance"
+msgstr ""
+
+msgid "allied"
+msgstr ""
+
+msgid "alvearies"
+msgstr ""
+
+msgid "amount"
+msgstr ""
+
+msgid "animals"
+msgstr ""
+
+msgid "apply"
+msgstr ""
+
+msgid "back"
+msgstr ""
+
+msgid "balance"
+msgstr ""
+
+msgid "bar"
+msgstr ""
+
+msgid "beans"
+msgstr ""
+
+msgid "boards"
+msgstr ""
+
+msgid "boat"
+msgstr ""
+
+msgid "boat builder"
+msgstr ""
+
+msgid "bricks"
+msgstr ""
+
+msgid "bug"
+msgstr ""
+
+msgid "build"
+msgstr ""
+
+msgid "build menu"
+msgstr ""
+
+msgid "build settlement"
+msgstr ""
+
+msgid "builder"
+msgstr ""
+
+msgid "building"
+msgstr ""
+
+msgid "built"
+msgstr ""
+
+msgid "button"
+msgstr ""
+
+msgid "buy"
+msgstr ""
+
+msgid "capacity"
+msgstr ""
+
+msgid "cattle"
+msgstr ""
+
+msgid "change"
+msgstr ""
+
+msgid "charcoal"
+msgstr ""
+
+msgid "chat"
+msgstr ""
+
+msgid "check"
+msgstr ""
+
+msgid "choose"
+msgstr ""
+
+msgid "citizens"
+msgstr ""
+
+msgid "clay"
+msgstr ""
+
+msgid "clay deposit"
+msgstr ""
+
+msgid "click"
+msgstr ""
+
+msgid "close"
+msgstr ""
+
+msgid "cloth"
+msgstr ""
+
+msgid "coast"
+msgstr ""
+
+msgid "cocoa"
+msgstr ""
+
+msgid "cocoa beans"
+msgstr ""
+
+msgid "collector"
+msgstr ""
+
+msgid "color"
+msgstr ""
+
+msgid "command"
+msgstr ""
+
+msgid "community"
+msgstr ""
+
+msgid "companies"
+msgstr ""
+
+msgid "completed"
+msgstr ""
+
+msgid "condiments"
+msgstr ""
+
+msgid "confectionery"
+msgstr ""
+
+msgid "configuration"
+msgstr ""
+
+msgid "configure"
+msgstr ""
+
+msgid "confirm"
+msgstr ""
+
+msgid "connect"
+msgstr ""
+
+msgid "connection"
+msgstr ""
+
+msgid "construct"
+msgstr ""
+
+msgid "construction"
+msgstr ""
+
+msgid "consume"
+msgstr ""
+
+msgid "contact"
+msgstr ""
+
+msgid "continue"
+msgstr ""
+
+msgid "corn"
+msgstr ""
+
+msgid "cost"
+msgstr ""
+
+msgid "create"
+msgstr ""
+
+msgid "created"
+msgstr ""
+
+msgid "creator"
+msgstr ""
+
+msgid "crops"
+msgstr ""
+
+msgid "cursor"
+msgstr ""
+
+msgid "decrease"
+msgstr ""
+
+msgid "deer"
+msgstr ""
+
+msgid "default"
+msgstr ""
+
+msgid "default settings"
+msgstr ""
+
+msgid "delete"
+msgstr ""
+
+msgid "deposit"
+msgstr ""
+
+msgid "description"
+msgstr ""
+
+msgid "details"
+msgstr ""
+
+msgid "diplomacy"
+msgstr ""
+
+msgid "directory"
+msgstr ""
+
+msgid "disease"
+msgstr ""
+
+msgid "displayed"
+msgstr ""
+
+msgid "doctor"
+msgstr ""
+
+msgid "drag"
+msgstr ""
+
+msgid "education"
+msgstr ""
+
+msgid "empty"
+msgstr ""
+
+msgid "enabled"
+msgstr ""
+
+msgid "ensure"
+msgstr ""
+
+msgid "enter"
+msgstr ""
+
+msgid "entered"
+msgstr ""
+
+msgid "entries"
+msgstr ""
+
+msgid "error"
+msgstr ""
+
+msgid "existing"
+msgstr ""
+
+msgid "expenses"
+msgstr ""
+
+msgid "faith"
+msgstr ""
+
+msgid "farm"
+msgstr ""
+
+msgid "feature"
+msgstr ""
+
+msgid "fetch"
+msgstr ""
+
+msgid "field"
+msgstr ""
+
+msgid "file"
+msgstr ""
+
+msgid "filename"
+msgstr ""
+
+msgid "fire"
+msgstr ""
+
+msgid "fish"
+msgstr ""
+
+msgid "fisher"
+msgstr ""
+
+msgid "fixed"
+msgstr ""
+
+msgid "flour"
+msgstr ""
+
+msgid "food"
+msgstr ""
+
+msgid "forest"
+msgstr ""
+
+msgid "forum"
+msgstr ""
+
+msgid "found"
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "free trader"
+msgstr ""
+
+msgid "from time to time"
+msgstr ""
+
+msgid "fulfill"
+msgstr ""
+
+msgid "future"
+msgstr ""
+
+msgid "game"
+msgstr ""
+
+msgid "game menu"
+msgstr ""
+
+msgid "get-together"
+msgstr ""
+
+msgid "global"
+msgstr ""
+
+msgid "grapes"
+msgstr ""
+
+msgid "graphics"
+msgstr ""
+
+msgid "ground"
+msgstr ""
+
+msgid "grow"
+msgstr ""
+
+msgid "happen"
+msgstr ""
+
+msgid "happiness"
+msgstr ""
+
+msgid "happy"
+msgstr ""
+
+msgid "harvest"
+msgstr ""
+
+msgid "health"
+msgstr ""
+
+msgid "help"
+msgstr ""
+
+msgid "herbs"
+msgstr ""
+
+msgid "hold"
+msgstr ""
+
+msgid "honeycombs"
+msgstr ""
+
+msgid "house"
+msgstr ""
+
+msgid "hunt"
+msgstr ""
+
+msgid "icon"
+msgstr ""
+
+msgid "idle"
+msgstr ""
+
+msgid "in range"
+msgstr ""
+
+msgid "in stock"
+msgstr ""
+
+msgid "income"
+msgstr ""
+
+msgid "increase"
+msgstr ""
+
+msgid "information"
+msgstr ""
+
+msgid "inhabitants"
+msgstr ""
+
+msgid "invalid"
+msgstr ""
+
+msgid "inventory"
+msgstr ""
+
+msgid "iron"
+msgstr ""
+
+msgid "iron ore"
+msgstr ""
+
+msgid "island"
+msgstr ""
+
+msgid "join"
+msgstr ""
+
+msgid "key"
+msgstr ""
+
+msgid "lamb"
+msgstr ""
+
+msgid "lamb wool"
+msgstr ""
+
+msgid "land"
+msgstr ""
+
+msgid "leave"
+msgstr ""
+
+msgid "left"
+msgstr ""
+
+msgid "left the game"
+msgstr ""
+
+msgid "letters"
+msgstr ""
+
+msgid "level"
+msgstr ""
+
+msgid "library"
+msgstr ""
+
+msgid "limit"
+msgstr ""
+
+msgid "linux users"
+msgstr ""
+
+msgid "liquor"
+msgstr ""
+
+msgid "load"
+msgstr ""
+
+msgid "load game"
+msgstr ""
+
+msgid "loading"
+msgstr ""
+
+msgid "location"
+msgstr ""
+
+msgid "log"
+msgstr ""
+
+msgid "logging"
+msgstr ""
+
+msgid "lot of boards"
+msgstr ""
+
+msgid "lower"
+msgstr ""
+
+msgid "lumberjack"
+msgstr ""
+
+msgid "lumberjack tent"
+msgstr ""
+
+msgid "main"
+msgstr ""
+
+msgid "main square"
+msgstr ""
+
+msgid "manager"
+msgstr ""
+
+msgid "map"
+msgstr ""
+
+msgid "map size"
+msgstr ""
+
+msgid "marketplace"
+msgstr ""
+
+msgid "maximum"
+msgstr ""
+
+msgid "menu"
+msgstr ""
+
+msgid "message"
+msgstr ""
+
+msgid "mine"
+msgstr ""
+
+msgid "minimap"
+msgstr ""
+
+msgid "mode"
+msgstr ""
+
+msgid "moment"
+msgstr ""
+
+msgid "money"
+msgstr ""
+
+msgid "mouse"
+msgstr ""
+
+msgid "mouse button"
+msgstr ""
+
+msgid "move"
+msgstr ""
+
+msgid "multiplayer"
+msgstr ""
+
+msgid "multiple"
+msgstr ""
+
+msgid "multiple buildings"
+msgstr ""
+
+msgid "network"
+msgstr ""
+
+msgid "network port"
+msgstr ""
+
+msgid "no"
+msgstr ""
+
+msgid "not ready"
+msgstr ""
+
+msgid "offer"
+msgstr ""
+
+msgid "ore"
+msgstr ""
+
+msgid "overview"
+msgstr ""
+
+msgid "overview tab"
+msgstr ""
+
+msgid "package"
+msgstr ""
+
+msgid "package manager"
+msgstr ""
+
+msgid "partner"
+msgstr ""
+
+msgid "password"
+msgstr ""
+
+msgid "pasture"
+msgstr ""
+
+msgid "pause"
+msgstr ""
+
+msgid "pavilion"
+msgstr ""
+
+msgid "pigs"
+msgstr ""
+
+msgid "pioneers"
+msgstr ""
+
+msgid "place multiple buildings"
+msgstr ""
+
+msgid "plant"
+msgstr ""
+
+msgid "play"
+msgstr ""
+
+msgid "player"
+msgstr ""
+
+msgid "player name"
+msgstr ""
+
+msgid "playing"
+msgstr ""
+
+msgid "please check"
+msgstr ""
+
+msgid "please check your"
+msgstr ""
+
+msgid "please contact"
+msgstr ""
+
+msgid "port"
+msgstr ""
+
+msgid "position"
+msgstr ""
+
+msgid "potato"
+msgstr ""
+
+msgid "potato field"
+msgstr ""
+
+msgid "potatoes"
+msgstr ""
+
+msgid "press"
+msgstr ""
+
+msgid "price"
+msgstr ""
+
+msgid "produce"
+msgstr ""
+
+msgid "produced"
+msgstr ""
+
+msgid "production"
+msgstr ""
+
+msgid "production overview"
+msgstr ""
+
+msgid "quickload"
+msgstr ""
+
+msgid "quicksave"
+msgstr ""
+
+msgid "quit"
+msgstr ""
+
+msgid "quote"
+msgstr ""
+
+msgid "random"
+msgstr ""
+
+msgid "random map"
+msgstr ""
+
+msgid "range"
+msgstr ""
+
+msgid "reach"
+msgstr ""
+
+msgid "reached"
+msgstr ""
+
+msgid "read"
+msgstr ""
+
+msgid "ready"
+msgstr ""
+
+msgid "related"
+msgstr ""
+
+msgid "related buildings"
+msgstr ""
+
+msgid "remove"
+msgstr ""
+
+msgid "report"
+msgstr ""
+
+msgid "reset"
+msgstr ""
+
+msgid "reset to default"
+msgstr ""
+
+msgid "resident"
+msgstr ""
+
+msgid "residential"
+msgstr ""
+
+msgid "resource"
+msgstr ""
+
+msgid "return"
+msgstr ""
+
+msgid "road"
+msgstr ""
+
+msgid "route"
+msgstr ""
+
+msgid "run"
+msgstr ""
+
+msgid "run out"
+msgstr ""
+
+msgid "running"
+msgstr ""
+
+msgid "running costs"
+msgstr ""
+
+msgid "sailors"
+msgstr ""
+
+msgid "sale"
+msgstr ""
+
+msgid "salt"
+msgstr ""
+
+msgid "satisfied"
+msgstr ""
+
+msgid "save"
+msgstr ""
+
+msgid "saved"
+msgstr ""
+
+msgid "saved games"
+msgstr ""
+
+msgid "savegame"
+msgstr ""
+
+msgid "savegame file"
+msgstr ""
+
+msgid "scenario"
+msgstr ""
+
+msgid "school"
+msgstr ""
+
+msgid "screen"
+msgstr ""
+
+msgid "screenshot"
+msgstr ""
+
+msgid "seed"
+msgstr ""
+
+msgid "select"
+msgstr ""
+
+msgid "selected"
+msgstr ""
+
+msgid "selected units"
+msgstr ""
+
+msgid "sell"
+msgstr ""
+
+msgid "send"
+msgstr ""
+
+msgid "service"
+msgstr ""
+
+msgid "session"
+msgstr ""
+
+msgid "setting"
+msgstr ""
+
+msgid "settled"
+msgstr ""
+
+msgid "settlement"
+msgstr ""
+
+msgid "settler"
+msgstr ""
+
+msgid "sheep"
+msgstr ""
+
+msgid "ship"
+msgstr ""
+
+msgid "ship overview"
+msgstr ""
+
+msgid "short"
+msgstr ""
+
+msgid "signal"
+msgstr ""
+
+msgid "signal fire"
+msgstr ""
+
+msgid "size"
+msgstr ""
+
+msgid "slider"
+msgstr ""
+
+msgid "slot"
+msgstr ""
+
+msgid "solution"
+msgstr ""
+
+msgid "sound"
+msgstr ""
+
+msgid "source"
+msgstr ""
+
+msgid "space"
+msgstr ""
+
+msgid "special"
+msgstr ""
+
+msgid "speed"
+msgstr ""
+
+msgid "spice"
+msgstr ""
+
+msgid "spot"
+msgstr ""
+
+msgid "square"
+msgstr ""
+
+msgid "start"
+msgstr ""
+
+msgid "started"
+msgstr ""
+
+msgid "station"
+msgstr ""
+
+msgid "statistics"
+msgstr ""
+
+msgid "stock"
+msgstr ""
+
+msgid "stone"
+msgstr ""
+
+msgid "stop"
+msgstr ""
+
+msgid "storage"
+msgstr ""
+
+msgid "storage tent"
+msgstr ""
+
+msgid "store"
+msgstr ""
+
+msgid "sugar"
+msgstr ""
+
+msgid "sugar field"
+msgstr ""
+
+msgid "suitable"
+msgstr ""
+
+msgid "system"
+msgstr ""
+
+msgid "tab"
+msgstr ""
+
+msgid "target"
+msgstr ""
+
+msgid "tax"
+msgstr ""
+
+msgid "taxes"
+msgstr ""
+
+msgid "team"
+msgstr ""
+
+msgid "tear"
+msgstr ""
+
+msgid "temporarily"
+msgstr ""
+
+msgid "tent"
+msgstr ""
+
+msgid "terminated"
+msgstr ""
+
+msgid "tier"
+msgstr ""
+
+msgid "tile"
+msgstr ""
+
+msgid "time"
+msgstr ""
+
+msgid "time to time"
+msgstr ""
+
+msgid "tobacco"
+msgstr ""
+
+msgid "tools"
+msgstr ""
+
+msgid "tops"
+msgstr ""
+
+msgid "total"
+msgstr ""
+
+msgid "tower"
+msgstr ""
+
+msgid "trade"
+msgstr ""
+
+msgid "trade partner"
+msgstr ""
+
+msgid "trade with"
+msgstr ""
+
+msgid "trader"
+msgstr ""
+
+msgid "trading"
+msgstr ""
+
+msgid "trail"
+msgstr ""
+
+msgid "tree"
+msgstr ""
+
+msgid "unable"
+msgstr ""
+
+msgid "unable to find"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "unsupported"
+msgstr ""
+
+msgid "upgrade"
+msgstr ""
+
+msgid "user"
+msgstr ""
+
+msgid "valid"
+msgstr ""
+
+msgid "values"
+msgstr ""
+
+msgid "version"
+msgstr ""
+
+msgid "village"
+msgstr ""
+
+msgid "visit"
+msgstr ""
+
+msgid "wait"
+msgstr ""
+
+msgid "want to continue"
+msgstr ""
+
+msgid "war"
+msgstr ""
+
+msgid "warehouse"
+msgstr ""
+
+msgid "weapon"
+msgstr ""
+
+msgid "wheel"
+msgstr ""
+
+msgid "won"
+msgstr ""
+
+msgid "wool"
+msgstr ""
+
+msgid "world"
+msgstr ""
+
+msgid "written"
+msgstr ""
+
+msgid "wrong"
+msgstr ""
+
+msgid "yields"
+msgstr ""

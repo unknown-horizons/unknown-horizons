@@ -38,9 +38,15 @@ class FakeTile:
 class FakeWorldEditor:
 	def __init__(self):
 		self.placed = {}
+		self.batches = []
+		self.world = None
 
-	def set_tile(self, coords, tile_details):
-		self.placed[coords] = tile_details
+	def apply_tile_changes(self, changes):
+		self.batches.append(dict(changes))
+		self.placed.update(changes)
+		if self.world is not None:
+			for coords, (gid, shape, rotation) in changes.items():
+				self.world.full_map[coords] = FakeTile(gid, shape, rotation)
 
 
 class FakeSession:
@@ -59,6 +65,7 @@ class FakeWorld:
 
 def make_map(width=20, height=20):
 	world = FakeWorld(width, height)
+	world.session.world_editor.world = world
 	return world, IntermediateMap(world)
 
 
@@ -124,6 +131,22 @@ def test_single_cell_creates_ramp():
 	assert imap._map[(12, 10)] == 1
 	assert imap._map[(13, 10)] == 0
 	assert_consistent(imap)
+
+
+def test_changes_are_applied_as_one_batch():
+	world, imap = make_map()
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.DEFAULT_LAND)
+
+	assert len(world.session.world_editor.batches) == 1
+	assert world.session.world_editor.batches[0]
+
+
+def test_unchanged_stroke_does_not_apply_another_batch():
+	world, imap = make_map()
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+	imap.set_south_east_corner(circle(10, 10, 2), GROUND.SAND)
+
+	assert len(world.session.world_editor.batches) == 1
 
 
 def test_water_over_land():
@@ -200,3 +223,155 @@ def test_every_block_around_a_change_is_rerendered():
 				for by in (y - 1, y):
 					if (bx, by) in imap._map and (bx + 1, by + 1) in imap._map:
 						assert (bx, by) in world.session.world_editor.placed, ((bx, by), (x, y))
+
+
+def test_ring_stroke_fills_enclosed_interior():
+	import math
+
+	world, imap = make_map(40, 40)
+	imap.begin_stroke()
+	for angle in range(0, 360, 5):
+		x = int(round(20 + 8 * math.cos(math.radians(angle))))
+		y = int(round(20 + 8 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	for dx in range(-4, 5):
+		for dy in range(-4, 5):
+			if dx * dx + dy * dy <= 16:
+				assert imap._map[(20 + dx, 20 + dy)] == 3, (
+					(dx, dy), imap._map[(20 + dx, 20 + dy)])
+
+
+def test_fill_does_not_cross_an_open_coast():
+	world, imap = make_map(40, 40)
+	imap.begin_stroke()
+	# an open arc, not a closed ring
+	for angle in range(0, 180, 5):
+		import math
+		x = int(round(20 + 10 * math.cos(math.radians(angle))))
+		y = int(round(20 + 10 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	# the water inside the arc is connected to the ocean and must stay water
+	assert imap._map[(20, 18)] == 0
+
+
+def test_grass_fill_inside_sand_ring():
+	import math
+
+	world, imap = make_map(50, 50)
+	imap.begin_stroke()
+	for angle in range(0, 360, 5):
+		x = int(round(25 + 10 * math.cos(math.radians(angle))))
+		y = int(round(25 + 10 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 1), GROUND.SAND)
+
+	# painting grass inside a beach-enclosed island fills the interior
+	imap.set_south_east_corner(circle(25, 25, 1), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	for dx in range(-5, 6):
+		for dy in range(-5, 6):
+			if dx * dx + dy * dy <= 25:
+				assert imap._map[(25 + dx, 25 + dy)] >= 2, (
+					(dx, dy), imap._map[(25 + dx, 25 + dy)])
+	assert imap._map[(25, 25)] == 3
+
+
+def test_large_enclosed_area_is_filled():
+	import math
+
+	world, imap = make_map(200, 200)
+	imap.begin_stroke()
+	for angle in range(0, 360, 5):
+		x = int(round(100 + 60 * math.cos(math.radians(angle))))
+		y = int(round(100 + 60 * math.sin(math.radians(angle))))
+		imap.set_south_east_corner(circle(x, y, 2), GROUND.DEFAULT_LAND)
+	imap.finish_stroke()
+
+	assert imap._map[(100, 100)] == 3
+
+
+def test_closed_path_fills_polygon_interior():
+	import math
+
+	world, imap = make_map(50, 50)
+	path = [(int(round(25 + 10 * math.cos(math.radians(a)))),
+	         int(round(25 + 10 * math.sin(math.radians(a))))) for a in range(0, 360, 5)]
+
+	filled = imap.fill_polygon(path)
+
+	assert (25, 25) in filled
+	assert imap._map[(25, 25)] == 3
+	assert_consistent(imap)
+
+
+def test_open_path_does_not_fill():
+	import math
+
+	world, imap = make_map(50, 50)
+	path = [(int(round(25 + 10 * math.cos(math.radians(a)))),
+	         int(round(25 + 10 * math.sin(math.radians(a))))) for a in range(0, 180, 5)]
+
+	assert imap.fill_polygon(path) == set()
+	assert imap._map[(25, 25)] == 0
+
+
+def test_resize_preserves_existing_heights():
+	world, imap = make_map(20, 20)
+	imap.set_south_east_corner([(10, 10)], GROUND.DEFAULT_LAND)
+	before = dict(imap._map)
+
+	imap.resize(world.min_x - 10, world.min_y - 10, world.max_x + 10, world.max_y + 10)
+	world.min_x -= 10
+	world.min_y -= 10
+	world.max_x += 10
+	world.max_y += 10
+
+	for (x, y), value in before.items():
+		assert imap._map[(x + 10, y + 10)] == value
+	assert imap.max_x == 39
+	assert imap.max_y == 39
+
+
+def test_resize_only_grows():
+	world, imap = make_map(20, 20)
+	with pytest.raises(ValueError):
+		imap.resize(world.min_x + 1, world.min_y, world.max_x, world.max_y)
+
+
+def test_get_tile_repr_is_inverse_of_update_tile():
+	patterns = [
+		(0, 1, 0, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 0, 1, 1),
+		(0, 1, 1, 1), (1, 1, 0, 1), (1, 1, 1, 0), (1, 0, 1, 1),
+		(0, 0, 0, 1), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 1, 0),
+	]
+	for minimum in (0, 1, 2):
+		for pattern in patterns:
+			block = tuple(value + minimum for value in pattern)
+			world, imap = make_map(30, 30)
+			x = y = 10
+			imap._map[(x, y)] = block[0]
+			imap._map[(x + 1, y)] = block[1]
+			imap._map[(x, y + 1)] = block[2]
+			imap._map[(x + 1, y + 1)] = block[3]
+			change = imap._update_tile(x, y)
+			if change is None:
+				continue
+			coords, (gid, shape, rotation) = change
+			world.full_map[coords] = FakeTile(gid, shape, rotation)
+			assert imap._get_tile_repr(coords) == block[0], (block, gid, shape, rotation)
+
+
+def test_sync_tiles_repairs_stale_ground():
+	world, imap = make_map(30, 30)
+	imap.set_south_east_corner(circle(15, 15, 3), GROUND.DEFAULT_LAND)
+	coords = (15, 15)
+	assert world.full_map[coords].id == 3
+
+	world.full_map[coords] = FakeTile(0)
+	imap._sync_tiles({coords})
+
+	assert world.full_map[coords].id == 3

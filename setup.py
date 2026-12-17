@@ -22,7 +22,6 @@
 
 
 import glob
-import json
 import os
 import platform
 import re
@@ -39,8 +38,8 @@ from setuptools.command.build import build
 sys.path.insert(0, os.path.realpath(os.path.dirname(__file__)))
 
 import horizons
+from development.translation_stats import build_stats, write_stats
 from horizons.constants import VERSION
-from horizons.ext import polib
 
 # Ensure we are in the correct directory
 os.chdir(os.path.realpath(os.path.dirname(__file__)))
@@ -119,7 +118,6 @@ class _build_i18n(Command):
 		if "LINGUAS" in os.environ:
 			selected_languages = os.environ["LINGUAS"].split()
 
-		translation_stats = {}
 		mo_files = []
 		for po_file in po_files:
 			lang = os.path.basename(po_file[:-3])
@@ -136,19 +134,8 @@ class _build_i18n(Command):
 			if po_mtime > mo_mtime:
 				self.spawn(cmd)
 
-			percent_translated = polib.pofile(po_file).percent_translated()
-			translation_stats[lang] = percent_translated
-
 			targetpath = os.path.join("share/locale", lang, "LC_MESSAGES")
 			mo_files.append((targetpath, [mo_file]))
-
-		# Write translation stats to file and have it included in package
-		stats_filename = os.path.join('content', 'lang', 'stats.json')
-		with open(stats_filename, 'w') as f:
-			json.dump(translation_stats, f)
-
-		self.distribution.data_files.append(
-			(os.path.join('share', 'unknown-horizons', 'content', 'lang'), [stats_filename]))
 
 		return mo_files
 
@@ -216,6 +203,13 @@ class _build_i18n(Command):
 			except RuntimeError as e:
 				print(str(e))
 				return
+
+		# Write translation stats once, covering every domain, and include
+		# the file in the package.
+		stats_filename = os.path.join('content', 'lang', 'stats.json')
+		write_stats(stats_filename, build_stats('po'))
+		data_files.append(
+			(os.path.join('share', 'unknown-horizons', 'content', 'lang'), [stats_filename]))
 
 		# merge .in with translation
 		try:

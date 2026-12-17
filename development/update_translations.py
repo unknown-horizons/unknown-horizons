@@ -45,7 +45,7 @@ MP_SERVER_TRANSLATIONS = glob('po/uh-server/*.po')
 MP_SERVER_TEMPLATE = 'po/uh-server/unknown-horizons-server.pot'
 
 GLOSSARY_TRANSLATIONS = glob('po/terminology/*.po')
-GLOSSARY_TEMPLATE = 'po/terminology/pootle-terminology.pot'
+GLOSSARY_TEMPLATE = 'po/terminology/terminology.pot'
 
 SCENARIO_TRANSLATIONS = {}
 SCENARIO_TEMPLATE = {}
@@ -104,22 +104,22 @@ def update_authors_per_file(input_po, regexp=LANG_RE, since='weblate-credits..',
 
 
 def main():
-	# Main interface translation (old 'uh' project in pootle)
+	# Main interface translation (Weblate project 'uh')
 	for f in INTERFACE_TRANSLATIONS:
 		update_from_template(f, INTERFACE_TEMPLATE)
 		update_authors_per_file(f)
 
-	# MP server message translation (old 'mp-server' project in pootle)
+	# MP server message translation (Weblate project 'uh-server')
 	for f in MP_SERVER_TRANSLATIONS:
 		update_from_template(f, MP_SERVER_TEMPLATE)
 		update_authors_per_file(f)
 
-	# Glossary translation (old 'terminology' project in pootle)
-	#for f in GLOSSARY_TRANSLATIONS:
-	#	update_from_template(f, GLOSSARY_TEMPLATE)
-	#	update_authors_per_file(f)
+	# Glossary translation (Weblate glossary component)
+	for f in GLOSSARY_TRANSLATIONS:
+		update_from_template(f, GLOSSARY_TEMPLATE)
+		update_authors_per_file(f)
 
-	# Scenario translation (old 'scenarios' project in pootle)
+	# Scenario translation (Weblate project 'scenarios')
 	for scenario, translations in SCENARIO_TRANSLATIONS.items():
 		for f in translations:
 			update_from_template(f, SCENARIO_TEMPLATE[scenario])

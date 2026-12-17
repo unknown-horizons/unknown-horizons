@@ -256,6 +256,13 @@ class BUILDINGS:
 		MAX_BUILDING_SHIP_DISTANCE = 5 # max distance ship-building when building from ship
 
 
+# Buildings that represent natural resources or decoration on a map.
+NATURE_BUILDINGS = frozenset((
+	BUILDINGS.TREE, BUILDINGS.CLAY_DEPOSIT, BUILDINGS.FISH_DEPOSIT,
+	BUILDINGS.MOUNTAIN, BUILDINGS.STONE_DEPOSIT, BUILDINGS.AMBIENT,
+))
+
+
 class RES:
 	# ./development/print_db_data.py res
 	GOLD             =  1
@@ -498,8 +505,9 @@ class GUI:
 # Editor
 class EDITOR:
 	MIN_BRUSH_SIZE = 1
-	MAX_BRUSH_SIZE = 3
+	MAX_BRUSH_SIZE = 10
 	DEFAULT_BRUSH_SIZE = 1
+	MAX_MAP_SIZE = 512
 
 
 # Messagewidget and Logbook

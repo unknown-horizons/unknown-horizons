@@ -105,6 +105,7 @@ class Session(LivingObject):
 		# this saves how often the current game has been saved
 		self.savecounter = 0
 		self.is_alive = True
+		self.is_editor = False
 		self.paused_ticks_per_second = GAME_SPEED.TICKS_PER_SECOND
 
 		self._clear_caches()
@@ -127,6 +128,11 @@ class Session(LivingObject):
 		self.selection_groups = [set() for _unused in range(10)]
 
 		self._old_autosave_interval = None
+
+		# Metadata of the map file currently loaded (players_recommended, ...).
+		self.map_properties = {}
+		# Resources stored in the map file, or None for legacy maps.
+		self.map_resources = None
 
 	def start(self):
 		"""Actually starts the game."""
@@ -240,6 +246,8 @@ class Session(LivingObject):
 
 		self.log.debug("Session: Loading from %s", options.game_identifier)
 		savegame_db = SavegameAccessor(options.game_identifier, options.is_map, options) # Initialize new dbreader
+		self.map_properties = dict(savegame_db.map_properties)
+		self.map_resources = savegame_db.map_resources
 		savegame_data = SavegameManager.get_metadata(savegame_db.db_path)
 		self.view.resize_layers(savegame_db)
 

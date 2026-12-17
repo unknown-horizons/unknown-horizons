@@ -34,10 +34,19 @@
 
 	<VBox name="right_page" position="420,75" max_size="380,465" min_size="380,465">
 		<VBox>
+			<Label name="headline_filename" text="Filename" />
 			<HBox name="enter_filename">
 				<Label name="enter_filename_label" text="Enter filename:" />
 				<TextField name="savegamefile" fixed_size="150,20"/> <Spacer />
 			</HBox>
+
+			<VBox name="map_metadata_box">
+				<Label name="headline_meta" text="Meta" />
+				<HBox name="players_recommended_box">
+					<Label name="players_recommended_lbl" text="Players:" />
+					<TextField name="players_recommended" fixed_size="80,20" />
+				</HBox>
+			</VBox>
 
 			<HBox>
 				<VBox name="savegame_details">

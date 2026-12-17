@@ -33,6 +33,7 @@ from horizons.gui.windows import Window
 from horizons.i18n import (
 	change_language,
 	find_available_languages,
+	get_language_translation_breakdown,
 	get_language_translation_stats,
 	gettext as T,
 	gettext_lazy as LazyT,
@@ -40,6 +41,18 @@ from horizons.i18n import (
 from horizons.network.networkinterface import NetworkInterface
 from horizons.util.python import parse_port
 from horizons.util.python.callback import Callback
+
+BASE_LANGUAGE_STATUS = LazyT(
+	'Please select a language.\nWe also display translation progress.')
+BASE_LANGUAGE_TOOLTIP = LazyT(
+	'English is the base language. Select a language to see its translation progress.')
+DOMAIN_NAMES = {
+	'uh': LazyT('Interface'),
+	'uh-server': LazyT('Multiplayer'),
+	'voices': LazyT('Voices'),
+	'scenarios': LazyT('Scenarios'),
+}
+OVERALL_LABEL = LazyT('Overall')
 
 
 class Setting:
@@ -320,13 +333,30 @@ class SettingsDialog(PickBeltWidget, Window):
 
 		status_label = self.widget.findChild(name='language_translation_status')
 		if not language_code or language_code == 'en':
-			status_label.text = ''
+			status_label.text = BASE_LANGUAGE_STATUS
+			status_label.helptext = BASE_LANGUAGE_TOOLTIP
+			return
+
+		percentage = get_language_translation_stats(language_code)
+		if percentage is None:
+			status_label.text = T('Translation progress unavailable.')
 		else:
-			value = get_language_translation_stats(language_code)
-			if value:
-				status_label.text = T('Translation {percentage}% completed').format(percentage=value)
-			else:
-				status_label.text = ''
+			status_label.text = T('Translation {percentage}% completed').format(percentage=percentage)
+
+		breakdown = get_language_translation_breakdown(language_code)
+		if not breakdown:
+			status_label.helptext = T('Translation statistics are not available.')
+			return
+
+		lines = []
+		if 'overall' in breakdown:
+			lines.append(f'{OVERALL_LABEL}: {breakdown["overall"]:g}%')
+		for domain, domain_percentage in breakdown.items():
+			if domain == 'overall':
+				continue
+			name = DOMAIN_NAMES.get(domain, domain)
+			lines.append(f'{name}: {domain_percentage:g}%')
+		status_label.helptext = '\n'.join(lines)
 
 	def _apply_DebugLog(self, old, new):
 		horizons.main.set_debug_log(new)

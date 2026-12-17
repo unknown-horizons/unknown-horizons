@@ -40,6 +40,7 @@ from horizons.messaging import LoadingProgress
 from horizons.scheduler import Scheduler
 from horizons.util.buildingindexer import BuildingIndexer
 from horizons.util.color import Color
+from horizons.util.mapmetadata import apply_content_properties
 from horizons.util.savegameaccessor import SavegameAccessor
 from horizons.util.shapes import Circle, Point, Rect
 from horizons.util.worldobject import WorldObject
@@ -117,6 +118,7 @@ class World(BuildingOwner, WorldObject):
 
 		self.session = None
 		self.properties = None
+		self.map_resources = None
 		self.players = None
 		self.player = None
 		self.ground_map = None
@@ -156,6 +158,12 @@ class World(BuildingOwner, WorldObject):
 		if 'disasters_enabled' not in self.properties:
 			# set on first init
 			self.properties['disasters_enabled'] = disasters_enabled
+
+		# Map-level metadata (RandomTrees and friends) is stored in the map file,
+		# not in the savegame's map_properties table.
+		apply_content_properties(self.properties, savegame_db.map_properties)
+		# Resources stored in the map file, or None for legacy maps.
+		self.map_resources = savegame_db.map_resources
 
 		self._load_players(savegame_db, force_player_id)
 
@@ -415,9 +423,8 @@ class World(BuildingOwner, WorldObject):
 			loggers_to_silence[logger_name] = logger.getEffectiveLevel()
 			logger.setLevel(logging.WARN)
 
-		# add a random number of environmental objects
-		if natural_resource_multiplier != 0:
-			self._add_nature_objects(natural_resource_multiplier)
+		# add environmental objects: the ones stored in the map, or a random set
+		self._add_nature_objects(natural_resource_multiplier)
 
 		# reset loggers, see above
 		for logger_name, level in loggers_to_silence.items():
@@ -463,7 +470,10 @@ class World(BuildingOwner, WorldObject):
 		return ret_coords
 
 	def _add_nature_objects(self, natural_resource_multiplier):
-		worldutils.add_nature_objects(self, natural_resource_multiplier)
+		if self.map_resources is not None:
+			worldutils.add_saved_resources(self, self.map_resources)
+		elif natural_resource_multiplier != 0:
+			worldutils.add_nature_objects(self, natural_resource_multiplier)
 
 	def set_forced_player(self, force_player_id):
 		if force_player_id is not None:
@@ -535,6 +545,37 @@ class World(BuildingOwner, WorldObject):
 		@return: instance of Ground at x, y
 		"""
 		return self.full_map.get((point.x, point.y))
+
+	def _find_water_anchor(self, coords):
+		"""Returns an existing fake-water anchor covering coords, or None."""
+		x, y = coords
+		for dx in (-1, 0, 1):
+			for dy in (-1, 0, 1):
+				tile = self.fake_tile_map.get((x + dx, y + dy))
+				if tile is None:
+					continue
+				anchor_x, anchor_y = tile.x, tile.y
+				if anchor_x + 1 <= x <= anchor_x + 10 and anchor_y - 9 <= y <= anchor_y:
+					return (anchor_x, anchor_y)
+		return None
+
+	def add_fake_ground_area(self, min_x, min_y, max_x, max_y):
+		"""Create fake water tiles for coordinates that are not on the map yet."""
+		fake_tile_class = Entities.grounds['-1-special']
+		default_grounds = Entities.grounds[
+			self.properties.get('default_ground', f'{GROUND.WATER[0]:d}-straight')]
+
+		for x in range(min_x, max_x + 1):
+			for y in range(min_y, max_y + 1):
+				coords = (x, y)
+				if coords in self.full_map:
+					continue
+				anchor = self._find_water_anchor(coords)
+				if anchor is None:
+					anchor = (x - 1, y + 9)
+					default_grounds(self.session, *anchor)
+				self.fake_tile_map[coords] = fake_tile_class(self.session, *anchor)
+				self.full_map[coords] = self.fake_tile_map[coords]
 
 	@property
 	def settlements(self):
