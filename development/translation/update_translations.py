@@ -35,6 +35,22 @@ if cmd_folder not in sys.path:
 
 from horizons.constants import LANGUAGENAMES  # noqa: E402  # import after sys.path setup
 
+# =============================================================================
+# Tool: update_translations.py
+#
+# Merges the current POT templates into every Weblate PO file (interface,
+# multiplayer server, glossary, scenarios and voices). It also inspects the
+# Weblate-authored commits to collect new translator names and prints them
+# ready for AUTHORS.md.
+#
+# Steps:
+#   1. Define the PO files and templates for every domain.
+#   2. Merge each PO file with its template using msgmerge.
+#   3. Collect translator names from Weblate commits.
+#   4. Print the new contributors grouped by language.
+# =============================================================================
+
+# [1] Define the PO files and templates for every domain.
 LANG_RE = re.compile(r'.*/(.*).po')
 SCENARIO_LANG_RE = re.compile(r'.*/(.*)/[^/]*.po')
 
@@ -61,6 +77,7 @@ GLOBAL_AUTHORS = ('Translators', 'Chris Oelmueller', 'Michal Čihař', 'Michal �
 language_authors = defaultdict(set)
 
 
+# [2] Merge one PO file with its template using msgmerge.
 def update_from_template(input_po, input_template):
 	"""
 	@param input_po: the translation to be updated against new template
@@ -81,6 +98,7 @@ def update_from_template(input_po, input_template):
 		sys.exit(1)
 
 
+# [3] Collect translator names from Weblate commits.
 def update_authors_per_file(input_po, regexp=LANG_RE, since='weblate-credits..', pushed_by='Weblate'):
 	authors = subprocess.check_output([
 	    'git',
@@ -130,6 +148,7 @@ def main():
 		update_from_template(f, VOICES_TEMPLATE)
 		update_authors_per_file(f)
 
+	# [4] Print the new contributors grouped by language.
 	# Output data ready for AUTHORS.md copy/paste
 	print('-- New translation contributors since last update:')
 	def sort_order(e):

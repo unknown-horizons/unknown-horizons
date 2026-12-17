@@ -21,6 +21,21 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: extract_strings_from_sqlite.py
+#
+# Dumps the translatable strings of the SQLite game data as a POT fragment.
+# The game SQL scripts are executed into a temporary database, the message,
+# resource and tier tables are read through SQLAlchemy, and every string is
+# collected with a description of where it appears.
+#
+# Steps:
+#   1. Execute the game SQL files into a temporary SQLite database.
+#   2. Map the translatable tables with SQLAlchemy.
+#   3. Collect every translatable string with its usage description.
+#   4. Print the collected entries as POT entries and delete the database.
+# =============================================================================
+
 ###############################################################################
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
@@ -52,6 +67,7 @@ from horizons.constants import PATHS
 # sqlalchemy doesn't support importing sql files,
 # therefore we work around this by using sqlite3
 
+# [1] Execute the game SQL files into a temporary SQLite database.
 filename = tempfile.mkstemp(text=True)[1]
 conn = sqlite3.connect(filename)
 
@@ -61,6 +77,7 @@ for db_file in PATHS.DB_FILES:
 
 conn.commit()
 
+# [2] Map the translatable tables with SQLAlchemy.
 engine = sqlalchemy.create_engine('sqlite:///' + filename) # must be 4 slashes total, sqlalchemy breaks the unixoid conventions here
 
 Session = sqlalchemy.orm.sessionmaker(bind=engine)
@@ -115,6 +132,7 @@ def build_msgid(msgid):
 	return 'msgid "{}"\nmsgstr ""\n'.format(msgid.replace('"', '\\"'))
 
 
+# [3] Collect every translatable string with its usage description.
 def collect_all():
 	collector = MSGID_collect()
 
@@ -130,5 +148,6 @@ def collect_all():
 	return collector
 
 
+# [4] Print the collected entries as POT entries and delete the database.
 print(collect_all())
 os.unlink(filename)

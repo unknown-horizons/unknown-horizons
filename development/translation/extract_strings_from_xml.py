@@ -21,6 +21,22 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: extract_strings_from_xml.py
+#
+# Walks the GUI XML files and writes horizons/gui/translations.py, the runtime
+# lookup table for translated widget text. For each supported widget it collects
+# the text and helptext attributes, honours the noi18n comments and warns about
+# translatable strings on unnamed widgets.
+#
+# Steps:
+#   1. Define files to skip and the output header.
+#   2. Walk all GUI XML files.
+#   3. Extract text and helptext from the supported widget types.
+#   4. Honour noi18n comments and warn about unnamed widgets.
+#   5. Assemble and write horizons/gui/translations.py.
+# =============================================================================
+
 ###############################################################################
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
@@ -111,6 +127,7 @@ ENTRY = '''\
 		({widget!r:<31}, {attribute!r:<10}): {text},
 '''
 
+# [1] Files to skip and the output header.
 files_to_skip = [
 	'credits.xml',
 	'stringpreviewwidget.xml',
@@ -123,6 +140,7 @@ def print_n_no_name(n, text):
 	print(f'{n} without name. Add unique name if desired: text="{text}"')
 
 
+# [2] Walk all GUI XML files.
 def list_all_files():
 	result = []
 	walker = os.walk('content/gui/xml')
@@ -133,6 +151,7 @@ def list_all_files():
 	return sorted(result)
 
 
+# [3] Extract text and helptext from the supported widget types.
 def content_from_element(element_name, parse_tree, attribute):
 	"""Extracts text content of one attribute from a widget in the DOM.
 
@@ -152,6 +171,7 @@ def content_from_element(element_name, parse_tree, attribute):
 		name = element.getAttribute('name')
 		text = element.getAttribute(attribute)
 		i18n = element.getAttribute('comment') # translator comment about widget context
+		# [4] Honour noi18n comments and warn about unnamed widgets.
 		if i18n == 'noi18n':
 			# comment='noi18n' in widgets where translation is not desired
 			continue
@@ -206,6 +226,7 @@ def content_from_file(filename, parse=True):
 filesnippets = (content_from_file(filename, parse) for (filename, parse) in list_all_files())
 filesnippets = ''.join(content for content in filesnippets if content)
 
+# [5] Assemble and write horizons/gui/translations.py.
 output = f'{header}{filesnippets}{FOOTER}'
 
 with open(sys.argv[1], 'w') as f:

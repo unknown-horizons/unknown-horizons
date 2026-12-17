@@ -21,17 +21,34 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: compile_translation_win.py
+#
+# Compiles every interface PO file into a gettext MO file on Windows. It finds
+# the repository root from its own path, verifies that po/uh exists and calls
+# msgfmt for each language into content/lang/<locale>/LC_MESSAGES/.
+#
+# Steps:
+#   1. Locate the repository root from the script path.
+#   2. Verify that the interface PO directory exists.
+#   3. Compile every PO file with msgfmt into content/lang.
+#   4. Report completion.
+# =============================================================================
+
 import glob
 import os
 
+# [1] Locate the repository root from the script path.
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+# [2] Verify that the interface PO directory exists.
 if not os.path.isdir(os.path.join(REPO_ROOT, 'po', 'uh')):
 	print('The translations directory does not exist! Quitting..')
 	quit()
 
 os.chdir(REPO_ROOT)
 files = glob.glob('po/uh/*.po')
+# [3] Compile every PO file with msgfmt into content/lang.
 for x in files:
 	file = x.rpartition("\\")[2]
 	dir = file[:-len('.po')]
@@ -42,4 +59,5 @@ for x in files:
 	command = 'msgfmt ' + x + ' -o ' + dir + 'unknown-horizons.mo'
 	os.system(command)
 
+# [4] Report completion.
 print('\n== Completed generating translations ==\n')

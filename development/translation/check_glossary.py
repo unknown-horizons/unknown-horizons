@@ -20,19 +20,22 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-"""
-Audit and maintain the translation glossary in ``po/terminology/``.
-
-The glossary is the source of truth behind the Weblate glossary component.
-The terminology template defines the terms; every ``<language>.po`` file has
-one entry per term.
-
-Usage::
-
-    development/translation/check_glossary.py            # report
-    development/translation/check_glossary.py --check    # CI: exit 1 on problems
-    development/translation/check_glossary.py --prune    # drop unused terms, refresh template
-"""
+# =============================================================================
+# Tool: check_glossary.py
+#
+# Audits and maintains the glossary in po/terminology/. It compares every
+# language file with the terminology template, verifies that each term still
+# occurs in a translation template, and can prune unused terms and refresh the
+# template. --check is the CI gate; --prune is the maintenance mode.
+#
+# Steps:
+#   1. Locate the glossary template and language files.
+#   2. Read the terms of each glossary file.
+#   3. Collect the msgids of every translation template.
+#   4. Report terms that no template uses.
+#   5. Validate template/language consistency and headers.
+#   6. Prune unused terms and refresh the template.
+# =============================================================================
 
 import argparse
 import glob
@@ -53,6 +56,7 @@ TRANSLATION_TEMPLATES = (
 GENERATOR = 'Unknown Horizons glossary tooling'
 
 
+# [1] Locate the glossary template and language files.
 def terminology_dir(po_root):
 	return Path(po_root) / 'terminology'
 
@@ -82,6 +86,7 @@ def display_path(path, po_root):
 		return path.as_posix()
 
 
+# [2] Read the terms of each glossary file.
 def read_terms(path):
 	"""Return ``{msgid: msgstr}`` for the live entries of a PO/POT file."""
 	return {
@@ -91,6 +96,7 @@ def read_terms(path):
 	}
 
 
+# [3] Collect the msgids of every translation template.
 def template_texts(po_root):
 	"""Return ``{path: text}`` with all msgids of every translation template."""
 	return {
@@ -104,6 +110,7 @@ def term_matches(term, text):
 	return re.search(r'(?<!\w)' + re.escape(term), text, re.IGNORECASE) is not None
 
 
+# [4] Report terms that no template uses.
 def unused_terms(terms, texts):
 	return sorted(
 		term for term in terms
@@ -111,6 +118,7 @@ def unused_terms(terms, texts):
 	)
 
 
+# [5] Validate template/language consistency and headers.
 def check(po_root):
 	"""Return a list of problems with the glossary, empty if everything is fine."""
 	template = terminology_template(po_root)
@@ -178,6 +186,7 @@ def write_template(path, terms, creation_date=None):
 	po.save(str(path))
 
 
+# [6] Prune unused terms and refresh the template.
 def prune(po_root):
 	"""Drop unused terms from the template and every language file."""
 	template = terminology_template(po_root)
@@ -220,8 +229,7 @@ def report(po_root):
 
 
 def main(argv=None):
-	parser = argparse.ArgumentParser(description=__doc__,
-	                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+	parser = argparse.ArgumentParser(description='Audit and maintain the po/terminology glossary.')
 	parser.add_argument('--po-root', default='po', help='translation directory (default: po)')
 	group = parser.add_mutually_exclusive_group()
 	group.add_argument('--check', action='store_true',

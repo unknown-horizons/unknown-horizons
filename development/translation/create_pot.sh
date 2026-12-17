@@ -1,5 +1,23 @@
 #!/bin/bash
 
+# =============================================================================
+# Tool: create_pot.sh
+#
+# Regenerates the interface and multiplayer-server POT templates. It extracts
+# strings from GUI XML, object YAML, Python source and SQL data, merges them
+# into po/uh/unknown-horizons.pot and builds po/uh-server from the network
+# package. It is the entry point for every template update.
+#
+# Steps:
+#   1. Enter the repository root and verify tools and SQLAlchemy.
+#   2. Regenerate the XML helper module.
+#   3. Extract XML strings with itstool into the interface template.
+#   4. Add the desktop entry strings.
+#   5. Regenerate YAML strings and extract Python/SQL strings with xgettext.
+#   6. Strip itstool notes and reset the template if nothing changed.
+#   7. Generate the server template from the network package.
+# =============================================================================
+
 # == I18N CHEATSHEET ==
 #
 # * To translate a string 'New string' in python, use _('New string').
@@ -26,6 +44,7 @@
 
 set -e
 
+# [1] Enter the repository root and verify tools and SQLAlchemy.
 # script assumes working dir to be our base directory
 cd "$(dirname "$0")"/../..
 
@@ -84,21 +103,26 @@ reset_if_empty()
   fi
 }
 
+# [2] Regenerate the XML helper module.
 # XML files
 python3 development/translation/extract_strings_from_xml.py "$XML_PY_FILE"
 echo "   * Regenerated xml translation file at $XML_PY_FILE."
+
+# [3] Extract XML strings with itstool into the interface template.
 find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -name "*.xml" -print0 | xargs -0 \
   itstool -i development/translation/its-rule-pychan.xml \
           -i development/translation/its-rule-uh.xml \
           -o "$RESULT_FILE"
 echo "   * Wrote xml translation template to $RESULT_FILE."
 
+# [4] Add the desktop entry strings.
 # Desktop entry
 xgettext --language=Desktop --output="$RESULT_FILE" \
          --join-existing --omit-header --no-wrap \
          content/packages/unknown-horizons.desktop.in
 echo "   * Updated desktop entry strings in $RESULT_FILE."
 
+# [5] Regenerate YAML strings and extract Python/SQL strings with xgettext.
 # YAML files
 python3 development/translation/extract_strings_from_objects.py "$YAML_PY_FILE"
 echo "   * Regenerated yaml translation file at $YAML_PY_FILE."
@@ -131,11 +155,13 @@ xgettext --output="$RESULT_FILE" \
          "$SQL_POT_FILE"
 rm -f "$SQL_POT_FILE"
 
+# [6] Strip itstool notes and reset the template if nothing changed.
 # Some make-up
 strip_itstool "$RESULT_FILE"
 reset_if_empty "$RESULT_FILE"
 
 
+# [7] Generate the server template from the network package.
 # generate translation file for server
 # empty --keyword disables all known keywords
 echo "=> Creating UH Server gettext pot template file at $RESULT_FILE_SERVER."

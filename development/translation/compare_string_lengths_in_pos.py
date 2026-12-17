@@ -21,6 +21,21 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: compare_string_lengths_in_pos.py
+#
+# Prints PO entries whose translation is much longer or shorter than the
+# English source, to catch strings that will not fit in the UI. It reads one PO
+# file given on the command line, keeps msgid/msgstr pairs including their
+# continuation lines and compares their lengths.
+#
+# Steps:
+#   1. Read the PO file name from the command line.
+#   2. Collect msgid/msgstr pairs from the PO file.
+#   3. Compute the source/translation length ratio per entry.
+#   4. Print entries outside the accepted ratio bounds.
+# =============================================================================
+
 import sys
 
 usage = "<filename> [lower_bound] [upper_bound]"
@@ -30,8 +45,10 @@ if len(sys.argv) < 2:
 	print(usage)
 	sys.exit(1)
 
+# [1] Read the PO file name from the command line.
 filename = sys.argv[1]
 
+# [2] Collect msgid/msgstr pairs from the PO file.
 with open(filename) as readfile:
 
 	i = 0
@@ -79,8 +96,10 @@ with open(filename) as readfile:
 		if trans == "\"\"":
 			continue
 
+		# [3] Compute the source/translation length ratio per entry.
 		len_ratio = float(len(orig)) / len(trans)
 
+		# [4] Print entries outside the accepted ratio bounds.
 		if len_ratio > 1.4 or len_ratio < 0.6 and \
 				abs(len(orig) - len(trans)) > 2:
 			print('string length ratio:', len_ratio)
