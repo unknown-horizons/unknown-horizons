@@ -93,6 +93,9 @@ with open(filename) as readfile:
 		if trans.startswith("msgstr"):
 			trans = trans[7:]
 
+		# Skip the PO header and empty translations.
+		if not orig.strip(' "'):
+			continue
 		if trans == "\"\"":
 			continue
 

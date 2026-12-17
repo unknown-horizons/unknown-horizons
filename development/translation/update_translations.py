@@ -84,33 +84,35 @@ def update_from_template(input_po, input_template):
 	@param input_template: the reference .pot template catalog
 	"""
 	print(f'Updating {input_po}:')
-	try:
-		subprocess.call([
-		    'msgmerge',
-		    '--previous',
-		    '--update',
-		    input_po,
-		    input_template, ],
-		    stderr=subprocess.STDOUT)
-	except subprocess.CalledProcessError:
-		#TODO handle
+	result = subprocess.call([
+	    'msgmerge',
+	    '--previous',
+	    '--update',
+	    input_po,
+	    input_template, ],
+	    stderr=subprocess.STDOUT)
+	if result != 0:
 		print(f'Error while updating translation `{input_po}`. Exiting.')
 		sys.exit(1)
 
 
 # [3] Collect translator names from Weblate commits.
 def update_authors_per_file(input_po, regexp=LANG_RE, since='weblate-credits..', pushed_by='Weblate'):
-	authors = subprocess.check_output([
-	    'git',
-	    'log',
-	    since,
-	    '--committer',
-	    pushed_by,
-	    '--format=%an',
-	    input_po, ],
-	    stderr=subprocess.STDOUT)
+	try:
+		authors = subprocess.check_output([
+		    'git',
+		    'log',
+		    since,
+		    '--committer',
+		    pushed_by,
+		    '--format=%an',
+		    input_po, ],
+		    stderr=subprocess.STDOUT)
+	except subprocess.CalledProcessError:
+		print(f"Warning: cannot read Weblate commits for {input_po} "
+		      f"(missing ref `{since.rstrip('.')}`); skipping author update.")
+		return
 
-	#TODO Clearly the above can never fail, ever. But what if it did?
 	lang = regexp.search(input_po).groups()[0]
 	for author in authors.decode('utf-8').split('\n'):
 		if not author:

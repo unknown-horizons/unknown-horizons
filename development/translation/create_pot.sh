@@ -84,6 +84,15 @@ try:
   import polib
 except ImportError:
   from horizons.ext import polib
+# itstool emits empty msgid entries for empty XML text. Drop them as text
+# before polib parses the file, otherwise polib mistakes them for the header.
+from pathlib import Path
+path = Path('$1')
+blocks = path.read_text().split('\n\n')
+def is_empty_entry(block):
+  lines = [line for line in block.splitlines() if line and not line.startswith('#')]
+  return lines[:2] == ['msgid ""', 'msgstr ""']
+path.write_text('\n\n'.join([blocks[0]] + [b for b in blocks[1:] if not is_empty_entry(b)]))
 po = polib.pofile('$1', wrapwidth=80)
 for entry in [e for e in po if not e.obsolete]:
   if FORMAT.search(entry.msgid) and 'python-brace-format' not in entry.flags:
@@ -114,6 +123,7 @@ find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -nam
           -i development/translation/its-rule-uh.xml \
           -o "$RESULT_FILE"
 echo "   * Wrote xml translation template to $RESULT_FILE."
+strip_itstool "$RESULT_FILE"
 
 # [4] Add the desktop entry strings.
 # Desktop entry
@@ -135,6 +145,7 @@ echo "=> Creating UH gettext pot template file at $RESULT_FILE."
   find horizons \( -name \*.py ! -name "translations.py" \) \
 ) | xgettext --files-from=- --output="$RESULT_FILE" \
              --join-existing \
+             --omit-header \
              --from-code=UTF-8 --add-comments \
              --no-wrap --sort-by-file \
              --copyright-holder='The Unknown Horizons Team' \
@@ -157,7 +168,6 @@ rm -f "$SQL_POT_FILE"
 
 # [6] Strip itstool notes and reset the template if nothing changed.
 # Some make-up
-strip_itstool "$RESULT_FILE"
 reset_if_empty "$RESULT_FILE"
 
 

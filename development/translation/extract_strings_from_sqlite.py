@@ -56,7 +56,6 @@ import tempfile
 from collections import defaultdict
 
 import sqlalchemy
-import sqlalchemy.ext.declarative
 import sqlalchemy.orm
 
 sys.path.append(".")
@@ -83,7 +82,7 @@ engine = sqlalchemy.create_engine('sqlite:///' + filename) # must be 4 slashes t
 Session = sqlalchemy.orm.sessionmaker(bind=engine)
 db_session = Session()
 
-Base = sqlalchemy.ext.declarative.declarative_base()
+Base = sqlalchemy.orm.declarative_base()
 
 
 #
