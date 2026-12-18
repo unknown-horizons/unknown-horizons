@@ -110,10 +110,11 @@ END
 
 reset_if_empty()
 {
-  # See whether anything except version and date changed in header (2+ 2-)
-  # If so, reset file to previous version in git (no update necessary)
-  numstat=$(git diff --numstat -- "$1" | cut -f1,2)
-  if [ "$numstat" = "2	2" ]; then
+  # Ignore the volatile POT-Creation-Date: if nothing else changed, reset the
+  # file to the committed version so the CI staleness check stays green.
+  if diff -q \
+      <(git show HEAD:"$1" | grep -v '^"POT-Creation-Date:') \
+      <(grep -v '^"POT-Creation-Date:' "$1") > /dev/null; then
     echo "  -> No content changes in $1, resetting to previous state."
     git checkout -- "$1"
   fi
