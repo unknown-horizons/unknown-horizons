@@ -42,6 +42,8 @@ normalize_pot() {
 }
 
 diff_file="${RUNNER_TEMP:-/tmp}/translation-data.diff"
+tmp_dir=$(mktemp -d)
+trap 'rm -rf "$tmp_dir"' EXIT
 : > "$diff_file"
 changed=()
 
@@ -53,12 +55,16 @@ for file in "${PYTHON_FILES[@]}"; do
 done
 
 for file in "${POT_FILES[@]}"; do
-	if ! diff -q <(git show HEAD:"$file" | normalize_pot) <(normalize_pot < "$file") > /dev/null; then
+	committed="$tmp_dir/committed.pot"
+	regenerated="$tmp_dir/regenerated.pot"
+	git show HEAD:"$file" | normalize_pot > "$committed"
+	normalize_pot < "$file" > "$regenerated"
+	if ! diff -q "$committed" "$regenerated" > /dev/null; then
 		changed+=("$file")
 		{
 			echo "--- a/$file (normalized)"
 			echo "+++ b/$file (normalized)"
-			diff -u <(git show HEAD:"$file" | normalize_pot) <(normalize_pot < "$file") || true
+			diff -u "$committed" "$regenerated" || true
 		} >> "$diff_file"
 	fi
 done
@@ -68,6 +74,7 @@ if [ "${#changed[@]}" -ne 0 ]; then
 	echo "::error title=Stale translation data::Translation sources changed without committing the regenerated files. Run development/translation/create_pot.sh and commit the result."
 	printf '  changed: %s\n' "${changed[@]}"
 	echo "Full diff written to $diff_file"
+	sed -n '1,80p' "$diff_file"
 	exit 1
 fi
 
