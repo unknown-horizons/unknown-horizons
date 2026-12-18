@@ -34,7 +34,7 @@ jobs:
 # ---------------------------------------------------------------------------------------
 
     name: Translation checks
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: "🤘 Checkout Code"
         uses: actions/checkout@v7 # http://github.com/actions/checkout
@@ -80,7 +80,7 @@ jobs:
 # ---------------------------------------------------------------------------------------
 
     name: Generated translation data
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: "🤘 Checkout Code"
         uses: actions/checkout@v7 # http://github.com/actions/checkout
