@@ -126,8 +126,9 @@ python3 development/translation/extract_strings_from_xml.py "$XML_PY_FILE"
 echo "   * Regenerated xml translation file at $XML_PY_FILE."
 
 # [3] Extract XML strings with itstool into the interface template.
-find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -name "*.xml" -print0 | xargs -0 \
-  itstool -i development/translation/its-rule-pychan.xml \
+find content/gui/xml/editor content/gui/xml/ingame content/gui/xml/mainmenu -name "*.xml" -print0 \
+  | LC_ALL=C sort -z \
+  | xargs -0 itstool -i development/translation/its-rule-pychan.xml \
           -i development/translation/its-rule-uh.xml \
           -o "$RESULT_FILE"
 echo "   * Wrote xml translation template to $RESULT_FILE."
