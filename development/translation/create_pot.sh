@@ -94,6 +94,13 @@ def is_empty_entry(block):
   return lines[:2] == ['msgid ""', 'msgstr ""']
 path.write_text('\n\n'.join([blocks[0]] + [b for b in blocks[1:] if not is_empty_entry(b)]))
 po = polib.pofile('$1', wrapwidth=80)
+po.metadata.update({
+  'Project-Id-Version': 'Unknown Horizons $VERSION',
+  'Report-Msgid-Bugs-To': 'team@unknown-horizons.org',
+  'MIME-Version': '1.0',
+  'Content-Type': 'text/plain; charset=UTF-8',
+  'Content-Transfer-Encoding': '8bit',
+})
 for entry in [e for e in po if not e.obsolete]:
   if FORMAT.search(entry.msgid) and 'python-brace-format' not in entry.flags:
     entry.flags.append(u'python-brace-format')
