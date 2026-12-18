@@ -48,7 +48,6 @@ from horizons.i18n import gettext as T
 
 text_translations = {} # type: Dict[str, Dict[Tuple[str, str], str]]
 
-
 def set_translations():
 	global text_translations
 	text_translations = {
@@ -65,7 +64,18 @@ def set_translations():
 		('start'                        , 'text'    ): T("Return to editor"),
 		},
 
+	'editor_resources.xml' : {
+		('headline_resources'           , 'text'    ): T("Place resources:"),
+		('resources_hint'               , 'text'    ): T("Right click removes a resource."),
+		('clay_deposit'                 , 'helptext'): T("Clay deposit"),
+		('fish_deposit'                 , 'helptext'): T("Fish deposit"),
+		('mountain'                     , 'helptext'): T("Mountain"),
+		('stone_deposit'                , 'helptext'): T("Stone deposit"),
+		('tree'                         , 'helptext'): T("Tree"),
+		},
+
 	'editor_settings.xml' : {
+		('brush_size_value'             , 'text'    ): T("1"),
 		('cursor_hint'                  , 'text'    ): T("(right click to stop)"),
 		('headline_brush_size'          , 'text'    ): T("Select brush size:"),
 		('headline_terrain'             , 'text'    ): T("Select terrain:"),
@@ -465,7 +475,7 @@ def set_translations():
 		('player_name'                  , 'helptext'): T("Player Name"),
 		('resource_score'               , 'helptext'): T("Value of resources generated from all the possible sources in the player's settlement(s)"),
 		('settler_score'                , 'helptext'): T("Value denoting the progress of the settlement(s) in terms of inhabitants, buildings and overall happiness"),
-		('total_score'                  , 'helptext'): T("The total value from all individual entities or in short : Total Player Score"),
+		('total_score'                  , 'helptext'): T("The total value from all individual entities or in short: Total Player Score"),
 		('unit_score'                   , 'helptext'): T("Value of all the units owned by the player"),
 		},
 
@@ -633,6 +643,7 @@ def set_translations():
 		('auto_unload_label'            , 'text'    ): T("Auto-unload ship:"),
 		('autosave_interval_label'      , 'text'    ): T("Autosave interval in minutes:"),
 		('cursor_centered_zoom_label'   , 'text'    ): T("Cursor centered zoom:"),
+		('cursor_size_label'            , 'text'    ): T("Cursor size:"),
 		('debug_log_lbl'                , 'text'    ): T("Enable logging:"),
 		('edge_scrolling_label'         , 'text'    ): T("Scroll at map edge:"),
 		('effect_volume_label'          , 'text'    ): T("Effects volume:"),
@@ -644,14 +655,17 @@ def set_translations():
 		('headline_network'             , 'text'    ): T("Network"),
 		('headline_saving'              , 'text'    ): T("Saving"),
 		('headline_sound'               , 'text'    ): T("Sound"),
+		('language_translation_status'  , 'text'    ): T("translation"),
 		('middle_mouse_pan_lbl'         , 'text'    ): T("Middle mouse button pan:"),
 		('mouse_sensitivity_label'      , 'text'    ): T("Mouse sensitivity:"),
 		('music_volume_label'           , 'text'    ): T("Music volume:"),
+		('mute_ui_sounds_label'         , 'text'    ): T("Mute UI sounds:"),
 		('network_port_lbl'             , 'text'    ): T("Network port:"),
 		('number_of_autosaves_label'    , 'text'    ): T("Number of autosaves:"),
 		('number_of_quicksaves_label'   , 'text'    ): T("Number of quicksaves:"),
 		('quote_type_label'             , 'text'    ): T("Choose a quote type:"),
 		('screen_fullscreen_text'       , 'text'    ): T("Fullscreen:"),
+		('screen_monitor_label'         , 'text'    ): T("Monitor:"),
 		('screen_resolution_label'      , 'text'    ): T("Screen resolution:"),
 		('scroll_speed_label'           , 'text'    ): T("Scroll delay:"),
 		('show_resource_icons_lbl'      , 'text'    ): T("Production indicators:"),
@@ -662,11 +676,13 @@ def set_translations():
 		('okButton'                     , 'helptext'): T("Save changes"),
 		('auto_unload_label'            , 'helptext'): T("Whether to unload the ship after founding a settlement"),
 		('cursor_centered_zoom_label'   , 'helptext'): T("When enabled, mouse wheel zoom will use the cursor position as new viewport center. When disabled, always zoom to current viewport center."),
+		('cursor_size_label'            , 'helptext'): T("Size of the mouse cursor. Independent of screen resolution and camera zoom."),
 		('debug_log_lbl'                , 'helptext'): T("Don't use in normal game session. Decides whether to write debug information in the logging directory of your user directory. Slows the game down."),
 		('edge_scrolling_label'         , 'helptext'): T("Whether to move the viewport when the mouse pointer is close to map edges"),
 		('fps_label'                    , 'helptext'): T("Set the maximum frame rate used. Default: 60 fps."),
 		('middle_mouse_pan_lbl'         , 'helptext'): T("When enabled, dragging the middle mouse button will pan the camera"),
 		('mouse_sensitivity_label'      , 'helptext'): T("0 is default system settings"),
+		('mute_ui_sounds_label'         , 'helptext'): T("Mute interface hover and click sounds while keeping other sound effects"),
 		('network_port_lbl'             , 'helptext'): T("If set to 0, use the router default"),
 		('quote_type_label'             , 'helptext'): T("What kind of quote to display while loading a game"),
 		('scroll_speed_label'           , 'helptext'): T("Higher values slow down scrolling."),
@@ -679,7 +695,10 @@ def set_translations():
 		('gamename_lbl'                 , 'text'    ): T("Name of the game:"),
 		('gamepassword_lbl'             , 'text'    ): T("Password of the game:"),
 		('headline_details_label'       , 'text'    ): T("Details:"),
+		('headline_filename'            , 'text'    ): T("Filename"),
+		('headline_meta'                , 'text'    ): T("Meta"),
 		('headline_saved_games_label'   , 'text'    ): T("Your saved games:"),
+		('players_recommended_lbl'      , 'text'    ): T("Players:"),
 		('cancelButton'                 , 'helptext'): T("Cancel"),
 		('deleteButton'                 , 'helptext'): T("Delete selected savegame"),
 		('gamename_lbl'                 , 'helptext'): T("This will be displayed to other players so they recognize the game."),
