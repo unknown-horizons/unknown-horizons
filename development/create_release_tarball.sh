@@ -25,7 +25,7 @@ cd ..
 
 echo "Running Setup..."
 cd development || exit
-python3 translation/compile_translation_win.py
+python3 ../setup.py build_i18n
 python3 ../horizons/engine/generate_atlases.py 1024
 cd ..
 

@@ -9,8 +9,6 @@ Most tools expect the repository root as the working directory.
 | `check_generated_data.sh` | Regenerates the translation templates and lookup tables and fails if they differ from the committed files. Used by CI. |
 | `check_glossary.py` | Audits the glossary: every language file must match the terminology template and every term must still occur in a translation template. `--check` for CI, `--prune` to drop unused terms and refresh the template. |
 | `compare_string_lengths_in_pos.py <po> [min] [max]` | Flags PO entries whose translation length deviates strongly from the source string. |
-| `compile_langs.bat` | Windows helper that puts gettext on `PATH` and runs `compile_translation_win.py`. |
-| `compile_translation_win.py` | Compiles `po/uh/*.po` into `content/lang/<locale>/LC_MESSAGES/unknown-horizons.mo`. |
 | `create_pot.sh` | Regenerates the interface and server POT templates from Python, XML, YAML and SQL sources. Requires `itstool`, `xgettext`, `python3` and SQLAlchemy. |
 | `create_scenario_pot.sh <scenario>` | Extracts one scenario's strings into `po/scenarios/templates/<scenario>.pot`. |
 | `extract_strings_from_objects.py <file>` | Generates `horizons/i18n/objecttranslations.py` from the object YAML definitions. |
