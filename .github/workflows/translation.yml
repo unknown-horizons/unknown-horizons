@@ -72,3 +72,45 @@ jobs:
             | while IFS= read -r -d '' f; do
                 msgfmt --verbose --statistics -o /dev/null "$f"
               done
+
+# ---------------------------------------------------------------------------------------
+
+  generated-translation-data:
+
+# ---------------------------------------------------------------------------------------
+
+    name: Generated translation data
+    runs-on: ubuntu-24.04
+    steps:
+      - name: "🤘 Checkout Code"
+        uses: actions/checkout@v7 # http://github.com/actions/checkout
+        with:
+          fetch-depth: 0 # tags for git describe in horizons.constants
+
+      - name: "🔽 Setup UV and Python"
+        uses: astral-sh/setup-uv@v10.4.2 # https://github.com/astral-sh/setup-uv
+        with:
+          version: latest
+          python-version: "3.13"
+
+      - name: "🔽 Install gettext and itstool"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext itstool
+
+      - name: "🔽 Install translation dependencies"
+        run: uv sync --frozen --no-install-project --no-default-groups --group translation
+
+      - name: "🛠️ Generated translation data is current (gating)"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          source .venv/bin/activate
+          bash development/translation/check_generated_data.sh
+
+      - name: "📦 Upload the generated diff"
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-data-diff
+          path: ${{ runner.temp }}/translation-data.diff
