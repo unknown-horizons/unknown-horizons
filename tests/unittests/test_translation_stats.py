@@ -24,7 +24,7 @@ import json
 import polib
 
 import horizons.i18n
-from development import translation_stats
+from development.translation import translation_stats
 from horizons.i18n import stats as runtime_stats
 
 

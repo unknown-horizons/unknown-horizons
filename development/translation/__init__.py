@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 # ###################################################
 # Copyright (C) 2008-2017 The Unknown Horizons Team
 # team@unknown-horizons.org
@@ -21,27 +19,4 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-import glob
-import os
-
-if os.path.basename(os.getcwd()) != 'development':
-	print('Please run the script from the "development" directory!')
-	quit()
-
-if not os.path.isdir('../po/uh/'):
-	print('The translations directory does not exist! Quitting..')
-	quit()
-
-os.chdir('..')
-files = glob.glob('po/uh/*.po')
-for x in files:
-	file = x.rpartition("\\")[2]
-	dir = file[:-len('.po')]
-	dir = os.path.join('content', 'lang', dir, 'LC_MESSAGES', '')
-	if not os.path.isdir(dir):
-		os.makedirs(dir)
-	print('Generating translations for', file)
-	command = 'msgfmt ' + x + ' -o ' + dir + 'unknown-horizons.mo'
-	os.system(command)
-
-print('\n== Completed generating translations ==\n')
+"""Translation and glossary tooling for Unknown Horizons."""

@@ -21,7 +21,7 @@
 
 import polib
 
-from development import check_glossary
+from development.translation import check_glossary
 
 
 def write_po(path, entries, metadata=None):

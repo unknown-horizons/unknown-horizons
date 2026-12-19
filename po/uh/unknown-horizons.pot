@@ -1,43 +1,36 @@
-# SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR The Unknown Horizons Team
-# This file is distributed under the same license as the Unknown Horizons package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Unknown Horizons 2017.2-731-g533abe7eb\n"
+"Project-Id-Version: Unknown Horizons 2017.2.158\n"
 "Report-Msgid-Bugs-To: team@unknown-horizons.org\n"
-"POT-Creation-Date: 2017-06-09 23:33+0200\n"
+"POT-Creation-Date: 2026-12-17 18:30-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: run_uh.py:132
+#: run_uh.py:125
 msgid "Thank you for using Unknown Horizons!"
 msgstr ""
 
-#: run_uh.py:188
+#: run_uh.py:187
 msgid "Unknown Horizons has crashed."
 msgstr ""
 
-#: run_uh.py:189
+#: run_uh.py:188
 msgid "We are very sorry for this and want to fix the underlying error."
 msgstr ""
 
-#: run_uh.py:190
+#: run_uh.py:189
 msgid "In order to do this, we need the information from the logfile:"
 msgstr ""
 
-#: run_uh.py:192
+#: run_uh.py:191
 msgid ""
-"Please give it to us via IRC or our forum, for both see http://unknown-"
-"horizons.org ."
+"Please give it to us via Github bug tracker, Discord or IRC; see http://"
+"unknown-horizons.org/support/"
 msgstr ""
 
 #: content/gui/xml/editor/editor_pause_menu.xml:14
@@ -45,7 +38,7 @@ msgid "Return to editor"
 msgstr ""
 
 #: content/gui/xml/editor/editor_pause_menu.xml:15
-#: horizons/gui/modules/select_savegame.py:55
+#: horizons/gui/modules/select_savegame.py:56
 msgid "Save map"
 msgstr ""
 
@@ -71,15 +64,56 @@ msgstr ""
 msgid "Exit editor"
 msgstr ""
 
+#: content/gui/xml/editor/editor_resources.xml:6
+msgid "Place resources:"
+msgstr ""
+
+#. name of buildings:tree
+#: content/gui/xml/editor/editor_resources.xml:9
+#: content/gui/xml/editor/editor_resources.xml:10
+#: horizons/i18n/objecttranslations.py:386
+msgid "Tree"
+msgstr ""
+
+#: content/gui/xml/editor/editor_resources.xml:14
+#: content/gui/xml/editor/editor_resources.xml:15
+msgid "Fish deposit"
+msgstr ""
+
+#: content/gui/xml/editor/editor_resources.xml:19
+#: content/gui/xml/editor/editor_resources.xml:20
+msgid "Clay deposit"
+msgstr ""
+
+#: content/gui/xml/editor/editor_resources.xml:24
+#: content/gui/xml/editor/editor_resources.xml:25
+msgid "Stone deposit"
+msgstr ""
+
+#. name of buildings:mountain
+#: content/gui/xml/editor/editor_resources.xml:29
+#: content/gui/xml/editor/editor_resources.xml:30
+#: horizons/i18n/objecttranslations.py:270
+msgid "Mountain"
+msgstr ""
+
+#: content/gui/xml/editor/editor_resources.xml:34
+msgid "Right click removes a resource."
+msgstr ""
+
 #: content/gui/xml/editor/editor_settings.xml:6
 msgid "Select brush size:"
 msgstr ""
 
-#: content/gui/xml/editor/editor_settings.xml:20
+#: content/gui/xml/editor/editor_settings.xml:9
+msgid "1"
+msgstr ""
+
+#: content/gui/xml/editor/editor_settings.xml:12
 msgid "Select terrain:"
 msgstr ""
 
-#: content/gui/xml/editor/editor_settings.xml:27
+#: content/gui/xml/editor/editor_settings.xml:19
 msgid "(right click to stop)"
 msgstr ""
 
@@ -116,56 +150,56 @@ msgstr ""
 msgid "Inhabitants"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:14
+#: content/gui/xml/ingame/hud/minimap.xml:27
 #, python-brace-format
 msgid "Increase game speed ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:16
+#: content/gui/xml/ingame/hud/minimap.xml:29
 #, python-brace-format
 msgid "Decrease game speed ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:19
+#: content/gui/xml/ingame/hud/minimap.xml:32
 #, python-brace-format
 msgid "Rotate map counterclockwise ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:21
+#: content/gui/xml/ingame/hud/minimap.xml:34
 #, python-brace-format
 msgid "Rotate map clockwise ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:24
+#: content/gui/xml/ingame/hud/minimap.xml:37
 #: content/gui/xml/mainmenu/hotkeys.xml:19
 msgid "Zoom in"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:26
+#: content/gui/xml/ingame/hud/minimap.xml:39
 #: content/gui/xml/mainmenu/hotkeys.xml:20
 msgid "Zoom out"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:39
+#: content/gui/xml/ingame/hud/minimap.xml:52
 #, python-brace-format
 msgid "Destroy ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:41
+#: content/gui/xml/ingame/hud/minimap.xml:54
 #, python-brace-format
 msgid "Captain's log ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:43
+#: content/gui/xml/ingame/hud/minimap.xml:56
 #, python-brace-format
 msgid "Build menu ({key})"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:45
+#: content/gui/xml/ingame/hud/minimap.xml:58
 msgid "Diplomacy"
 msgstr ""
 
-#: content/gui/xml/ingame/hud/minimap.xml:47
+#: content/gui/xml/ingame/hud/minimap.xml:60
 #, python-brace-format
 msgid "Game menu ({key})"
 msgstr ""
@@ -188,7 +222,7 @@ msgstr ""
 
 #: content/gui/xml/ingame/popups/chat.xml:6
 #: content/gui/xml/ingame/widgets/captains_log.xml:67
-#: content/gui/xml/mainmenu/hotkeys.xml:29 horizons/gui/widgets/logbook.py:54
+#: content/gui/xml/mainmenu/hotkeys.xml:29 horizons/gui/widgets/logbook.py:56
 msgid "Chat"
 msgstr ""
 
@@ -218,33 +252,33 @@ msgid ""
 "groundunit and confirm the order."
 msgstr ""
 
-#. Information about the ship currently under construction at the boat
-#. builder
 #. Information about the groundunit currently under construction at the
 #. groundunit builder
+#. Information about the ship currently under construction at the boat
+#. builder
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:29
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:29
 msgid "Currently building:"
 msgstr ""
 
-#. Pauses the current ship production, can be resumed later
 #. Pauses the current groundunit production, can be resumed later
+#. Pauses the current ship production, can be resumed later
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:40
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:40
 msgid "Pause"
 msgstr ""
 
-#. Resumes the currently paused ship production
 #. Resumes the currently paused groundunit production
+#. Resumes the currently paused ship production
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:43
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:43
 msgid "Resume"
 msgstr ""
 
-#. Refers to the resources still missing to complete the current boat
-#. builder task
 #. Refers to the resources still missing to complete the current
 #. groundunit builder task
+#. Refers to the resources still missing to complete the current boat
+#. builder task
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:51
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:51
 msgid "Construction progress:"
@@ -255,22 +289,22 @@ msgstr ""
 msgid "Resources still needed:"
 msgstr ""
 
-#. abort construction of a ship, lose invested resources
 #. abort construction of a groundunit, lose invested resources
+#. abort construction of a ship, lose invested resources
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:65
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:65
 msgid "Cancel building:"
 msgstr ""
 
-#. abort construction of a ship, lose invested resources
 #. abort construction of a groundunit, lose invested resources
+#. abort construction of a ship, lose invested resources
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:67
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:67
 msgid "(lose all resources)"
 msgstr ""
 
-#. abort construction of a ship, lose invested resources
 #. abort construction of a groundunit, lose invested resources
+#. abort construction of a ship, lose invested resources
 #: content/gui/xml/ingame/tabwidget/barracks/barracks.xml:70
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder.xml:70
 msgid "Cancel all building progress"
@@ -278,8 +312,8 @@ msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/barracks/barracks_confirm.xml:8
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder_confirm.xml:8
-#: horizons/gui/tabs/barrackstabs.py:130
-#: horizons/gui/tabs/boatbuildertabs.py:342
+#: horizons/gui/tabs/barrackstabs.py:133
+#: horizons/gui/tabs/boatbuildertabs.py:332
 msgid "Confirm order"
 msgstr ""
 
@@ -375,7 +409,7 @@ msgid "Build groundunit:"
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/barracks/barracks_confirm.xml:61
-#: horizons/gui/tabs/barrackstabs.py:81
+#: horizons/gui/tabs/barrackstabs.py:82
 msgid "Build this groundunit!"
 msgstr ""
 
@@ -390,7 +424,7 @@ msgid "Build ship:"
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/boatbuilder/boatbuilder_confirm.xml:61
-#: horizons/gui/tabs/boatbuildertabs.py:252
+#: horizons/gui/tabs/boatbuildertabs.py:242
 msgid "Build this ship!"
 msgstr ""
 
@@ -463,17 +497,17 @@ msgid "Happiness per house"
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/mainsquare_inhabitants.xml:50
-#: horizons/gui/util.py:59
+#: horizons/gui/util.py:60
 msgid "sad"
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/mainsquare_inhabitants.xml:51
-#: horizons/gui/util.py:62
+#: horizons/gui/util.py:63
 msgid "satisfied"
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/mainsquare_inhabitants.xml:52
-#: horizons/gui/util.py:65
+#: horizons/gui/util.py:66
 msgid "happy"
 msgstr ""
 
@@ -547,8 +581,8 @@ msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/overview_settler.xml:10
 #: content/gui/xml/ingame/tabwidget/overview/overview_tower.xml:11
-#: horizons/gui/modules/ingame.py:160 horizons/gui/tabs/mainsquaretabs.py:82
-#: horizons/gui/tabs/mainsquaretabs.py:123
+#: horizons/gui/modules/ingame.py:160 horizons/gui/tabs/mainsquaretabs.py:83
+#: horizons/gui/tabs/mainsquaretabs.py:124
 #: horizons/gui/widgets/playerssettlements.py:97
 msgid "Click to change the name of your settlement"
 msgstr ""
@@ -569,14 +603,14 @@ msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/overview_signalfire.xml:19
 msgid ""
-"The signal fire shows the free trader how to reach your settlement in case you"
-" want to buy or sell goods."
+"The signal fire shows the free trader how to reach your settlement in case "
+"you want to buy or sell goods."
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/overview/overview_tradership.xml:20
 msgid ""
-"This is the free trader's ship. It will visit you from time to time to buy or "
-"sell goods."
+"This is the free trader's ship. It will visit you from time to time to buy "
+"or sell goods."
 msgstr ""
 
 #: content/gui/xml/ingame/tabwidget/ships/overview_ship.xml:10
@@ -590,7 +624,7 @@ msgstr ""
 #: content/gui/xml/ingame/tabwidget/ships/overview_trade_ship.xml:19
 #: content/gui/xml/ingame/tabwidget/ships/overview_war_ship.xml:20
 #: content/gui/xml/ingame/tabwidget/ships/tradetab.xml:8
-#: horizons/gui/tabs/buyselltab.py:89 horizons/gui/tabs/tradetab.py:41
+#: horizons/gui/tabs/buyselltab.py:55 horizons/gui/tabs/tradetab.py:41
 msgid "Trade"
 msgstr ""
 
@@ -726,7 +760,7 @@ msgid "Read next entries"
 msgstr ""
 
 #: content/gui/xml/ingame/widgets/captains_log.xml:36
-#: horizons/gui/widgets/logbook.py:53
+#: horizons/gui/widgets/logbook.py:55
 msgid "Statistics"
 msgstr ""
 
@@ -871,7 +905,7 @@ msgstr ""
 #. headline of gui_buildmenu:build_menu_per_type
 #. This is a database entry: the name of an inhabitant tier (level)
 #: content/gui/xml/ingame/widgets/players_overview.xml:16
-#: horizons/i18n/objecttranslations.py:475
+#: horizons/i18n/objecttranslations.py:494
 msgid "Settlers"
 msgstr ""
 
@@ -891,7 +925,7 @@ msgstr ""
 
 #: content/gui/xml/ingame/widgets/players_overview.xml:18
 msgid ""
-"The total value from all individual entities or in short : Total Player Score"
+"The total value from all individual entities or in short: Total Player Score"
 msgstr ""
 
 #: content/gui/xml/ingame/widgets/players_overview.xml:18
@@ -941,7 +975,7 @@ msgstr ""
 msgid "Flee"
 msgstr ""
 
-#: content/gui/xml/mainmenu/credits.xml:688
+#: content/gui/xml/mainmenu/credits.xml:696
 #: content/gui/xml/mainmenu/editor/editor_start_menu.xml:22
 #: content/gui/xml/mainmenu/hotkeys.xml:55
 #: content/gui/xml/mainmenu/multiplayer/multiplayermenu.xml:21
@@ -1125,14 +1159,14 @@ msgid "Reset to default keys"
 msgstr ""
 
 #: content/gui/xml/mainmenu/ingamemenu.xml:15
-#: horizons/gui/modules/select_savegame.py:51
+#: horizons/gui/modules/select_savegame.py:52
 msgid "Save game"
 msgstr ""
 
 #. Open a widget to select which game to load
 #: content/gui/xml/mainmenu/ingamemenu.xml:16
 #: content/gui/xml/mainmenu/mainmenu.xml:41
-#: horizons/gui/modules/select_savegame.py:53
+#: horizons/gui/modules/select_savegame.py:54
 msgid "Load game"
 msgstr ""
 
@@ -1155,7 +1189,7 @@ msgid "Singleplayer"
 msgstr ""
 
 #. Opens widget to join or create multiplayer games
-#: content/gui/xml/mainmenu/mainmenu.xml:16
+#: content/gui/xml/mainmenu/mainmenu.xml:16 horizons/gui/modules/settings.py:51
 msgid "Multiplayer"
 msgstr ""
 
@@ -1289,185 +1323,202 @@ msgstr ""
 msgid "Change player details"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:14 horizons/gui/modules/settings.py:55
+#: content/gui/xml/mainmenu/settings.xml:14 horizons/gui/modules/settings.py:75
 msgid "Graphics"
 msgstr ""
 
 #: content/gui/xml/mainmenu/settings.xml:18
-msgid "Screen resolution:"
+msgid "Monitor:"
 msgstr ""
 
 #: content/gui/xml/mainmenu/settings.xml:25
-msgid "Full screen:"
+msgid "Screen resolution:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:33
+#: content/gui/xml/mainmenu/settings.xml:36
+msgid "Fullscreen:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:45
 msgid "Frame rate limit:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:33
+#: content/gui/xml/mainmenu/settings.xml:45
 msgid "Set the maximum frame rate used. Default: 60 fps."
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:46
+#: content/gui/xml/mainmenu/settings.xml:58
 msgid "Sound"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:52
+#: content/gui/xml/mainmenu/settings.xml:64
 msgid "Music volume:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:61
+#: content/gui/xml/mainmenu/settings.xml:76
 msgid "Effects volume:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:68
+#: content/gui/xml/mainmenu/settings.xml:86
 msgid "Enable sound:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:74
+#: content/gui/xml/mainmenu/settings.xml:91
+msgid "Mute UI sounds:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:91
+msgid "Mute interface hover and click sounds while keeping other sound effects"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:97
 msgid "Mouse"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:79
+#: content/gui/xml/mainmenu/settings.xml:102
 msgid "Scroll at map edge:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:79
+#: content/gui/xml/mainmenu/settings.xml:102
 msgid ""
 "Whether to move the viewport when the mouse pointer is close to map edges"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:85
+#: content/gui/xml/mainmenu/settings.xml:108
 msgid "Cursor centered zoom:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:85
+#: content/gui/xml/mainmenu/settings.xml:108
 msgid ""
 "When enabled, mouse wheel zoom will use the cursor position as new viewport "
 "center. When disabled, always zoom to current viewport center."
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:91
-msgid "Middle mouse button pan:"
+#: content/gui/xml/mainmenu/settings.xml:114
+msgid "Cursor size:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:91
-msgid "When enabled, dragging the middle mouse button will pan the camera"
-msgstr ""
-
-#: content/gui/xml/mainmenu/settings.xml:99
-msgid "0 is default system settings"
-msgstr ""
-
-#: content/gui/xml/mainmenu/settings.xml:99
-msgid "Mouse sensitivity:"
-msgstr ""
-
-#: content/gui/xml/mainmenu/settings.xml:115
-msgid "Saving"
+#: content/gui/xml/mainmenu/settings.xml:114
+msgid ""
+"Size of the mouse cursor. Independent of screen resolution and camera zoom."
 msgstr ""
 
 #: content/gui/xml/mainmenu/settings.xml:120
-msgid "Autosave interval in minutes:"
+msgid "Middle mouse button pan:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:120
+msgid "When enabled, dragging the middle mouse button will pan the camera"
 msgstr ""
 
 #: content/gui/xml/mainmenu/settings.xml:128
-msgid "Number of autosaves:"
+msgid "0 is default system settings"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:136
-msgid "Number of quicksaves:"
+#: content/gui/xml/mainmenu/settings.xml:128
+msgid "Mouse sensitivity:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:144
-msgid "Language"
+#: content/gui/xml/mainmenu/settings.xml:151
+msgid "Saving"
 msgstr ""
 
 #: content/gui/xml/mainmenu/settings.xml:156
+msgid "Autosave interval in minutes:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:164
+msgid "Number of autosaves:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:172
+msgid "Number of quicksaves:"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:180
+msgid "Language"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:192
+msgid "translation"
+msgstr ""
+
+#: content/gui/xml/mainmenu/settings.xml:203
 msgid "General"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:161
-msgid "Rotate minimap with map:"
-msgstr ""
-
-#: content/gui/xml/mainmenu/settings.xml:161
-msgid "Whether to also rotate the minimap whenever the regular map is rotated"
-msgstr ""
-
-#: content/gui/xml/mainmenu/settings.xml:167
+#: content/gui/xml/mainmenu/settings.xml:208
 msgid "Uninterrupted building:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:167
+#: content/gui/xml/mainmenu/settings.xml:208
 msgid "When enabled, do not exit the build mode after successful construction"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:173
+#: content/gui/xml/mainmenu/settings.xml:214
 msgid "Auto-unload ship:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:173
+#: content/gui/xml/mainmenu/settings.xml:214
 msgid "Whether to unload the ship after founding a settlement"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:179
+#: content/gui/xml/mainmenu/settings.xml:220
 msgid ""
 "Don't use in normal game session. Decides whether to write debug information "
 "in the logging directory of your user directory. Slows the game down."
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:179
+#: content/gui/xml/mainmenu/settings.xml:220
 msgid "Enable logging:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:185
+#: content/gui/xml/mainmenu/settings.xml:226
 msgid "Production indicators:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:185
+#: content/gui/xml/mainmenu/settings.xml:226
 msgid ""
 "Whether to show resource icons over buildings whenever they finish production"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:193
+#: content/gui/xml/mainmenu/settings.xml:234
 msgid "Higher values slow down scrolling."
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:193
+#: content/gui/xml/mainmenu/settings.xml:234
 msgid "Scroll delay:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:202
+#: content/gui/xml/mainmenu/settings.xml:246
 msgid "Choose a quote type:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:202
+#: content/gui/xml/mainmenu/settings.xml:246
 msgid "What kind of quote to display while loading a game"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:210
+#: content/gui/xml/mainmenu/settings.xml:254
 msgid "Network"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:214
+#: content/gui/xml/mainmenu/settings.xml:258
 msgid "If set to 0, use the router default"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:214
+#: content/gui/xml/mainmenu/settings.xml:258
 msgid "Network port:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:235
+#: content/gui/xml/mainmenu/settings.xml:281
 msgid "Discard current changes"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:236
+#: content/gui/xml/mainmenu/settings.xml:282
 msgid "Reset to default settings"
 msgstr ""
 
-#: content/gui/xml/mainmenu/settings.xml:237
+#: content/gui/xml/mainmenu/settings.xml:283
 msgid "Save changes"
 msgstr ""
 
@@ -1483,16 +1534,28 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:38
+#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:37
+msgid "Filename"
+msgstr ""
+
+#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:39
 msgid "Enter filename:"
 msgstr ""
 
-#. More text describing the savegame
+#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:44
+msgid "Meta"
+msgstr ""
+
 #: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:46
+msgid "Players:"
+msgstr ""
+
+#. More text describing the savegame
+#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:55
 msgid "Details:"
 msgstr ""
 
-#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:53
+#: content/gui/xml/mainmenu/singleplayer/select_savegame.xml:62
 msgid "Delete selected savegame"
 msgstr ""
 
@@ -1565,6 +1628,16 @@ msgstr ""
 msgid "Color:"
 msgstr ""
 
+#: content/packages/unknown-horizons.desktop.in:3
+msgid "Unknown Horizons"
+msgstr ""
+
+#: content/packages/unknown-horizons.desktop.in:4
+msgid ""
+"A 2D real time strategy simulation with an emphasis on economy and city "
+"building"
+msgstr ""
+
 #: horizons/command/game.py:38
 msgid "Invalid filename"
 msgstr ""
@@ -1574,115 +1647,115 @@ msgid "Received an invalid filename for a save command."
 msgstr ""
 
 #. There was a problem during the 'save game' procedure.
-#: horizons/command/game.py:50 horizons/gui/modules/multiplayermenu.py:166
-#: horizons/gui/modules/pausemenu.py:100 horizons/mpsession.py:58
+#: horizons/command/game.py:50 horizons/gui/modules/multiplayermenu.py:179
+#: horizons/gui/modules/pausemenu.py:105 horizons/mpsession.py:58
 msgid "Error"
 msgstr ""
 
-#: horizons/command/game.py:50 horizons/gui/modules/pausemenu.py:100
+#: horizons/command/game.py:50 horizons/gui/modules/pausemenu.py:105
 msgid "Failed to save."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:194
+#: horizons/component/tradepostcomponent.py:217
 msgid "The trade partner does not sell this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:202
+#: horizons/component/tradepostcomponent.py:225
 msgid "You can not store this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:206
+#: horizons/component/tradepostcomponent.py:229
 msgid "You can not afford to buy this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:212
+#: horizons/component/tradepostcomponent.py:235
 msgid "The trade partner does not sell more of this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:236
+#: horizons/component/tradepostcomponent.py:269
 msgid "The trade partner does not buy this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:244
+#: horizons/component/tradepostcomponent.py:277
 msgid "You do not possess this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:248
+#: horizons/component/tradepostcomponent.py:281
 msgid "The trade partner can not store more of this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:252
+#: horizons/component/tradepostcomponent.py:285
 msgid "The trade partner can not afford to buy this."
 msgstr ""
 
-#: horizons/component/tradepostcomponent.py:257
+#: horizons/component/tradepostcomponent.py:290
 msgid "The trade partner does not buy more of this."
 msgstr ""
 
-#: horizons/editor/session.py:70 horizons/spsession.py:66
+#: horizons/editor/session.py:71 horizons/spsession.py:66
 msgid "Failed to quicksave."
 msgstr ""
 
-#: horizons/editor/session.py:71 horizons/spsession.py:67
+#: horizons/editor/session.py:72 horizons/spsession.py:67
 msgid "An error happened during quicksave."
 msgstr ""
 
-#: horizons/editor/session.py:71
+#: horizons/editor/session.py:72
 msgid "Your map has not been saved."
 msgstr ""
 
-#: horizons/editor/session.py:72 horizons/spsession.py:68
+#: horizons/editor/session.py:73 horizons/spsession.py:68
 #, python-brace-format
 msgid ""
 "If this error happens again, please contact the development team: {website}"
 msgstr ""
 
-#: horizons/gui/gui.py:86
+#: horizons/gui/gui.py:91
 msgid "Are you sure you want to quit Unknown Horizons?"
 msgstr ""
 
-#: horizons/gui/gui.py:87
+#: horizons/gui/gui.py:92
 msgid "Quit Game"
 msgstr ""
 
-#: horizons/gui/ingamegui.py:237
+#: horizons/gui/ingamegui.py:249
 msgid "No diplomacy possible"
 msgstr ""
 
-#: horizons/gui/ingamegui.py:238
+#: horizons/gui/ingamegui.py:250
 msgid "Cannot do diplomacy as there are no other players."
 msgstr ""
 
-#: horizons/gui/ingamegui.py:475
+#: horizons/gui/ingamegui.py:512
 msgid "Are you sure you want to delete these objects?"
 msgstr ""
 
-#: horizons/gui/ingamegui.py:476
+#: horizons/gui/ingamegui.py:513
 msgid "Delete"
 msgstr ""
 
 #. size of empty map in map editor
-#: horizons/gui/modules/editorstartmenu.py:92
+#: horizons/gui/modules/editorstartmenu.py:97
 #, python-brace-format
 msgid "{size}x{size} tiles"
 msgstr ""
 
-#: horizons/gui/modules/hotkeys_settings.py:98
+#: horizons/gui/modules/hotkeys_settings.py:96
 msgid "Press key…"
 msgstr ""
 
-#: horizons/gui/modules/hotkeys_settings.py:147
+#: horizons/gui/modules/hotkeys_settings.py:145
 #, python-brace-format
 msgid "{key} is already set to {action}."
 msgstr ""
 
-#: horizons/gui/modules/hotkeys_settings.py:148
+#: horizons/gui/modules/hotkeys_settings.py:146
 msgid "Would you like to overwrite it?"
 msgstr ""
 
 #. keep the pop-up non-modal because otherwise it is double-modal (#1876)
-#: horizons/gui/modules/hotkeys_settings.py:149
-#: horizons/gui/modules/select_savegame.py:157
+#: horizons/gui/modules/hotkeys_settings.py:147
+#: horizons/gui/modules/select_savegame.py:183
 msgid "Confirmation for overwriting"
 msgstr ""
 
@@ -1750,15 +1823,15 @@ msgstr ""
 #: horizons/gui/modules/loadingscreen.py:81
 msgid ""
 "To easily see whether the pavilion's range cover all your tents, select it "
-"from the build menu and hover it over your existing pavilion. Uncovered tents "
-"are shown in yellow. It's a good idea to build a new pavilion in their "
+"from the build menu and hover it over your existing pavilion. Uncovered "
+"tents are shown in yellow. It's a good idea to build a new pavilion in their "
 "neighborhood."
 msgstr ""
 
 #: horizons/gui/modules/loadingscreen.py:82
 msgid ""
-"Make singleplayer more fun with additional computer players by increasing 'AI "
-"players' when starting a new game."
+"Make singleplayer more fun with additional computer players by increasing "
+"'AI players' when starting a new game."
 msgstr ""
 
 #: horizons/gui/modules/loadingscreen.py:83
@@ -1769,16 +1842,15 @@ msgstr ""
 
 #: horizons/gui/modules/loadingscreen.py:84
 msgid ""
-"Want funny quotes only? Change the quote types shown here in the settings menu"
-" on the game page."
+"Want funny quotes only? Change the quote types shown here in the settings "
+"menu on the game page."
 msgstr ""
 
 #: horizons/gui/modules/loadingscreen.py:85
 msgid "A marketplace links your buildings like a road."
 msgstr ""
 
-#. This are the options you can select in the Settings what type of quotes
-#. should be
+#. This are the options you can select in the Settings what type of quotes should be
 #. displayed during load
 #: horizons/gui/modules/loadingscreen.py:91
 msgid "Mixed"
@@ -1829,477 +1901,526 @@ msgstr ""
 msgid "Burying treasures…"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:126
+#: horizons/gui/modules/multiplayermenu.py:132
 msgid "Unable to find pyenet"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:127
+#: horizons/gui/modules/multiplayermenu.py:133
 msgid ""
 "The multiplayer feature requires the library \"pyenet\", which could not be "
 "found on your system."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:129
-msgid "Linux users: Try to install pyenet through your package manager."
+#: horizons/gui/modules/multiplayermenu.py:135
+msgid ""
+"For instructions on installing pyenet see:https://github.com/unknown-"
+"horizons/unknown-horizons/wiki/Installing-PyEnet"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:138
+#: horizons/gui/modules/multiplayermenu.py:145
 msgid "Failed to initialize networking."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:139
-#: horizons/gui/modules/settings.py:274
+#: horizons/gui/modules/multiplayermenu.py:146
+#: horizons/gui/modules/settings.py:317
 msgid ""
 "Network features could not be initialized with the current configuration."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:140
-#: horizons/gui/modules/settings.py:275
+#: horizons/gui/modules/multiplayermenu.py:147
+#: horizons/gui/modules/settings.py:318
 msgid "Check the settings you specified in the network section."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:149
-#: horizons/gui/modules/multiplayermenu.py:168 horizons/mpsession.py:53
+#: horizons/gui/modules/multiplayermenu.py:156
+msgid "Pyenet type error"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py:157
+msgid "You are probably using an incompatible pyenet installation"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py:158
+msgid ""
+"For instructions on properly installing pyenet see: https://github.com/"
+"unknown-horizons/unknown-horizons/wiki/Installing-PyEnet"
+msgstr ""
+
+#: horizons/gui/modules/multiplayermenu.py:163
+#: horizons/gui/modules/multiplayermenu.py:181 horizons/mpsession.py:53
 msgid "Fatal Network Error"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:150
+#: horizons/gui/modules/multiplayermenu.py:164
 msgid "Could not connect to master server."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:151
+#: horizons/gui/modules/multiplayermenu.py:165
 msgid ""
 "Please check your Internet connection. If it is fine, it means our master "
 "server is temporarily down."
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:169 horizons/mpsession.py:54
+#: horizons/gui/modules/multiplayermenu.py:182 horizons/mpsession.py:54
 msgid "Something went wrong with the network:"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:184
+#: horizons/gui/modules/multiplayermenu.py:197
 msgid "Version differs!"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:213
-#: horizons/gui/modules/multiplayermenu.py:482
+#: horizons/gui/modules/multiplayermenu.py:226
+#: horizons/gui/modules/multiplayermenu.py:495
 #, python-brace-format
 msgid "Map: {map_name}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:214
-#: horizons/gui/modules/multiplayermenu.py:483
+#: horizons/gui/modules/multiplayermenu.py:227
+#: horizons/gui/modules/multiplayermenu.py:496
 #, python-brace-format
 msgid "Name: {game_name}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:215
-#: horizons/gui/modules/multiplayermenu.py:484
+#: horizons/gui/modules/multiplayermenu.py:228
+#: horizons/gui/modules/multiplayermenu.py:497
 #, python-brace-format
 msgid "Creator: {game_creator}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:216
-#: horizons/gui/modules/multiplayermenu.py:485
+#: horizons/gui/modules/multiplayermenu.py:229
+#: horizons/gui/modules/multiplayermenu.py:498
 #, python-brace-format
 msgid "Players: {player_amount}/{player_limit}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:236
+#: horizons/gui/modules/multiplayermenu.py:250
 msgid "Wrong version"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:237
+#: horizons/gui/modules/multiplayermenu.py:251
 #, python-brace-format
 msgid ""
 "The game's version differs from your version. Every player in a multiplayer "
-"game must use the same version. This can be fixed by every player updating to "
-"the latest version. Game version: {game_version} Your version: {own_version}"
+"game must use the same version. This can be fixed by every player updating "
+"to the latest version. Game version: {game_version} Your version: "
+"{own_version}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:275
+#: horizons/gui/modules/multiplayermenu.py:289
 msgid "Password of the game"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:276
+#: horizons/gui/modules/multiplayermenu.py:290
 msgid "Enter password:"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:361
-#: horizons/gui/modules/singleplayermenu.py:415
+#: horizons/gui/modules/multiplayermenu.py:375
+#: horizons/gui/modules/singleplayermenu.py:420
 #, python-brace-format
 msgid "Recommended number of players: {number}"
 msgstr ""
 
 #. TODO: add support for selecting difficulty levels to the GUI
-#: horizons/gui/modules/multiplayermenu.py:407
-#: horizons/network/networkinterface.py:531
+#: horizons/gui/modules/multiplayermenu.py:420
+#: horizons/network/networkinterface.py:530
 msgid "Ready"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:409
+#: horizons/gui/modules/multiplayermenu.py:422
 msgid "Not ready"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:445
+#: horizons/gui/modules/multiplayermenu.py:458
 msgid "Enter your message"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:503
-#: horizons/gui/modules/multiplayermenu.py:511
+#: horizons/gui/modules/multiplayermenu.py:516
+#: horizons/gui/modules/multiplayermenu.py:524
 msgid "Click here to change your name and/or color"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:529
+#: horizons/gui/modules/multiplayermenu.py:542
 #, python-brace-format
 msgid "Kick {player}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:596
+#: horizons/gui/modules/multiplayermenu.py:609
 #, python-brace-format
 msgid "{player} has joined the game"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:599
+#: horizons/gui/modules/multiplayermenu.py:612
 #, python-brace-format
 msgid "{player} has left the game"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:605
+#: horizons/gui/modules/multiplayermenu.py:618
 msgid "You are now ready"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:607
+#: horizons/gui/modules/multiplayermenu.py:620
 msgid "You are not ready anymore"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:610
+#: horizons/gui/modules/multiplayermenu.py:623
 #, python-brace-format
 msgid "{player} is now ready"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:612
+#: horizons/gui/modules/multiplayermenu.py:625
 #, python-brace-format
 msgid "{player} not ready anymore"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:616
+#: horizons/gui/modules/multiplayermenu.py:629
 #, python-brace-format
 msgid "You are now known as {new_name}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:618
+#: horizons/gui/modules/multiplayermenu.py:631
 #, python-brace-format
 msgid "{player} is now known as {new_name}"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:622
+#: horizons/gui/modules/multiplayermenu.py:635
 msgid "You changed your color"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:624
+#: horizons/gui/modules/multiplayermenu.py:637
 #, python-brace-format
 msgid "{player} changed their color"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:628
+#: horizons/gui/modules/multiplayermenu.py:641
 msgid "Kicked"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:628
+#: horizons/gui/modules/multiplayermenu.py:641
 msgid "You have been kicked from the game by creator"
 msgstr ""
 
-#: horizons/gui/modules/multiplayermenu.py:631
+#: horizons/gui/modules/multiplayermenu.py:644
 #, python-brace-format
 msgid "{player} got kicked by creator"
 msgstr ""
 
-#: horizons/gui/modules/pausemenu.py:89
+#: horizons/gui/modules/pausemenu.py:94
 msgid "Are you sure you want to abort the running session?"
 msgstr ""
 
-#: horizons/gui/modules/pausemenu.py:90
+#: horizons/gui/modules/pausemenu.py:95
 msgid "Quit Session"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:77
+#: horizons/gui/modules/select_savegame.py:96
+msgid "The recommended number of players must be a number or a range like 4-6."
+msgstr ""
+
+#: horizons/gui/modules/select_savegame.py:103
 msgid "No saved games"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:77
+#: horizons/gui/modules/select_savegame.py:103
 msgid "There are no saved games to load."
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:146
+#: horizons/gui/modules/select_savegame.py:172
 msgid "No filename given"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:147
+#: horizons/gui/modules/select_savegame.py:173
 msgid "Please enter a valid filename."
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:151
+#: horizons/gui/modules/select_savegame.py:177
 #, python-brace-format
 msgid "A savegame with the name {name} already exists."
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:153
+#: horizons/gui/modules/select_savegame.py:179
 #, python-brace-format
 msgid "A map with the name {name} already exists."
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:155
+#: horizons/gui/modules/select_savegame.py:181
 msgid "Overwrite it?"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:218
+#: horizons/gui/modules/select_savegame.py:194
+msgid "Invalid map metadata"
+msgstr ""
+
+#: horizons/gui/modules/select_savegame.py:250
 msgid "Unknown savedate"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:221
+#: horizons/gui/modules/select_savegame.py:253
 #, python-brace-format
 msgid "Saved at {time}"
 msgstr ""
 
 #. NT takes care of plural forms for different languages
-#: horizons/gui/modules/select_savegame.py:225
+#: horizons/gui/modules/select_savegame.py:257
 #, python-brace-format
 msgid "Saved {amount} time"
 msgid_plural "Saved {amount} times"
 msgstr[0] ""
 msgstr[1] ""
 
-#: horizons/gui/modules/select_savegame.py:232
+#: horizons/gui/modules/select_savegame.py:264
 #, python-brace-format
 msgid "Savegame version {version}"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:236
+#: horizons/gui/modules/select_savegame.py:267
 msgid "(probably incompatible)"
 msgstr ""
 
 #. this should only happen for very old savegames, so having this unfriendly
 #. error is ok (savegame is quite certainly fully unusable).
-#: horizons/gui/modules/select_savegame.py:240
+#: horizons/gui/modules/select_savegame.py:271
 msgid "Incompatible version"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:253
+#: horizons/gui/modules/select_savegame.py:284
 msgid "No file selected"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:253
+#: horizons/gui/modules/select_savegame.py:284
 msgid "You need to select a savegame to delete."
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:256
+#: horizons/gui/modules/select_savegame.py:287
 #, python-brace-format
 msgid "Do you really want to delete the savegame '{name}'?"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:258
+#: horizons/gui/modules/select_savegame.py:289
 msgid "Confirm deletion"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:263
+#: horizons/gui/modules/select_savegame.py:294
 msgid "Error!"
 msgstr ""
 
-#: horizons/gui/modules/select_savegame.py:263
+#: horizons/gui/modules/select_savegame.py:294
 msgid "Failed to delete savefile!"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:56 horizons/gui/modules/settings.py:119
+#: horizons/gui/modules/settings.py:46
+msgid ""
+"Please select a language.\n"
+"We also display translation progress."
+msgstr ""
+
+#: horizons/gui/modules/settings.py:48
+msgid ""
+"English is the base language. Select a language to see its translation "
+"progress."
+msgstr ""
+
+#: horizons/gui/modules/settings.py:50
+msgid "Interface"
+msgstr ""
+
+#: horizons/gui/modules/settings.py:52
+msgid "Voices"
+msgstr ""
+
+#: horizons/gui/modules/settings.py:53
+msgid "Scenarios"
+msgstr ""
+
+#: horizons/gui/modules/settings.py:55
+msgid "Overall"
+msgstr ""
+
+#: horizons/gui/modules/settings.py:76 horizons/gui/modules/settings.py:152
 msgid "Hotkeys"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:57
+#: horizons/gui/modules/settings.py:77
 msgid "Game"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:77
+#: horizons/gui/modules/settings.py:97
 msgid "Disabled"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:131
+#: horizons/gui/modules/settings.py:164
 msgid "Restart required"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:132
+#: horizons/gui/modules/settings.py:165
 msgid ""
 "Some of your changes require a restart of Unknown Horizons. Do you want to "
 "restart Unknown Horizons now?"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:137
+#: horizons/gui/modules/settings.py:170
 msgid "Restore default settings"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:138
+#: horizons/gui/modules/settings.py:171
 msgid ""
 "Restoring the default settings will delete all changes to the settings you "
 "made so far."
 msgstr ""
 
-#: horizons/gui/modules/settings.py:139
+#: horizons/gui/modules/settings.py:172
 msgid "Do you want to continue?"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:260
+#: horizons/gui/modules/settings.py:303
 msgid "Invalid network port"
 msgstr ""
 
-#: horizons/gui/modules/settings.py:261
+#: horizons/gui/modules/settings.py:304
 msgid ""
 "The port you specified is not valid. It must be a number between 1 and 65535."
 msgstr ""
 
-#: horizons/gui/modules/settings.py:262
+#: horizons/gui/modules/settings.py:305
 msgid ""
 "Please check the port you entered and make sure it is in the specified range."
 msgstr ""
 
-#: horizons/gui/modules/settings.py:273
+#: horizons/gui/modules/settings.py:316
 msgid "Failed to apply new network settings."
 msgstr ""
 
-#. i18n This is advice for players seeing a network error with the current
-#. config
-#: horizons/gui/modules/settings.py:279
+#. i18n This is advice for players seeing a network error with the current config
+#: horizons/gui/modules/settings.py:322
 msgid ""
 "Low port numbers sometimes require special access privileges, try 0 or a "
 "number greater than 1024."
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:114
+#: horizons/gui/modules/settings.py:342
+msgid "Translation progress unavailable."
+msgstr ""
+
+#: horizons/gui/modules/settings.py:344
+#, python-format, python-brace-format
+msgid "Translation {percentage}% completed"
+msgstr ""
+
+#: horizons/gui/modules/settings.py:348
+msgid "Translation statistics are not available."
+msgstr ""
+
+#: horizons/gui/modules/singleplayermenu.py:116
 msgid "Invalid player name"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:114
+#: horizons/gui/modules/singleplayermenu.py:116
 msgid "You entered an invalid playername."
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:156
+#: horizons/gui/modules/singleplayermenu.py:160
 msgid "Resource density:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:230
+#: horizons/gui/modules/singleplayermenu.py:234
 msgid "Map size:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:231
+#: horizons/gui/modules/singleplayermenu.py:235
 msgid "Water:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:232
+#: horizons/gui/modules/singleplayermenu.py:236
 msgid "Max island size:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:233
+#: horizons/gui/modules/singleplayermenu.py:237
 msgid "Preferred island size:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:234
+#: horizons/gui/modules/singleplayermenu.py:238
 msgid "Island size deviation:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:353
+#: horizons/gui/modules/singleplayermenu.py:358
 msgid "Click to generate a different random map"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:503
+#: horizons/gui/modules/singleplayermenu.py:509
 msgid "Invalid scenario file"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:504
+#: horizons/gui/modules/singleplayermenu.py:510
 msgid "The selected file is not a valid scenario file."
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:505
+#: horizons/gui/modules/singleplayermenu.py:511
 msgid "Error message:"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:506
+#: horizons/gui/modules/singleplayermenu.py:512
 msgid "Please report this to the author."
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:590
+#: horizons/gui/modules/singleplayermenu.py:596
 #, python-brace-format
 msgid "Difficulty: {difficulty}"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:593
+#: horizons/gui/modules/singleplayermenu.py:599
 #, python-brace-format
 msgid "Author: {author}"
 msgstr ""
 
-#: horizons/gui/modules/singleplayermenu.py:596
+#: horizons/gui/modules/singleplayermenu.py:602
 #, python-brace-format
 msgid "Description: {desc}"
 msgstr ""
 
 #. set translated building name in gui
-#: horizons/gui/mousetools/buildingtool.py:237
+#: horizons/gui/mousetools/buildingtool.py:241
 #, python-brace-format
 msgid "Build {building}"
 msgstr ""
 
-#: horizons/gui/mousetools/navigationtool.py:95
+#: horizons/gui/mousetools/navigationtool.py:103
 msgid "Press H to remove this hint"
 msgstr ""
-
-#: horizons/gui/mousetools/tearingtool.py:114
-msgid "Destroy all buildings"
-msgstr ""
-
-#: horizons/gui/mousetools/tearingtool.py:115
-msgid ""
-"This will destroy all the buildings that fall outside of the settlement range."
-msgstr ""
-
-#: horizons/gui/mousetools/tearingtool.py:118
-#, python-format
-msgid "%s additional building will be destroyed."
-msgid_plural "%s additional buildings will be destroyed"
-msgstr[0] ""
-msgstr[1] ""
 
 #: horizons/gui/tabs/barrackstabs.py:38
 msgid "Barracks overview"
 msgstr ""
 
-#: horizons/gui/tabs/barrackstabs.py:116
+#: horizons/gui/tabs/barrackstabs.py:118
 msgid "Swordman"
 msgstr ""
 
-#: horizons/gui/tabs/barriertab.py:33 horizons/gui/tabs/buildingtabs.py:41
+#: horizons/gui/tabs/barriertab.py:30 horizons/gui/tabs/buildingtabs.py:42
 #: horizons/gui/tabs/overviewtab.py:30
 msgid "Overview"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:159
+#: horizons/gui/tabs/boatbuildertabs.py:147
 #, python-brace-format
 msgid "{ship} (place in queue: {place})"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:209
+#: horizons/gui/tabs/boatbuildertabs.py:198
 msgid "Boat builder overview"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:288
+#: horizons/gui/tabs/boatbuildertabs.py:278
 msgid "Fisher boats"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:300
+#: horizons/gui/tabs/boatbuildertabs.py:290
 msgid "Trade boats"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:312
+#: horizons/gui/tabs/boatbuildertabs.py:302
 msgid "War boats"
 msgstr ""
 
-#: horizons/gui/tabs/boatbuildertabs.py:324
+#: horizons/gui/tabs/boatbuildertabs.py:314
 msgid "War ships"
 msgstr ""
 
@@ -2307,11 +2428,11 @@ msgstr ""
 msgid "Tower overview"
 msgstr ""
 
-#: horizons/gui/tabs/buildrelatedtab.py:43
+#: horizons/gui/tabs/buildrelatedtab.py:44
 msgid "Build related buildings"
 msgstr ""
 
-#: horizons/gui/tabs/buyselltab.py:135
+#: horizons/gui/tabs/buyselltab.py:136
 msgid "Click on one of the resource slots to add a trade offer."
 msgstr ""
 
@@ -2325,8 +2446,8 @@ msgstr ""
 #: horizons/gui/tabs/buyselltab.py:322
 #, python-brace-format
 msgid ""
-"Will buy {resource_name} for {price} gold/t whenever less than {limit}t are in"
-" stock."
+"Will buy {resource_name} for {price} gold/t whenever less than {limit}t are "
+"in stock."
 msgstr ""
 
 #: horizons/gui/tabs/buyselltab.py:325
@@ -2336,44 +2457,44 @@ msgid ""
 "available."
 msgstr ""
 
-#: horizons/gui/tabs/enemybuildingtabs.py:39
+#: horizons/gui/tabs/enemybuildingtabs.py:40
 msgid "Warehouse overview"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:69
+#: horizons/gui/tabs/mainsquaretabs.py:70
 msgid "Account"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:118
+#: horizons/gui/tabs/mainsquaretabs.py:119
 msgid "Main square overview"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:150
+#: horizons/gui/tabs/mainsquaretabs.py:151
 msgid "Upgrade not possible:"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:153
+#: horizons/gui/tabs/mainsquaretabs.py:154
 msgid "This is the highest playable tier for now!"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:199
+#: horizons/gui/tabs/mainsquaretabs.py:200
 msgid "Don't allow upgrades"
 msgstr ""
 
-#: horizons/gui/tabs/mainsquaretabs.py:202
+#: horizons/gui/tabs/mainsquaretabs.py:203
 msgid "Allow upgrades"
 msgstr ""
 
-#: horizons/gui/tabs/overviewtab.py:100
+#: horizons/gui/tabs/overviewtab.py:101
 msgid "Unit overview"
 msgstr ""
 
 #: horizons/gui/tabs/productiontabs.py:46
-#: horizons/gui/tabs/productiontabs.py:321
+#: horizons/gui/tabs/productiontabs.py:322
 msgid "Production overview"
 msgstr ""
 
-#: horizons/gui/tabs/productiontabs.py:300
+#: horizons/gui/tabs/productiontabs.py:301
 #, python-brace-format
 msgid "Fill range with {how_many} trees"
 msgstr ""
@@ -2382,8 +2503,8 @@ msgstr ""
 msgid "Selected Units"
 msgstr ""
 
-#: horizons/gui/tabs/shiptabs.py:40 horizons/gui/tabs/shiptabs.py:178
-#: horizons/gui/tabs/shiptabs.py:205 horizons/gui/tabs/shiptabs.py:210
+#: horizons/gui/tabs/shiptabs.py:40 horizons/gui/tabs/shiptabs.py:194
+#: horizons/gui/tabs/shiptabs.py:222 horizons/gui/tabs/shiptabs.py:228
 msgid "Ship overview"
 msgstr ""
 
@@ -2415,48 +2536,56 @@ msgstr ""
 msgid "It is not possible to equip a trade ship with weapons."
 msgstr ""
 
-#: horizons/gui/tabs/shiptabs.py:149
+#: horizons/gui/tabs/shiptabs.py:123
+msgid "Configure trade route"
+msgstr ""
+
+#: horizons/gui/tabs/shiptabs.py:127
+msgid "No available destinations for a trade route"
+msgstr ""
+
+#: horizons/gui/tabs/shiptabs.py:164
 msgid "Equip weapon"
 msgstr ""
 
-#: horizons/gui/tabs/shiptabs.py:153
+#: horizons/gui/tabs/shiptabs.py:168
 msgid "Unequip weapon"
 msgstr ""
 
-#: horizons/gui/widgets/imagefillstatusbutton.py:74
+#: horizons/gui/widgets/imagefillstatusbutton.py:73
 #, python-brace-format
 msgid "{resource_name}: {price} gold"
 msgstr ""
 
-#: horizons/gui/widgets/imagefillstatusbutton.py:79
+#: horizons/gui/widgets/imagefillstatusbutton.py:78
 #, python-brace-format
 msgid "buy for {buyprice} gold"
 msgstr ""
 
-#: horizons/gui/widgets/imagefillstatusbutton.py:81
+#: horizons/gui/widgets/imagefillstatusbutton.py:80
 #, python-brace-format
 msgid "sell for {sellprice} gold"
 msgstr ""
 
-#: horizons/gui/widgets/inventory.py:174
+#: horizons/gui/widgets/inventory.py:176
 #, python-brace-format
 msgid "{stored}/{limit}"
 msgstr ""
 
-#: horizons/gui/widgets/inventory.py:176
+#: horizons/gui/widgets/inventory.py:178
 #, python-brace-format
 msgid "Limit: {amount}t per slot"
 msgstr ""
 
-#: horizons/gui/widgets/logbook.py:52
+#: horizons/gui/widgets/logbook.py:54
 msgid "Logbook"
 msgstr ""
 
-#: horizons/gui/widgets/logbook.py:190
+#: horizons/gui/widgets/logbook.py:192
 msgid "Emptiness"
 msgstr ""
 
-#: horizons/gui/widgets/logbook.py:193
+#: horizons/gui/widgets/logbook.py:195
 msgid "There is nothing written in your logbook yet!"
 msgstr ""
 
@@ -2484,25 +2613,25 @@ msgstr ""
 msgid "Production overview of {settlement}"
 msgstr ""
 
-#: horizons/gui/widgets/resourceoverviewbar.py:113
+#: horizons/gui/widgets/resourceoverviewbar.py:114
 msgid "Click to show statistics"
 msgstr ""
 
-#: horizons/gui/widgets/resourceoverviewbar.py:245
+#: horizons/gui/widgets/resourceoverviewbar.py:248
 msgid "Click to add a new slot"
 msgstr ""
 
-#: horizons/gui/widgets/resourceoverviewbar.py:467
+#: horizons/gui/widgets/resourceoverviewbar.py:468
 msgid "Reset this configuration to the factory default."
 msgstr ""
 
-#: horizons/gui/widgets/resourceoverviewbar.py:471
+#: horizons/gui/widgets/resourceoverviewbar.py:472
 msgid ""
 "Reset this settlement's displayed resources to the default configuration you "
 "have saved."
 msgstr ""
 
-#: horizons/gui/widgets/resourceoverviewbar.py:475
+#: horizons/gui/widgets/resourceoverviewbar.py:476
 msgid ""
 "Reset the default configuration (which you see here) to the factory default "
 "for all settlements."
@@ -2540,803 +2669,815 @@ msgstr ""
 msgid "Unloading from ship"
 msgstr ""
 
-#: horizons/gui/widgets/routeconfig.py:399
+#: horizons/gui/widgets/routeconfig.py:401
 msgid "You are not allowed to trade with this player"
 msgstr ""
 
 #. You usually do not need to change anything here when translating
-#: horizons/gui/widgets/unitoverview.py:120
+#: horizons/gui/widgets/unitoverview.py:122
 #, python-brace-format
 msgid "{weapon}: {amount}"
 msgstr ""
 
-#: horizons/gui/widgets/unitoverview.py:125
+#: horizons/gui/widgets/unitoverview.py:127
 msgid "none"
 msgstr ""
 
-#: horizons/gui/windows.py:413
+#: horizons/gui/windows.py:412
 #, python-brace-format
 msgid "Details: {error_details}"
 msgstr ""
 
-#: horizons/gui/windows.py:415
+#: horizons/gui/windows.py:414
 #, python-brace-format
 msgid "Error: {error_message}"
 msgstr ""
 
+#. name of buildings:ambient
+#: horizons/i18n/objecttranslations.py:48
+msgid "Ambient"
+msgstr ""
+
+#. tooltip_text of buildings:ambient
+#: horizons/i18n/objecttranslations.py:50
+msgid "Lookin fine dandelion."
+msgstr ""
+
 #. name of buildings:bakery
-#: horizons/i18n/objecttranslations.py:47
+#: horizons/i18n/objecttranslations.py:54
 msgid "Bakery"
 msgstr ""
 
 #. tooltip_text of buildings:bakery
-#: horizons/i18n/objecttranslations.py:49
+#: horizons/i18n/objecttranslations.py:56
 msgid "Consumes flour. Produces food."
 msgstr ""
 
 #. name of buildings:barracks
-#: horizons/i18n/objecttranslations.py:53
+#: horizons/i18n/objecttranslations.py:60
 msgid "Barracks"
 msgstr ""
 
 #. tooltip_text of buildings:barracks
-#: horizons/i18n/objecttranslations.py:55
+#: horizons/i18n/objecttranslations.py:62
 msgid "Recruits units suitable for ground combat."
 msgstr ""
 
 #. name_0 of buildings:barrier
-#: horizons/i18n/objecttranslations.py:59
+#: horizons/i18n/objecttranslations.py:66
 msgid "Wooden barrier"
 msgstr ""
 
 #. name_1 of buildings:barrier
-#: horizons/i18n/objecttranslations.py:61
+#: horizons/i18n/objecttranslations.py:68
 msgid "Clay wall"
 msgstr ""
 
 #. tooltip_text of buildings:barrier
-#: horizons/i18n/objecttranslations.py:63
+#: horizons/i18n/objecttranslations.py:70
 msgid "Provides security."
 msgstr ""
 
 #. name of buildings:blender
-#: horizons/i18n/objecttranslations.py:67
+#: horizons/i18n/objecttranslations.py:74
 msgid "Blender"
 msgstr ""
 
 #. tooltip_text of buildings:blender
-#: horizons/i18n/objecttranslations.py:69
+#: horizons/i18n/objecttranslations.py:76
 msgid "Produces condiments out of spices."
 msgstr ""
 
 #. name of buildings:boatbuilder
-#: horizons/i18n/objecttranslations.py:73
+#: horizons/i18n/objecttranslations.py:80
 msgid "Boat Builder"
 msgstr ""
 
 #. tooltip_text of buildings:boatbuilder
-#: horizons/i18n/objecttranslations.py:75
+#: horizons/i18n/objecttranslations.py:82
 msgid "Builds boats and small ships. Built on coast."
 msgstr ""
 
 #. name of buildings:brewery
-#: horizons/i18n/objecttranslations.py:79
+#: horizons/i18n/objecttranslations.py:86
 msgid "Brewery"
 msgstr ""
 
 #. tooltip_text of buildings:brewery
-#: horizons/i18n/objecttranslations.py:81
+#: horizons/i18n/objecttranslations.py:88
 msgid "Consumes hops. Produces Beer."
 msgstr ""
 
 #. name of buildings:brickyard
-#: horizons/i18n/objecttranslations.py:85
+#: horizons/i18n/objecttranslations.py:92
 msgid "Brickyard"
 msgstr ""
 
 #. tooltip_text of buildings:brickyard
-#: horizons/i18n/objecttranslations.py:87
+#: horizons/i18n/objecttranslations.py:94
 msgid "Turns clay into bricks."
 msgstr ""
 
 #. name of buildings:butchery
-#: horizons/i18n/objecttranslations.py:91
+#: horizons/i18n/objecttranslations.py:98
 msgid "Butchery"
 msgstr ""
 
 #. tooltip_text of buildings:butchery
-#: horizons/i18n/objecttranslations.py:93
+#: horizons/i18n/objecttranslations.py:100
 msgid "Needs pigs or cattle. Produces food."
 msgstr ""
 
 #. name of buildings:cannonfoundry
-#: horizons/i18n/objecttranslations.py:97
+#: horizons/i18n/objecttranslations.py:104
 msgid "Cannon Foundry"
 msgstr ""
 
 #. tooltip_text of buildings:cannonfoundry
-#: horizons/i18n/objecttranslations.py:99
+#: horizons/i18n/objecttranslations.py:106
 msgid "Produces Cannons."
 msgstr ""
 
 #. name of buildings:charcoalburning
-#: horizons/i18n/objecttranslations.py:103
+#: horizons/i18n/objecttranslations.py:110
 msgid "Charcoal Burning"
 msgstr ""
 
 #. tooltip_text of buildings:charcoalburning
-#: horizons/i18n/objecttranslations.py:105
+#: horizons/i18n/objecttranslations.py:112
 msgid "Burns a lot of boards."
 msgstr ""
 
 #. name of buildings:claydeposit
-#: horizons/i18n/objecttranslations.py:109
+#: horizons/i18n/objecttranslations.py:116
 msgid "Clay Deposit"
 msgstr ""
 
 #. name of buildings:claypit
-#: horizons/i18n/objecttranslations.py:113
+#: horizons/i18n/objecttranslations.py:120
 msgid "Clay Pit"
 msgstr ""
 
 #. tooltip_text of buildings:claypit
-#: horizons/i18n/objecttranslations.py:115
+#: horizons/i18n/objecttranslations.py:122
 msgid "Gets clay from deposit."
 msgstr ""
 
 #. name of buildings:distillery
-#: horizons/i18n/objecttranslations.py:119
+#: horizons/i18n/objecttranslations.py:126
 msgid "Distillery"
 msgstr ""
 
 #. tooltip_text of buildings:distillery
-#: horizons/i18n/objecttranslations.py:121
+#: horizons/i18n/objecttranslations.py:128
 msgid "Turns sugar into liquor."
 msgstr ""
 
 #. name of buildings:doctor
-#: horizons/i18n/objecttranslations.py:125
+#: horizons/i18n/objecttranslations.py:132
 msgid "Doctor"
 msgstr ""
 
 #. tooltip_text of buildings:doctor
-#: horizons/i18n/objecttranslations.py:127
-msgid "Treats diseases. Consumes herbs."
+#: horizons/i18n/objecttranslations.py:134
+msgid "Treats diseases. Consumes medical herbs."
 msgstr ""
 
 #. name of buildings:farm
-#: horizons/i18n/objecttranslations.py:131
+#: horizons/i18n/objecttranslations.py:138
 msgid "Farm"
 msgstr ""
 
 #. tooltip_text of buildings:farm
-#: horizons/i18n/objecttranslations.py:133
+#: horizons/i18n/objecttranslations.py:140
 msgid "Grows field crops and raises livestock."
 msgstr ""
 
 #. name of buildings:fields:alvearies
-#: horizons/i18n/objecttranslations.py:137
+#: horizons/i18n/objecttranslations.py:144
 msgid "Alvearies"
 msgstr ""
 
 #. tooltip_text of buildings:fields:alvearies
-#: horizons/i18n/objecttranslations.py:139
+#: horizons/i18n/objecttranslations.py:146
 msgid "Keeps bees. Produces honeycombs used for confectionery. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:cattlerun
-#: horizons/i18n/objecttranslations.py:143
+#: horizons/i18n/objecttranslations.py:150
 msgid "Cattle Run"
 msgstr ""
 
 #. tooltip_text of buildings:fields:cattlerun
-#: horizons/i18n/objecttranslations.py:145
+#: horizons/i18n/objecttranslations.py:152
 msgid "Raises cattle. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:cocoafield
-#: horizons/i18n/objecttranslations.py:149
+#: horizons/i18n/objecttranslations.py:156
 msgid "Cocoa Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:cocoafield
-#: horizons/i18n/objecttranslations.py:151
+#: horizons/i18n/objecttranslations.py:158
 msgid "Produces cocoa beans used for confectionery. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:cornfield
-#: horizons/i18n/objecttranslations.py:155
+#: horizons/i18n/objecttranslations.py:162
 msgid "Corn Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:cornfield
-#: horizons/i18n/objecttranslations.py:157
+#: horizons/i18n/objecttranslations.py:164
 msgid "Yields corn. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:herbary
-#: horizons/i18n/objecttranslations.py:161
+#: horizons/i18n/objecttranslations.py:168
 msgid "Herbary"
 msgstr ""
 
 #. tooltip_text of buildings:fields:herbary
-#: horizons/i18n/objecttranslations.py:163
+#: horizons/i18n/objecttranslations.py:170
 msgid "Produces herbs. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:hopfield
-#: horizons/i18n/objecttranslations.py:167
+#: horizons/i18n/objecttranslations.py:174
 msgid "Hop Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:hopfield
-#: horizons/i18n/objecttranslations.py:169
+#: horizons/i18n/objecttranslations.py:176
 msgid "Yields hop. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:pasture
-#: horizons/i18n/objecttranslations.py:173
+#: horizons/i18n/objecttranslations.py:180
 msgid "Pasture"
 msgstr ""
 
 #. tooltip_text of buildings:fields:pasture
-#: horizons/i18n/objecttranslations.py:175
+#: horizons/i18n/objecttranslations.py:182
 msgid "Raises sheep. Produces wool. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:pigsty
-#: horizons/i18n/objecttranslations.py:179
+#: horizons/i18n/objecttranslations.py:186
 msgid "Pigsty"
 msgstr ""
 
 #. tooltip_text of buildings:fields:pigsty
-#: horizons/i18n/objecttranslations.py:181
+#: horizons/i18n/objecttranslations.py:188
 msgid "Raises pigs. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:potatofield
-#: horizons/i18n/objecttranslations.py:185
+#: horizons/i18n/objecttranslations.py:192
 msgid "Potato Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:potatofield
-#: horizons/i18n/objecttranslations.py:187
+#: horizons/i18n/objecttranslations.py:194
 msgid "Yields food. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:spicefield
-#: horizons/i18n/objecttranslations.py:191
+#: horizons/i18n/objecttranslations.py:198
 msgid "Spice Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:spicefield
-#: horizons/i18n/objecttranslations.py:193
+#: horizons/i18n/objecttranslations.py:200
 msgid "Grows spices. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:sugarfield
-#: horizons/i18n/objecttranslations.py:197
+#: horizons/i18n/objecttranslations.py:204
 msgid "Sugar Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:sugarfield
-#: horizons/i18n/objecttranslations.py:199
+#: horizons/i18n/objecttranslations.py:206
 msgid "Used in liquor production. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:tobaccofield
-#: horizons/i18n/objecttranslations.py:203
+#: horizons/i18n/objecttranslations.py:210
 msgid "Tobacco Field"
 msgstr ""
 
 #. tooltip_text of buildings:fields:tobaccofield
-#: horizons/i18n/objecttranslations.py:205
-msgid "Produces tobacco. Needs a farm."
+#: horizons/i18n/objecttranslations.py:212
+msgid "Produces tobacco plants. Needs a farm."
 msgstr ""
 
 #. name of buildings:fields:vineyard
-#: horizons/i18n/objecttranslations.py:209
+#: horizons/i18n/objecttranslations.py:216
 msgid "Vineyard"
 msgstr ""
 
 #. tooltip_text of buildings:fields:vineyard
-#: horizons/i18n/objecttranslations.py:211
+#: horizons/i18n/objecttranslations.py:218
 msgid "Produces grapes for use in wine and confectionery. Needs a farm."
 msgstr ""
 
 #. name of buildings:fireservice
-#: horizons/i18n/objecttranslations.py:215
+#: horizons/i18n/objecttranslations.py:222
 msgid "Fire Station"
 msgstr ""
 
 #. tooltip_text of buildings:fireservice
-#: horizons/i18n/objecttranslations.py:217
+#: horizons/i18n/objecttranslations.py:224
 msgid "Extinguishes fires."
 msgstr ""
 
 #. name of buildings:fishdeposit
-#: horizons/i18n/objecttranslations.py:221
+#: horizons/i18n/objecttranslations.py:228
 msgid "Fish Deposit"
 msgstr ""
 
 #. name of buildings:fishermanstent
-#: horizons/i18n/objecttranslations.py:225
+#: horizons/i18n/objecttranslations.py:232
 msgid "Fisherman's Tent"
 msgstr ""
 
 #. tooltip_text of buildings:fishermanstent
-#: horizons/i18n/objecttranslations.py:227
+#: horizons/i18n/objecttranslations.py:234
 msgid "Fishes the sea, produces food."
 msgstr ""
 
 #. name of buildings:hunterstent
-#: horizons/i18n/objecttranslations.py:231
+#: horizons/i18n/objecttranslations.py:238
 msgid "Hunter's Tent"
 msgstr ""
 
 #. tooltip_text of buildings:hunterstent
-#: horizons/i18n/objecttranslations.py:233
+#: horizons/i18n/objecttranslations.py:240
 msgid "Hunts wild forest animals, produces food."
 msgstr ""
 
 #. name of buildings:lookout
-#: horizons/i18n/objecttranslations.py:237
+#: horizons/i18n/objecttranslations.py:244
 msgid "Lookout"
 msgstr ""
 
 #. tooltip_text of buildings:lookout
-#: horizons/i18n/objecttranslations.py:239
+#: horizons/i18n/objecttranslations.py:246
 msgid "Expands settlement range."
 msgstr ""
 
 #. name_0 of buildings:lumberjackcamp
-#: horizons/i18n/objecttranslations.py:243
+#: horizons/i18n/objecttranslations.py:250
 msgid "Lumberjack Tent"
 msgstr ""
 
 #. name_1 of buildings:lumberjackcamp
-#: horizons/i18n/objecttranslations.py:245
+#: horizons/i18n/objecttranslations.py:252
 msgid "Lumberjack Hut"
 msgstr ""
 
 #. tooltip_text of buildings:lumberjackcamp
-#: horizons/i18n/objecttranslations.py:247
+#: horizons/i18n/objecttranslations.py:254
 msgid "Chops down trees and turns them into boards."
 msgstr ""
 
 #. name of buildings:mainsquare
-#: horizons/i18n/objecttranslations.py:251
+#: horizons/i18n/objecttranslations.py:258
 msgid "Main Square"
 msgstr ""
 
 #. tooltip_text of buildings:mainsquare
-#: horizons/i18n/objecttranslations.py:253
+#: horizons/i18n/objecttranslations.py:260
 msgid "Supplies citizens with goods. Provides community."
 msgstr ""
 
 #. name of buildings:mine
-#: horizons/i18n/objecttranslations.py:257
+#: horizons/i18n/objecttranslations.py:264
 msgid "Mine"
 msgstr ""
 
 #. tooltip_text of buildings:mine
-#: horizons/i18n/objecttranslations.py:259
+#: horizons/i18n/objecttranslations.py:266
 msgid "Gets iron ore from deposit."
 msgstr ""
 
-#. name of buildings:mountain
-#: horizons/i18n/objecttranslations.py:263
-msgid "Mountain"
-msgstr ""
-
 #. name of buildings:pastryshop
-#: horizons/i18n/objecttranslations.py:267
+#: horizons/i18n/objecttranslations.py:274
 msgid "Pastry Shop"
 msgstr ""
 
 #. tooltip_text of buildings:pastryshop
-#: horizons/i18n/objecttranslations.py:269
+#: horizons/i18n/objecttranslations.py:276
 msgid "Produces all kinds of confectionery."
 msgstr ""
 
 #. name of buildings:pavilion
-#: horizons/i18n/objecttranslations.py:273
+#: horizons/i18n/objecttranslations.py:280
 msgid "Pavilion"
 msgstr ""
 
 #. tooltip_text of buildings:pavilion
-#: horizons/i18n/objecttranslations.py:275
+#: horizons/i18n/objecttranslations.py:282
 msgid "Fulfills religious needs of sailors."
 msgstr ""
 
+#. name of buildings:publicbath
+#: horizons/i18n/objecttranslations.py:286
+msgid "Public Bath"
+msgstr ""
+
 #. name of buildings:ruinedtent
-#: horizons/i18n/objecttranslations.py:279
+#: horizons/i18n/objecttranslations.py:290
 msgid "Ruined Tent"
 msgstr ""
 
+#. name of buildings:saline
+#: horizons/i18n/objecttranslations.py:294
+msgid "Saline"
+msgstr ""
+
 #. name of buildings:saltponds
-#: horizons/i18n/objecttranslations.py:283
+#: horizons/i18n/objecttranslations.py:298
 msgid "Salt Ponds"
 msgstr ""
 
 #. tooltip_text of buildings:saltponds
-#: horizons/i18n/objecttranslations.py:285
+#: horizons/i18n/objecttranslations.py:300
 msgid "Evaporates salt. Built on sea coast."
 msgstr ""
 
 #. name of buildings:signalfire
-#: horizons/i18n/objecttranslations.py:289
+#: horizons/i18n/objecttranslations.py:304
 msgid "Signal Fire"
 msgstr ""
 
 #. tooltip_text of buildings:signalfire
-#: horizons/i18n/objecttranslations.py:291
+#: horizons/i18n/objecttranslations.py:306
 msgid "Allows the player to trade with the free trader."
 msgstr ""
 
 #. name of buildings:smeltery
-#: horizons/i18n/objecttranslations.py:295
+#: horizons/i18n/objecttranslations.py:310
 msgid "Smeltery"
 msgstr ""
 
 #. tooltip_text of buildings:smeltery
-#: horizons/i18n/objecttranslations.py:297
+#: horizons/i18n/objecttranslations.py:312
 msgid "Refines all kind of ores."
 msgstr ""
 
 #. name of buildings:stonedeposit
-#: horizons/i18n/objecttranslations.py:301
+#: horizons/i18n/objecttranslations.py:316
 msgid "Stone Deposit"
 msgstr ""
 
 #. name_3 of buildings:stonemason
-#: horizons/i18n/objecttranslations.py:305
+#: horizons/i18n/objecttranslations.py:320
 msgid "Stonemason"
 msgstr ""
 
 #. name_4 of buildings:stonemason
-#: horizons/i18n/objecttranslations.py:307
+#: horizons/i18n/objecttranslations.py:322
 msgid "Carver"
 msgstr ""
 
 #. tooltip_text of buildings:stonemason
-#: horizons/i18n/objecttranslations.py:309
+#: horizons/i18n/objecttranslations.py:324
 msgid "Carves stone tops into bricks."
 msgstr ""
 
 #. name of buildings:stonepit
-#: horizons/i18n/objecttranslations.py:313
+#: horizons/i18n/objecttranslations.py:328
 msgid "Stone Pit"
 msgstr ""
 
 #. tooltip_text of buildings:stonepit
-#: horizons/i18n/objecttranslations.py:315
+#: horizons/i18n/objecttranslations.py:330
 msgid "Gets stone from a mountain."
 msgstr ""
 
 #. name_0 of buildings:storagetent
-#: horizons/i18n/objecttranslations.py:319
+#: horizons/i18n/objecttranslations.py:334
 msgid "Storage Tent"
 msgstr ""
 
 #. name_1 of buildings:storagetent
-#: horizons/i18n/objecttranslations.py:321
+#: horizons/i18n/objecttranslations.py:336
 msgid "Storage Hut"
 msgstr ""
 
 #. tooltip_text of buildings:storagetent
-#: horizons/i18n/objecttranslations.py:323
+#: horizons/i18n/objecttranslations.py:338
 msgid "Extends stock, expands settlement range and provides collectors."
 msgstr ""
 
 #. name of buildings:tavern
-#: horizons/i18n/objecttranslations.py:327
+#: horizons/i18n/objecttranslations.py:342
 msgid "Tavern"
 msgstr ""
 
 #. tooltip_text of buildings:tavern
-#: horizons/i18n/objecttranslations.py:329
+#: horizons/i18n/objecttranslations.py:344
 msgid "Provides get-together."
 msgstr ""
 
 #. name_0 of buildings:tent
-#: horizons/i18n/objecttranslations.py:333
+#: horizons/i18n/objecttranslations.py:348
 msgid "Tent"
 msgstr ""
 
 #. name_1 of buildings:tent
-#: horizons/i18n/objecttranslations.py:335
+#: horizons/i18n/objecttranslations.py:350
 msgid "Hut"
 msgstr ""
 
 #. name_2 of buildings:tent
-#: horizons/i18n/objecttranslations.py:337
+#: horizons/i18n/objecttranslations.py:352
 msgid "House"
 msgstr ""
 
 #. name_3 of buildings:tent
-#: horizons/i18n/objecttranslations.py:339
+#: horizons/i18n/objecttranslations.py:354
 msgid "Stone house"
 msgstr ""
 
 #. name_4 of buildings:tent
-#: horizons/i18n/objecttranslations.py:341
+#: horizons/i18n/objecttranslations.py:356
 msgid "Estate"
 msgstr ""
 
 #. name_5 of buildings:tent
-#: horizons/i18n/objecttranslations.py:343
+#: horizons/i18n/objecttranslations.py:358
 msgid "Manor"
 msgstr ""
 
 #. tooltip_text of buildings:tent
-#: horizons/i18n/objecttranslations.py:345
+#: horizons/i18n/objecttranslations.py:360
 msgid "Houses your inhabitants."
 msgstr ""
 
 #. name of buildings:tobacconist
-#: horizons/i18n/objecttranslations.py:349
+#: horizons/i18n/objecttranslations.py:364
 msgid "Tobacconist"
 msgstr ""
 
 #. tooltip_text of buildings:tobacconist
-#: horizons/i18n/objecttranslations.py:351
+#: horizons/i18n/objecttranslations.py:366
 msgid "Produces tobaccos out of tobacco."
 msgstr ""
 
 #. name of buildings:toolmaker
-#: horizons/i18n/objecttranslations.py:355
+#: horizons/i18n/objecttranslations.py:370
 msgid "Toolmaker"
 msgstr ""
 
 #. tooltip_text of buildings:toolmaker
-#: horizons/i18n/objecttranslations.py:357
+#: horizons/i18n/objecttranslations.py:372
 msgid "Produces tools out of iron."
 msgstr ""
 
 #. name_0 of buildings:trail
-#: horizons/i18n/objecttranslations.py:361
+#: horizons/i18n/objecttranslations.py:376
 msgid "Trail"
 msgstr ""
 
 #. name_1 of buildings:trail
-#: horizons/i18n/objecttranslations.py:363
+#: horizons/i18n/objecttranslations.py:378
 msgid "Gravel Path"
 msgstr ""
 
 #. name_3 of buildings:trail
-#: horizons/i18n/objecttranslations.py:365
+#: horizons/i18n/objecttranslations.py:380
 msgid "Cobblestone Street"
 msgstr ""
 
 #. tooltip_text of buildings:trail
-#: horizons/i18n/objecttranslations.py:367
+#: horizons/i18n/objecttranslations.py:382
 msgid "Needed for collecting goods."
 msgstr ""
 
-#. name of buildings:tree
-#: horizons/i18n/objecttranslations.py:371
-msgid "Tree"
-msgstr ""
-
 #. tooltip_text of buildings:tree
-#: horizons/i18n/objecttranslations.py:373
+#: horizons/i18n/objecttranslations.py:388
 msgid "Provides lumber. Chopped down by lumberjacks."
 msgstr ""
 
 #. name of buildings:villageschool
-#: horizons/i18n/objecttranslations.py:377
+#: horizons/i18n/objecttranslations.py:392
 msgid "Village School"
 msgstr ""
 
 #. tooltip_text of buildings:villageschool
-#: horizons/i18n/objecttranslations.py:379
+#: horizons/i18n/objecttranslations.py:394
 msgid "Provides education."
 msgstr ""
 
 #. name of buildings:warehouse
-#: horizons/i18n/objecttranslations.py:383
+#: horizons/i18n/objecttranslations.py:398
 msgid "Warehouse"
 msgstr ""
 
 #. name of buildings:weaponsmith
-#: horizons/i18n/objecttranslations.py:387
+#: horizons/i18n/objecttranslations.py:402
 msgid "Weaponsmith"
 msgstr ""
 
 #. tooltip_text of buildings:weaponsmith
-#: horizons/i18n/objecttranslations.py:389
+#: horizons/i18n/objecttranslations.py:404
 msgid "Produces weapons out of iron."
 msgstr ""
 
 #. name of buildings:weaverstent
-#: horizons/i18n/objecttranslations.py:393
+#: horizons/i18n/objecttranslations.py:408
 msgid "Weaver's Hut"
 msgstr ""
 
 #. tooltip_text of buildings:weaverstent
-#: horizons/i18n/objecttranslations.py:395
-msgid "Turns lamb wool into cloth."
+#: horizons/i18n/objecttranslations.py:410
+msgid "Turns lamb wool into textile."
 msgstr ""
 
 #. name of buildings:windmill
-#: horizons/i18n/objecttranslations.py:399
+#: horizons/i18n/objecttranslations.py:414
 msgid "Windmill"
 msgstr ""
 
 #. tooltip_text of buildings:windmill
-#: horizons/i18n/objecttranslations.py:401
+#: horizons/i18n/objecttranslations.py:416
 msgid "Grinds corn into flour."
 msgstr ""
 
 #. name of buildings:winery
-#: horizons/i18n/objecttranslations.py:405
+#: horizons/i18n/objecttranslations.py:420
 msgid "Winery"
 msgstr ""
 
 #. tooltip_text of buildings:winery
-#: horizons/i18n/objecttranslations.py:407
+#: horizons/i18n/objecttranslations.py:422
 msgid "Produces wine out of grapes."
 msgstr ""
 
 #. name of buildings:woodentower
-#: horizons/i18n/objecttranslations.py:411
+#: horizons/i18n/objecttranslations.py:426
 msgid "Wooden Tower"
 msgstr ""
 
 #. tooltip_text of buildings:woodentower
-#: horizons/i18n/objecttranslations.py:413
+#: horizons/i18n/objecttranslations.py:428
 msgid "Defends your settlement."
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. tab4_headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:417
-#: horizons/i18n/objecttranslations.py:419
-#: horizons/i18n/objecttranslations.py:421
-#: horizons/i18n/objecttranslations.py:423
-#: horizons/i18n/objecttranslations.py:495
+#: horizons/i18n/objecttranslations.py:432
+#: horizons/i18n/objecttranslations.py:434
+#: horizons/i18n/objecttranslations.py:436
+#: horizons/i18n/objecttranslations.py:438
+#: horizons/i18n/objecttranslations.py:440
+#: horizons/i18n/objecttranslations.py:514
 msgid "Companies"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. tab2_headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:425
-#: horizons/i18n/objecttranslations.py:427
-#: horizons/i18n/objecttranslations.py:429
-#: horizons/i18n/objecttranslations.py:431
-#: horizons/i18n/objecttranslations.py:491
+#: horizons/i18n/objecttranslations.py:442
+#: horizons/i18n/objecttranslations.py:444
+#: horizons/i18n/objecttranslations.py:446
+#: horizons/i18n/objecttranslations.py:448
+#: horizons/i18n/objecttranslations.py:510
 msgid "Fields"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. tab5_headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:433
-#: horizons/i18n/objecttranslations.py:435
-#: horizons/i18n/objecttranslations.py:497
+#: horizons/i18n/objecttranslations.py:450
+#: horizons/i18n/objecttranslations.py:452
+#: horizons/i18n/objecttranslations.py:516
 msgid "Military"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:437
-#: horizons/i18n/objecttranslations.py:463
+#: horizons/i18n/objecttranslations.py:454
+#: horizons/i18n/objecttranslations.py:482
 msgid "Mining"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. tab1_helptext of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:439
-#: horizons/i18n/objecttranslations.py:489
+#: horizons/i18n/objecttranslations.py:456
+#: horizons/i18n/objecttranslations.py:508
 msgid "Residents and infrastructure"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_tier
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:441
-#: horizons/i18n/objecttranslations.py:443
-#: horizons/i18n/objecttranslations.py:445
-#: horizons/i18n/objecttranslations.py:473
+#: horizons/i18n/objecttranslations.py:458
+#: horizons/i18n/objecttranslations.py:460
+#: horizons/i18n/objecttranslations.py:462
+#: horizons/i18n/objecttranslations.py:464
+#: horizons/i18n/objecttranslations.py:492
 msgid "Services"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
 #. This is a database entry: the name of an inhabitant tier (level)
-#: horizons/i18n/objecttranslations.py:449
-#: horizons/i18n/objecttranslations.py:451
+#: horizons/i18n/objecttranslations.py:468
+#: horizons/i18n/objecttranslations.py:470
 msgid "Citizens"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:453
+#: horizons/i18n/objecttranslations.py:472
 msgid "Food"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:455
+#: horizons/i18n/objecttranslations.py:474
 msgid "Fortifications"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:457
-#: horizons/i18n/objecttranslations.py:459
+#: horizons/i18n/objecttranslations.py:476
+#: horizons/i18n/objecttranslations.py:478
 msgid "Infrastructure"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:461
+#: horizons/i18n/objecttranslations.py:480
 msgid "Military Service"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
 #. This is a database entry: the name of an inhabitant tier (level)
-#: horizons/i18n/objecttranslations.py:465
+#: horizons/i18n/objecttranslations.py:484
 msgid "Pioneers"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:467
+#: horizons/i18n/objecttranslations.py:486
 msgid "Precaution"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:469
+#: horizons/i18n/objecttranslations.py:488
 msgid "Residential"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:471
+#: horizons/i18n/objecttranslations.py:490
 msgid "Sea"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:477
+#: horizons/i18n/objecttranslations.py:496
 msgid "Wood"
 msgstr ""
 
 #. headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:479
-#: horizons/i18n/objecttranslations.py:481
-#: horizons/i18n/objecttranslations.py:483
-#: horizons/i18n/objecttranslations.py:485
+#: horizons/i18n/objecttranslations.py:498
+#: horizons/i18n/objecttranslations.py:500
+#: horizons/i18n/objecttranslations.py:502
+#: horizons/i18n/objecttranslations.py:504
 msgid "Workshops"
 msgstr ""
 
 #. tab1_headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:487
+#: horizons/i18n/objecttranslations.py:506
 msgid "Settlement"
 msgstr ""
 
 #. tab3_headline of gui_buildmenu:build_menu_per_type
-#: horizons/i18n/objecttranslations.py:493
+#: horizons/i18n/objecttranslations.py:512
 msgid "Agriculture"
 msgstr ""
 
-#: horizons/main.py:366
+#: horizons/main.py:361
 msgid "Failed to start/load the game"
 msgstr ""
 
-#: horizons/main.py:367
+#: horizons/main.py:362
 msgid "The game you selected could not be started."
 msgstr ""
 
-#: horizons/main.py:368
+#: horizons/main.py:363
 msgid "The savegame might be broken or has been saved with an earlier version."
 msgstr ""
 
-#: horizons/main.py:516
+#: horizons/main.py:520
 msgid "No quicksaves found"
 msgstr ""
 
-#: horizons/main.py:517
+#: horizons/main.py:521
 msgid "You need to quicksave before you can quickload."
 msgstr ""
 
-#: horizons/main.py:605
+#: horizons/main.py:615
 msgid "Logging enabled"
 msgstr ""
 
-#: horizons/main.py:606
+#: horizons/main.py:616
 #, python-brace-format
 msgid "Logs are written to {directory}."
 msgstr ""
@@ -3345,8 +3486,8 @@ msgstr ""
 #. but we don't know what. Stop the game.
 #: horizons/manager.py:178
 msgid ""
-"The games have run out of sync. This indicates an unknown internal error, the "
-"game cannot continue."
+"The games have run out of sync. This indicates an unknown internal error, "
+"the game cannot continue."
 msgstr ""
 
 #: horizons/manager.py:179
@@ -3377,138 +3518,138 @@ msgstr ""
 msgid "Maybe invalid or irresolvable server address."
 msgstr ""
 
-#: horizons/network/networkinterface.py:531
+#: horizons/network/networkinterface.py:530
 msgid "Not Ready"
 msgstr ""
 
-#: horizons/network/server.py:303
+#: horizons/network/server.py:300
 msgid "Old or unsupported multiplayer protocol. Please check your game version"
 msgstr ""
 
-#: horizons/network/server.py:339
+#: horizons/network/server.py:335
 msgid "You've exceeded the global packet size."
 msgstr ""
 
-#: horizons/network/server.py:340 horizons/network/server.py:359
+#: horizons/network/server.py:336 horizons/network/server.py:354
 msgid "This should never happen. Please contact us or file a bug report."
 msgstr ""
 
-#: horizons/network/server.py:358
+#: horizons/network/server.py:353
 msgid "You've exceeded the per packet size."
 msgstr ""
 
-#: horizons/network/server.py:366
+#: horizons/network/server.py:360
 msgid "Unknown or malformed packet. Please check your game version"
 msgstr ""
 
-#: horizons/network/server.py:374
+#: horizons/network/server.py:367
 msgid "Invalid/Unknown session"
 msgstr ""
 
-#: horizons/network/server.py:455
+#: horizons/network/server.py:446
 msgid "You can't join a game while in another game"
 msgstr ""
 
-#: horizons/network/server.py:460
+#: horizons/network/server.py:451
 msgid "Unknown game or game is running a different version"
 msgstr ""
 
-#: horizons/network/server.py:463
+#: horizons/network/server.py:454
 msgid "Game has already started. No more joining"
 msgstr ""
 
-#: horizons/network/server.py:466
+#: horizons/network/server.py:457
 msgid "Game is full"
 msgstr ""
 
-#: horizons/network/server.py:469
+#: horizons/network/server.py:460
 msgid "Wrong password"
 msgstr ""
 
-#: horizons/network/server.py:475 horizons/network/server.py:540
+#: horizons/network/server.py:466 horizons/network/server.py:531
 msgid "There's already a player with your name inside this game."
 msgstr ""
 
-#: horizons/network/server.py:476
+#: horizons/network/server.py:467
 msgid "Please change your name."
 msgstr ""
 
-#: horizons/network/server.py:479 horizons/network/server.py:572
+#: horizons/network/server.py:470 horizons/network/server.py:562
 msgid "There's already a player with your color inside this game."
 msgstr ""
 
-#: horizons/network/server.py:480
+#: horizons/network/server.py:471
 msgid "Please change your color."
 msgstr ""
 
-#: horizons/network/server.py:483
+#: horizons/network/server.py:474
 msgid ""
 "There's already a player with your unique player ID inside this game. This "
 "should never occur."
 msgstr ""
 
-#: horizons/network/server.py:496
+#: horizons/network/server.py:487
 msgid "You are not inside a game"
 msgstr ""
 
-#: horizons/network/server.py:541
+#: horizons/network/server.py:532
 msgid "Unable to change your name."
 msgstr ""
 
-#: horizons/network/server.py:573
+#: horizons/network/server.py:563
 msgid "Unable to change your color."
 msgstr ""
 
-#: horizons/network/server.py:649
+#: horizons/network/server.py:638
 msgid "You can't fetch a game while in another game"
 msgstr ""
 
-#: horizons/network/server.py:716
+#: horizons/network/server.py:704
 msgid "The game has been terminated. The creator has left the game."
 msgstr ""
 
-#: horizons/network/server.py:721
+#: horizons/network/server.py:709
 msgid ""
 "One player has terminated their game. For technical reasons, this currently "
 "means the game cannot continue. We are very sorry about that."
 msgstr ""
 
-#: horizons/scenario/actions.py:91
+#: horizons/scenario/actions.py:94
 msgid "You have won!"
 msgstr ""
 
-#: horizons/scenario/actions.py:92
+#: horizons/scenario/actions.py:95
 msgid "You have completed this scenario."
 msgstr ""
 
-#: horizons/scenario/actions.py:93
+#: horizons/scenario/actions.py:96
 msgid "Do you want to continue playing?"
 msgstr ""
 
-#: horizons/scenario/scenarioeventhandler.py:173
+#: horizons/scenario/scenarioeventhandler.py:172
 msgid "unknown"
 msgstr ""
 
 #. usually invalid filename
-#: horizons/session.py:400
+#: horizons/session.py:423
 msgid "Failed to create savegame file"
 msgstr ""
 
-#: horizons/session.py:401
+#: horizons/session.py:424
 msgid "There has been an error while creating your savegame file."
 msgstr ""
 
-#: horizons/session.py:402
+#: horizons/session.py:425
 msgid ""
 "This usually means that the savegame name contains unsupported special "
 "characters."
 msgstr ""
 
-#: horizons/session.py:409
+#: horizons/session.py:432
 msgid "Access is denied"
 msgstr ""
 
-#: horizons/session.py:410
+#: horizons/session.py:433
 msgid "The savegame file could be read-only or locked by another process."
 msgstr ""
 
@@ -3516,38 +3657,38 @@ msgstr ""
 msgid "Your game has not been saved."
 msgstr ""
 
-#: horizons/util/checkupdates.py:89
+#: horizons/util/checkupdates.py:99
 msgid "New version of Unknown Horizons"
 msgstr ""
 
-#: horizons/util/checkupdates.py:90
+#: horizons/util/checkupdates.py:100
 #, python-brace-format
 msgid ""
 "There is a more recent release of Unknown Horizons ({new_version}) than the "
 "one you are currently using ({old_version})."
 msgstr ""
 
-#: horizons/util/checkupdates.py:100
+#: horizons/util/checkupdates.py:110
 msgid "Click to download"
 msgstr ""
 
-#: horizons/util/checkupdates.py:104
+#: horizons/util/checkupdates.py:115
 msgid "A page has been opened in your browser."
 msgstr ""
 
 #. Ship storage properties
-#: horizons/util/uhdbaccessor.py:283
+#: horizons/util/uhdbaccessor.py:281
 #, python-brace-format
 msgid "{slotnum} slots, {limit}t"
 msgstr ""
 
-#: horizons/util/uhdbaccessor.py:291
+#: horizons/util/uhdbaccessor.py:289
 #, python-brace-format
 msgid "Health: {health}"
 msgstr ""
 
 #. You usually do not need to change anything here when translating
-#: horizons/world/building/__init__.py:178
+#: horizons/world/building/__init__.py:110
 #, python-brace-format
 msgid "{building}: {description}"
 msgstr ""
@@ -3600,74 +3741,93 @@ msgstr ""
 msgid "This building must be partly on flat land."
 msgstr ""
 
-#: horizons/world/status.py:73
+#: horizons/world/island.py:379
+msgid "Abandon buildings"
+msgstr ""
+
+#: horizons/world/island.py:380
+msgid "Removing this building will reduce the settlement range."
+msgstr ""
+
+#: horizons/world/island.py:382
+msgid "Buildings that fall outside the new range will be abandoned."
+msgstr ""
+
+#: horizons/world/island.py:384
+#, python-format
+msgid "%s building will be abandoned."
+msgid_plural "%s buildings will be abandoned"
+msgstr[0] ""
+msgstr[1] ""
+
+#: horizons/world/status.py:75
 msgid "The inhabitants are infected by the Black Death!"
 msgstr ""
 
-#: horizons/world/status.py:79
+#: horizons/world/status.py:82
 msgid "This building is on fire!"
 msgstr ""
 
-#: horizons/world/status.py:86
+#: horizons/world/status.py:89
 msgid "These residents are unhappy."
 msgstr ""
 
-#: horizons/world/status.py:92
+#: horizons/world/status.py:96
 msgid "These residents don't have access to a main square."
 msgstr ""
 
-#: horizons/world/status.py:98
+#: horizons/world/status.py:102
 msgid "The inventory of this building is full."
 msgstr ""
 
-#: horizons/world/status.py:113
+#: horizons/world/status.py:117
 msgid "This building has a very low productivity."
 msgstr ""
 
-#: horizons/world/status.py:119
+#: horizons/world/status.py:123
 msgid "This building is decommissioned."
 msgstr ""
 
-#: horizons/world/traderoute.py:336
+#: horizons/world/traderoute.py:385
 #, python-brace-format
 msgid "Trade route: going to {location}"
 msgstr ""
 
-#: horizons/world/traderoute.py:340
+#: horizons/world/traderoute.py:389
 #, python-brace-format
 msgid "Trade route: waiting at {position}"
 msgstr ""
 
-#: horizons/world/units/ship.py:214
+#: horizons/world/units/ship.py:212
 #, python-brace-format
 msgid "Going to {location}"
 msgstr ""
 
-#: horizons/world/units/ship.py:215
+#: horizons/world/units/ship.py:213
 #, python-brace-format
 msgid "Going to {x}, {y}"
 msgstr ""
 
-#: horizons/world/units/ship.py:219
+#: horizons/world/units/ship.py:217
 #, python-brace-format
 msgid "Idle at {location}"
 msgstr ""
 
-#: horizons/world/units/ship.py:220
+#: horizons/world/units/ship.py:218
 #, python-brace-format
 msgid "Idle at {x}, {y}"
 msgstr ""
 
-#: horizons/world/units/ship.py:231
+#: horizons/world/units/ship.py:229
 msgid "Trader"
 msgstr ""
 
-#: horizons/world/units/weaponholder.py:436
+#: horizons/world/units/weaponholder.py:439
 #, python-brace-format
 msgid "Attacking {target} '{name}' ({owner})"
 msgstr ""
 
-#: horizons/world/units/weaponholder.py:440
+#: horizons/world/units/weaponholder.py:443
 #, python-brace-format
 msgid "Attacking {owner}"
 msgstr ""
@@ -3681,39 +3841,32 @@ msgid "Your building has caught fire!"
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player}: {message}"
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid ""
 "{player1} and {player2} have ended their alliance and are now in a state of "
 "war."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player1} and {player2} have terminated their alliance."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player1} and {player2} have ended the war and are now allied."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player1} and {player2} have settled their hostility."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player1} and {player2} have allied their forces."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "{player1} and {player2} will fight each other to the death."
 msgstr ""
 
@@ -3744,27 +3897,22 @@ msgid "Your crew refuses to leave this map."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "You need more {resource} to build this building."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "A new settlement was founded by {player}."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "A new ship by the name of {name} has been created."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "The Soldier by the name of {name} is ready to battle."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "The inhabitant by the name of {name} is available."
 msgstr ""
 
@@ -3791,12 +3939,10 @@ msgid "Your game has been saved."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "Screenshot has been saved to {file}."
 msgstr ""
 
 #. This is a database entry: a messagewidget message (left part of the screen)
-#, python-brace-format
 msgid "Your inhabitants reached level {level}."
 msgstr ""
 

@@ -3,4 +3,5 @@ include run_uh.py
 recursive-include content *
 recursive-include po/uh *.po *.pot
 include development/__init__.py
-include development/translation_stats.py
+include development/translation/__init__.py
+include development/translation/translation_stats.py

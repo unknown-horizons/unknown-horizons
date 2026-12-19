@@ -1,10 +1,25 @@
 #!/bin/sh
 
+# =============================================================================
+# Tool: create_scenario_pot.sh
+#
+# Generates the POT template for one scenario from its English YAML file. The
+# YAML is turned into a temporary Python file where only player-visible strings
+# (logbook, message, headline) are wrapped in _(), and xgettext then extracts
+# them into po/scenarios/templates/<scenario>.pot.
+#
+# Steps:
+#   1. Validate the scenario argument and input YAML.
+#   2. Convert the YAML into a temporary Python file with _() calls.
+#   3. Run xgettext to create the scenario POT.
+#   4. Reset the POT if only its header changed.
+# =============================================================================
+
 ###############################################################################
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -14,7 +29,7 @@
 # Usage: sh create_scenario_pot.sh scenario_name
 #
 # If you are looking for a way to compile the tutorial translations:
-# The file development/translate_scenario.py does this. There is, however,
+# The file development/translation/translate_scenario.py does this. There is, however,
 # no need to call that script directly since it is integrated with Weblate.
 
 # ###################################################
@@ -40,6 +55,7 @@
 
 set -e
 
+# [1] Validate the scenario argument and input YAML.
 if [ -z "$1" ]; then
     echo "No scenario file given!"
     exit 1
@@ -54,6 +70,7 @@ trap 'rm -f "po/${1}.py"' EXIT
 VERSION=$(python3 -c 'from horizons.constants import VERSION
 print("%s" % VERSION.RELEASE_VERSION)')
 
+# [2] Convert the YAML into a temporary Python file with _() calls.
 python3 << END > "po/${1}.py"
 import yaml
 
@@ -109,6 +126,7 @@ for event in scenario['events']:
 				write(comment, widget)
 END
 
+# [3] Run xgettext to create the scenario POT.
 OUTPUT_DIR="po/scenarios/templates"
 
 xgettext --output-dir="$OUTPUT_DIR" --output="${1}.pot" \
@@ -122,6 +140,7 @@ xgettext --output-dir="$OUTPUT_DIR" --output="${1}.pot" \
          --msgid-bugs-address=team@lists.unknown-horizons.org \
          "po/${1}.py"
 
+# [4] Reset the POT if only its header changed.
 numstat=$(git diff --numstat -- "$OUTPUT_DIR/${1}.pot" | cut -f1,2)
 if [ "$numstat" = "2	2" ]; then
     echo "  -> No content changes in ${1}.pot, resetting to previous state."

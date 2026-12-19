@@ -20,6 +20,22 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: translate_scenario.py
+#
+# Takes a Weblate scenario PO file, compiles it and rewrites the English
+# scenario YAML with the translated logbook, message and metadata strings. The
+# result is written to content/scenarios/<scenario>_<language>.yaml together
+# with the translation status and locale metadata.
+#
+# Steps:
+#   1. Derive scenario, language and output paths from the PO path argument.
+#   2. Compile the scenario PO file to MO with msgfmt.
+#   3. Install the gettext translation.
+#   4. Walk the English YAML and translate player-visible strings.
+#   5. Write the translated YAML with translation metadata.
+# =============================================================================
+
 import gettext
 import os
 import re
@@ -47,6 +63,7 @@ WEBLATE_PATH = re.compile(r'''
 	''', re.VERBOSE)
 
 
+# [1] Derive scenario, language and output paths from the PO path argument.
 def setup_paths():
 	match = WEBLATE_PATH.match(sys.argv[1])
 	path_prefix = match.group(1)
@@ -85,6 +102,7 @@ def setup_paths():
 	        yaml_output, msgfmt_output)
 
 
+# [3] Install the gettext translation.
 def setup_gettext(scenario, language):
 	try:
 		translation = gettext.translation(scenario, MO_OUTPUT, [language])
@@ -97,6 +115,7 @@ def setup_gettext(scenario, language):
 		translation.install()
 
 
+# [2] Compile the scenario PO file to MO with msgfmt.
 def compile_scenario_po(output_mo):
 	input_po = sys.argv[1]
 	if not os.path.exists(input_po):
@@ -119,6 +138,7 @@ def compile_scenario_po(output_mo):
 		return stats
 
 
+# [4] Walk the English YAML and translate player-visible strings.
 def write_translated_yaml(fileish, where, metadata, generator):
 	"""Copy content of .yaml scenario file while translating parts of it.
 
@@ -257,8 +277,9 @@ def main():
 		'original': scenario_path[len(path_prefix):],
 	}
 
-	generator = os.path.join('development', os.path.basename(__file__))
+	generator = os.path.join('development', 'translation', os.path.basename(__file__))
 
+	# [5] Write the translated YAML with translation metadata.
 	with open(yaml_output, 'w') as out:
 		with open(scenario_path) as f:
 			english_scenario = f.readlines()

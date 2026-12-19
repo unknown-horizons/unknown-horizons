@@ -1,0 +1,23 @@
+<its:rules version="1.0" xmlns:its="http://www.w3.org/2005/11/its">
+  <!-- =========================================================================
+       Tool: its-rule-pychan.xml
+
+       itstool rule set for the pychan GUI XML files. It suppresses element
+       content by default, allows only the attributes we actually translate and
+       forwards the widget's comment attribute as a translator note.
+
+       Steps:
+         1. Disable extraction of element content everywhere.
+         2. Enable translation of the text and helptext attributes.
+         3. Use the widget comment attribute as translator note.
+       ========================================================================= -->
+
+  <!-- [1] Disable extraction of tag content (which, by default, is enabled) for everything -->
+  <its:translateRule translate="no"  selector="//*" />
+
+  <!-- [2] Enable translation for selected attributes (text, helptext) -->
+  <its:translateRule translate="yes" selector="//@text|//@helptext" />
+
+  <!-- [3] Use stuff in `comment=` as comment for translators for all translated attributes -->
+  <its:locNoteRule locNoteType="description" selector="//*/@*" locNotePointer="../@comment" />
+</its:rules>

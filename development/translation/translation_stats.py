@@ -19,14 +19,22 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
-"""
-Build-time translation coverage statistics for the gettext domains.
-
-``setup.py`` scans the PO files with this module and writes
-``content/lang/stats.json``. The game only reads that file at runtime (see
-``horizons.i18n.stats``). Fuzzy entries (for example AI suggestions) are
-counted separately and never as translated, matching what ``msgfmt`` ships.
-"""
+# =============================================================================
+# Tool: translation_stats.py
+#
+# Builds the translation coverage statistics written to content/lang/stats.json.
+# It scans every gettext domain (interface, multiplayer server, voices and
+# scenarios), counts translated, fuzzy and missing entries per language,
+# aggregates the counts per domain and combines the domains into weighted
+# percentages. setup.py runs it at build time and the game reads the JSON.
+#
+# Steps:
+#   1. Discover the PO files of every gettext domain.
+#   2. Count translated, fuzzy and missing entries in each PO file.
+#   3. Aggregate the counts per language and domain.
+#   4. Combine the domains into weighted percentages.
+#   5. Write the stats document as UTF-8 JSON.
+# =============================================================================
 
 import glob
 import json
@@ -37,7 +45,7 @@ from horizons.ext import polib
 
 SCHEMA_VERSION = 2
 
-#: gettext domains and the glob (relative to the po root) that holds them.
+# [1] gettext domains and the glob (relative to the po root) that holds them.
 DOMAIN_PATTERNS = {
 	'uh': os.path.join('uh', '*.po'),
 	'uh-server': os.path.join('uh-server', '*.po'),
@@ -63,6 +71,7 @@ def _language_for(path, domain):
 	return os.path.splitext(os.path.basename(path))[0]
 
 
+# [2] Count one PO file: header and obsolete entries excluded, fuzzy kept apart.
 def po_counts(path):
 	"""Return translated/fuzzy/missing/total counts for one PO file.
 
@@ -81,6 +90,7 @@ def po_counts(path):
 	}
 
 
+# [3] Aggregate every file of a domain per language.
 def collect_domain(po_root, domain):
 	"""Collect per-language counts for one domain, aggregating multiple files."""
 	pattern = os.path.join(str(po_root), DOMAIN_PATTERNS[domain])
@@ -98,6 +108,7 @@ def collect_domain(po_root, domain):
 	}
 
 
+# [4] Weighted percentage per language, not an average of percentages.
 def combine(domains: Mapping[str, Mapping[str, Mapping[str, int]]],
             selected: Sequence[str]):
 	"""Combine domains into one percentage per language.
@@ -132,6 +143,7 @@ def build_stats(po_root='po'):
 	}
 
 
+# [5] Write the JSON document, creating parent directories.
 def write_stats(path, stats):
 	"""Write the stats document as UTF-8 JSON, creating parent directories."""
 	directory = os.path.dirname(str(path))

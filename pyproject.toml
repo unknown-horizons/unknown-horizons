@@ -139,7 +139,7 @@ skip = [
     ".*_cache",
     "./content",
     "./development/combat_ai/documentation/makefile",
-    "./development/extract_strings_from_objects.py",
+    "./development/translation/extract_strings_from_objects.py",
     "./development/pre-commit",
     "./doc/licenses",
     "./horizons/i18n/__init__.py",

@@ -23,7 +23,7 @@
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -32,7 +32,7 @@
 #          You need to update it to see changes to strings in-game.
 #          DO NOT MANUALLY UPDATE THIS FILE (by editing strings).
 #          The script to generate .pot templates calls the following:
-# ./development/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
+# ./development/translation/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
 #
 # NOTE: In string-freeze mode (shortly before releases, usually
 #       announced in a meeting), updates to this file must not happen
@@ -42,6 +42,12 @@
 
 def T(s):
 	return s
+
+"""content/objects/buildings/ambient.yaml"""
+# name of buildings:ambient
+T("Ambient")
+# tooltip_text of buildings:ambient
+T("Lookin fine dandelion.")
 
 """content/objects/buildings/bakery.yaml"""
 # name of buildings:bakery
@@ -275,9 +281,17 @@ T("Pavilion")
 # tooltip_text of buildings:pavilion
 T("Fulfills religious needs of sailors.")
 
+"""content/objects/buildings/publicbath.yaml"""
+# name of buildings:publicbath
+T("Public Bath")
+
 """content/objects/buildings/ruinedtent.yaml"""
 # name of buildings:ruinedtent
 T("Ruined Tent")
+
+"""content/objects/buildings/saline.yaml"""
+# name of buildings:saline
+T("Saline")
 
 """content/objects/buildings/saltponds.yaml"""
 # name of buildings:saltponds
@@ -349,7 +363,7 @@ T("Houses your inhabitants.")
 # name of buildings:tobacconist
 T("Tobacconist")
 # tooltip_text of buildings:tobacconist
-T("Produces tobaccos out of tobacco leaves.")
+T("Produces tobaccos out of tobacco.")
 
 """content/objects/buildings/toolmaker.yaml"""
 # name of buildings:toolmaker
@@ -423,6 +437,8 @@ T("Companies")
 # headline of gui_buildmenu:build_menu_per_tier
 T("Companies")
 # headline of gui_buildmenu:build_menu_per_tier
+T("Companies")
+# headline of gui_buildmenu:build_menu_per_tier
 T("Fields")
 # headline of gui_buildmenu:build_menu_per_tier
 T("Fields")
@@ -438,6 +454,8 @@ T("Military")
 T("Mining")
 # headline of gui_buildmenu:build_menu_per_tier
 T("Residents and infrastructure")
+# headline of gui_buildmenu:build_menu_per_tier
+T("Services")
 # headline of gui_buildmenu:build_menu_per_tier
 T("Services")
 # headline of gui_buildmenu:build_menu_per_tier

@@ -21,11 +21,27 @@
 # 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 # ###################################################
 
+# =============================================================================
+# Tool: extract_strings_from_objects.py
+#
+# Reads the object definition YAML files (buildings, ships, build menu) and
+# writes horizons/i18n/objecttranslations.py. Every player-visible string is
+# emitted as a T("...") call with a comment describing the component it belongs
+# to, and constant tokens such as TIER.foo are resolved to their values.
+#
+# Steps:
+#   1. Define the object folders to scan and files to skip.
+#   2. Collect all YAML files below those folders.
+#   3. Parse each YAML file and walk its components.
+#   4. Emit a T("...") line with context for every string.
+#   5. Assemble the generated Python module and write it.
+# =============================================================================
+
 ###############################################################################
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -61,7 +77,7 @@ HEADER = '''\
 #
 # == I18N DEV USE CASES: CHEATSHEET ==
 #
-# ** Refer to  development/create_pot.sh  for help with building or updating
+# ** Refer to  development/translation/create_pot.sh  for help with building or updating
 #    the translation files for Unknown Horizons.
 #
 ###############################################################################
@@ -70,7 +86,7 @@ HEADER = '''\
 #          You need to update it to see changes to strings in-game.
 #          DO NOT MANUALLY UPDATE THIS FILE (by editing strings).
 #          The script to generate .pot templates calls the following:
-# ./development/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
+# ./development/translation/extract_strings_from_objects.py  horizons/i18n/objecttranslations.py
 #
 # NOTE: In string-freeze mode (shortly before releases, usually
 #       announced in a meeting), updates to this file must not happen
@@ -85,6 +101,7 @@ def T(s):
 
 OBJECT_PATH = 'content/objects/'
 
+# [1] Object folders to scan and files to skip.
 locations_to_translate = [
 	OBJECT_PATH + 'buildings/',
 	OBJECT_PATH + 'units/ships/',
@@ -131,6 +148,7 @@ def parse_token(token, token_klass):
 		raise Exception(f"{str(e)}\n\n{err}\n") from e
 
 
+# [2] Collect all YAML files below the object folders.
 def list_all_files():
 	result = []
 	for folder in locations_to_translate:
@@ -141,6 +159,7 @@ def list_all_files():
 	return sorted(result)
 
 
+# [3] Parse each YAML file and walk its components.
 def content_from_file(filename):
 	with open(filename) as f:
 		parsed = load(f, Loader=Loader)
@@ -148,6 +167,7 @@ def content_from_file(filename):
 	if not parsed:
 		return ''
 
+	# [4] Emit a T("...") line with context for every string.
 	def add_line(value, component, sep, key, filename):
 		if value.startswith('_ '):
 			text = f'T("{value[2:]}")'
@@ -185,6 +205,7 @@ def content_from_file(filename):
 filesnippets = (content_from_file(filename) for filename in list_all_files())
 filesnippets = (content for content in filesnippets if content != '')
 
+# [5] Assemble the generated Python module and write it.
 output = HEADER + '\n'.join(filesnippets)
 
 if len(sys.argv) > 1:

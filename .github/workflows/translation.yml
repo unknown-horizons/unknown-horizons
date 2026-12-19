@@ -34,7 +34,7 @@ jobs:
 # ---------------------------------------------------------------------------------------
 
     name: Translation checks
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: "🤘 Checkout Code"
         uses: actions/checkout@v7 # http://github.com/actions/checkout
@@ -61,8 +61,10 @@ jobs:
 
       # The glossary template defines the terms; every language file must have
       # the same terms, and every term must still occur in a translation template.
-      - name: "🛠️ Glossary consistency (gating)"
-        run: uv run --no-project --with polib python development/check_glossary.py --check
+      # Informational for now: reconciling unused terms needs Weblate access.
+      - name: "📋 Glossary consistency (informational)"
+        continue-on-error: true
+        run: uv run --no-project --with polib python development/translation/check_glossary.py --check
 
       # Pure informational run of msgfmt to get additional information about the translation files.
       - name: "📋 Translation statistics (informational)"
@@ -72,3 +74,45 @@ jobs:
             | while IFS= read -r -d '' f; do
                 msgfmt --verbose --statistics -o /dev/null "$f"
               done
+
+# ---------------------------------------------------------------------------------------
+
+  generated-translation-data:
+
+# ---------------------------------------------------------------------------------------
+
+    name: Generated translation data
+    runs-on: ubuntu-26.04
+    steps:
+      - name: "🤘 Checkout Code"
+        uses: actions/checkout@v7 # http://github.com/actions/checkout
+        with:
+          fetch-depth: 0 # tags for git describe in horizons.constants
+
+      - name: "🔽 Setup UV and Python"
+        uses: astral-sh/setup-uv@v10.4.2 # https://github.com/astral-sh/setup-uv
+        with:
+          version: latest
+          python-version: "3.13"
+
+      - name: "🔽 Install gettext and itstool"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext itstool
+
+      - name: "🔽 Install translation dependencies"
+        run: uv sync --frozen --no-install-project --no-default-groups --group translation
+
+      - name: "🛠️ Generated translation data is current (gating)"
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          source .venv/bin/activate
+          bash development/translation/check_generated_data.sh
+
+      - name: "📦 Upload the generated diff"
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: translation-data-diff
+          path: ${{ runner.temp }}/translation-data.diff
