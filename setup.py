@@ -30,6 +30,7 @@ import tempfile
 from shutil import copytree, rmtree, which
 
 import distro
+import polib
 from setuptools import Command, setup
 from setuptools.command.build import build
 

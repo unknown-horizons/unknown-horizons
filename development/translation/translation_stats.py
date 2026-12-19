@@ -41,7 +41,7 @@ import json
 import os
 from collections.abc import Mapping, Sequence
 
-from horizons.ext import polib
+import polib
 
 SCHEMA_VERSION = 2
 

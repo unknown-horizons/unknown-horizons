@@ -45,6 +45,7 @@ Tracker = "https://github.com/unknown-horizons/unknown-horizons/issues"
 requires = [
   "setuptools>=61",
   "distro>=1.9.0",  # setup.py imports it at build time to pick the install prefix
+  "polib>=1.2.0",   # setup.py imports it at build time for the i18n stats
 ]
 build-backend = "setuptools.build_meta"
 
@@ -74,8 +75,7 @@ extend-exclude = [
   "build",
   "out",
   "content/gfx",                  # generated atlases
-  "horizons/gui/translations.py", # generated
-  "horizons/ext"                  # third-party libs
+  "horizons/gui/translations.py"  # generated
 ]
 
 [tool.ruff.format]
@@ -101,7 +101,6 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "horizons/constants.py" = ["E501"]
-"horizons/ext/*" = ["F401", "F403", "F405"]  # re-export modules
 "horizons/gui/translations.py" = ["F401"]
 
 [tool.ruff.lint.isort]

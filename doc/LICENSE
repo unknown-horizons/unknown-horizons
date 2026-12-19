@@ -37,12 +37,6 @@ which is licensed under the terms of the GNU General Public License, version 2.
 is licensed by nosklo under the terms of the  MIT license.  Information can be
 obtained at http://www.opensource.org/licenses/mit-license.php .
 
-
-/horizons/ext/polib.py
-
-is licensed by David Jean Louis under the terms of the MIT license. See
-MIT_polib.
-
 The files
 
 /horizons/network/darwin-x64/enet.so
