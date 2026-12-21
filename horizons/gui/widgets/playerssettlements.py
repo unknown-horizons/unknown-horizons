@@ -50,7 +50,7 @@ class PlayersSettlements(StatsWidget):
 				events[f'{rename_icon.name}/mouseClicked'] = cb
 		self._gui.mapEvents(events)
 		self._add_summary_line_to_gui()
-		self._content_vbox.adaptLayout()
+		self._gui.adaptLayout()
 
 	def _go_to_settlement(self, settlement):
 		position = settlement.warehouse.position.center
@@ -116,6 +116,6 @@ class PlayersSettlements(StatsWidget):
 
 		name = widgets.Label(name='name_total')
 		name.text = T('Total')
-		name.min_size = name.max_size = (200, 20)
+		name.min_size = name.max_size = (195, 20)
 
 		self._add_generic_line_to_gui(0, [sequence_number_label, name], people, tax, costs)

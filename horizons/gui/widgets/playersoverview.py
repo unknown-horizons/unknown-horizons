@@ -37,46 +37,46 @@ class PlayersOverview(StatsWidget):
 		super().refresh()
 		for player in sorted(self.session.world.players, key=lambda player: (-player.get_latest_stats().total_score, player.worldid)):
 			self._add_line_to_gui(player)
-		self._content_vbox.adaptLayout()
+		self._gui.adaptLayout()
 
 	def _add_line_to_gui(self, player):
 		stats = player.get_latest_stats()
 
 		emblem = widgets.Label(name=f'emblem_{player.worldid:d}', text="   ")
 		emblem.background_color = player.color
-		emblem.min_size = (12, 20)
+		emblem.min_size = emblem.max_size = (12, 20)
 
 		name = widgets.Label(name=f'player_{player.worldid:d}')
 		name.text = player.name
-		name.min_size = (108, 20)
+		name.min_size = name.max_size = (108, 20)
 
 		money_score = widgets.Label(name=f'money_score_{player.worldid:d}')
 		money_score.text = str(stats.money_score)
-		money_score.min_size = (60, 20)
+		money_score.min_size = money_score.max_size = (60, 20)
 
 		land_score = widgets.Label(name=f'land_score_{player.worldid:d}')
 		land_score.text = str(stats.land_score)
-		land_score.min_size = (50, 20)
+		land_score.min_size = land_score.max_size = (50, 20)
 
 		resource_score = widgets.Label(name=f'resource_score_{player.worldid:d}')
 		resource_score.text = str(stats.resource_score)
-		resource_score.min_size = (90, 20)
+		resource_score.min_size = resource_score.max_size = (90, 20)
 
 		building_score = widgets.Label(name=f'building_score_{player.worldid:d}')
 		building_score.text = str(stats.building_score)
-		building_score.min_size = (70, 20)
+		building_score.min_size = building_score.max_size = (70, 20)
 
 		settler_score = widgets.Label(name=f'settler_score_{player.worldid:d}')
 		settler_score.text = str(stats.settler_score)
-		settler_score.min_size = (60, 20)
+		settler_score.min_size = settler_score.max_size = (60, 20)
 
 		unit_score = widgets.Label(name=f'unit_score_{player.worldid:d}')
 		unit_score.text = str(stats.unit_score)
-		unit_score.min_size = (50, 20)
+		unit_score.min_size = unit_score.max_size = (50, 20)
 
 		total_score = widgets.Label(name=f'total_score_{player.worldid:d}')
 		total_score.text = str(stats.total_score)
-		total_score.min_size = (70, 20)
+		total_score.min_size = total_score.max_size = (70, 20)
 
 		hbox = widgets.HBox()
 		hbox.addChild(emblem)

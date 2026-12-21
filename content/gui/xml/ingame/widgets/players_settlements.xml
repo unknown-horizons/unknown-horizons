@@ -7,12 +7,12 @@
 
 		<VBox max_size="650,30">
 			<HBox>
-				<Label min_size="15,20" name="sequence_number" />
-				<Label min_size="200,20" name="settlement_name" text="Name" />
-				<Label min_size="110,20" name="inhabitants" text="Inhabitants" />
-				<Label min_size="50,20" name="taxes" text="Taxes" />
-				<Label min_size="100,20" name="running_costs" text="Running costs" />
-				<Label min_size="60,20" name="balance" text="Balance" />
+				<Label min_size="15,20" max_size="15,20" name="sequence_number" />
+				<Label min_size="195,20" max_size="195,20" name="settlement_name" text="Name" />
+				<Label min_size="110,20" max_size="110,20" name="inhabitants" text="Inhabitants" />
+				<Label min_size="50,20" max_size="50,20" name="taxes" text="Taxes" />
+				<Label min_size="100,20" max_size="100,20" name="running_costs" text="Running costs" />
+				<Label min_size="60,20" max_size="60,20" name="balance" text="Balance" />
 			</HBox>
 		</VBox>
 

@@ -5,18 +5,18 @@
 		</HBox>
 		<hr />
 
-		<VBox max_size="650,30">
+		<VBox max_size="685,30">
 			<HBox>
 				<Label min_size="15,20" name="sequence_number" />
 				<Label min_size="122,20" name="ship_name" text="Name" />
 				<Label min_size="60,20" name="ship_type" text="Type" />
 				<Label min_size="60,20" name="weapons" text="Weapons" />
-				<Label min_size="65,20" name="health" text="Health" />
-				<Label min_size="320,20" name="status" text="Status" />
+				<Label min_size="80,20" name="health" text="Health" />
+				<Label min_size="335,20" name="status" text="Status" />
 			</HBox>
 		</VBox>
 
-		<ScrollArea min_size="650,300" max_size="650,300">
+		<ScrollArea min_size="685,300" max_size="685,300">
 			<VBox name="content_vbox" />
 		</ScrollArea>
 <!--
