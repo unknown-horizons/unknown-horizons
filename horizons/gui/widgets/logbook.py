@@ -118,6 +118,15 @@ class LogBook(PickBeltWidget, Window):
 			self.show_statswidget(self.last_stats_widget)
 		super().update_view(number)
 
+		# The page-flip buttons only belong to the logbook section; they now
+		# live in a shared bottom row so they stay level with the ok button.
+		if hasattr(self, 'backward_button'):
+			for button in (self.backward_button, self.forward_button):
+				if number == self.logbook_index:
+					button.show()
+				else:
+					button.hide()
+
 	def save(self, db):
 		db("INSERT INTO logbook(widgets) VALUES(?)", json.dumps(self._parameters))
 		for message in self._message_log:

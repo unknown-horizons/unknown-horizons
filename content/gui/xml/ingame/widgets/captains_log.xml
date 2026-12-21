@@ -11,15 +11,6 @@
 				comment="In here, widgets defined in yaml get added on runtime." />
 		</ScrollArea>
 		<Spacer />
-
-		<HBox fixed_size="80,36">
-			<ImageButton name="backwardButton" helptext="Read previous entries"
-				comment="Entry of Captain's Log (logbook/diary used in scenarios)"
-				path="images/buttons/parrow_left" />
-			<ImageButton name="forwardButton" helptext="Read next entries"
-				comment="Entry of Captain's Log (logbook/diary used in scenarios)"
-				path="images/buttons/parrow_right" />
-		</HBox>
 	</VBox> <!-- closes VBox logbook left page -->
 
 	<!-- right page -->
@@ -87,7 +78,15 @@
 	</VBox>
 </HBox> <!--closes: <VBox name="chat_overview">-->
 
-<OkButton helptext="Return to game" position="795,510" />
+<Container name="bottom_buttons" position="160,508" fixed_size="690,40">
+	<ImageButton name="backwardButton" position="5,0" helptext="Read previous entries"
+		comment="Entry of Captain's Log (logbook/diary used in scenarios)"
+		path="images/buttons/parrow_left" />
+	<ImageButton name="forwardButton" position="43,0" helptext="Read next entries"
+		comment="Entry of Captain's Log (logbook/diary used in scenarios)"
+		path="images/buttons/parrow_right" />
+	<OkButton name="okButton" helptext="Return to game" position="635,0" />
+</Container>
 
 <Container name="right_pickbelts" position="835,0" size="170,580" />
 

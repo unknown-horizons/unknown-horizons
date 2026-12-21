@@ -56,7 +56,7 @@ class PlayersShips(StatsWidget):
 				events[f'{rename_icon.name}/mouseClicked'] = cb
 				events[f'{status_label.name}/mouseClicked'] = Callback(self._go_to_point, status_position)
 		self._gui.mapEvents(events)
-		self._content_vbox.adaptLayout()
+		self._gui.adaptLayout()
 
 	def _go_to_ship(self, ship):
 		self._go_to_point(ship.position)
@@ -100,11 +100,11 @@ class PlayersShips(StatsWidget):
 		health = Label(name=f'health_{ship.worldid:d}')
 		health_component = ship.get_component(HealthComponent)
 		health.text = f'{health_component.health:.1f}/{health_component.max_health:.1f}'
-		health.min_size = health.max_size = (65, 20)
+		health.min_size = health.max_size = (80, 20)
 
 		status = Label(name=f'status_{ship.worldid:d}')
 		status.text, status_position = ship.get_status()
-		status.min_size = status.max_size = (320, 20)
+		status.min_size = status.max_size = (335, 20)
 
 		hbox = HBox()
 		hbox.addChild(sequence_number_label)

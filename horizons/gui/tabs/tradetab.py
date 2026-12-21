@@ -71,6 +71,9 @@ class TradeTab(TabInterface):
 		self.partner = None
 		self.exchange = None
 		self.set_exchange(GUI.DEFAULT_EXCHANGE_AMOUNT, initial=True)
+		# both trade views are populated dynamically; start with none shown
+		self.widget.findChild(name='international').hide()
+		self.widget.findChild(name='domestic').hide()
 
 	def refresh(self):
 		super().refresh()
@@ -128,8 +131,11 @@ class TradeTab(TabInterface):
 				button.button.capture(Callback(self.transfer, button.res_id, self.partner.settlement, False))
 			self.widget.adaptLayout()
 		else:
-			# no partner in range any more
-			pass
+			# no partner in range any more: leave neither trade view visible,
+			# otherwise the hidden inventory's scrollbar shows up at the edge
+			self.widget.findChild(name='international').hide()
+			self.widget.findChild(name='domestic').hide()
+			self.widget.findChild(name='partners').text = ''
 
 	def __remove_changelisteners(self):
 		# never redraw on clicks immediately because of
