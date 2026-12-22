@@ -200,6 +200,15 @@ class HotkeyConfiguration:
 
 		self.update_buttons_text()
 
+	def discard_changes(self, previous_hotkeys):
+		"""Restores the bindings in *previous_hotkeys*, a dict mapping action -> list of keys"""
+		if self.detecting:
+			self.detecting = False
+			self.listener.deactivate()
+
+		for action, keys in previous_hotkeys.items():
+			horizons.globals.fife.set_key_for_action(action, keys)
+
 	def save_settings(self):
 		"""Saves the settings and reloads the keyConfiguration so that the settings take effect without a restart"""
 		horizons.globals.fife.save_settings()
