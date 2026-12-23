@@ -82,6 +82,8 @@ class SettingsDialog(PickBeltWidget, Window):
 		PickBeltWidget.__init__(self)
 
 		self._settings = horizons.globals.fife._setting
+		# Hotkeys as they were when the dialog was opened, None once they are saved.
+		self._previous_hotkeys = None
 
 		self.widget.mapEvents({
 			'okButton': self.apply_settings,
@@ -153,12 +155,25 @@ class SettingsDialog(PickBeltWidget, Window):
 		self.page_widgets[number].removeAllChildren()
 		self.page_widgets[number].addChild(self.hotkey_interface.widget)
 
+	def open(self):
+		super().open()
+		self._previous_hotkeys = {
+			action: list(keys)
+			for action, keys in horizons.globals.fife.get_hotkey_settings().items()
+		}
+
 	def show(self):
 		self._init_settings()
 		self.widget.show()
 
 	def hide(self):
 		self.widget.hide()
+
+	def close(self):
+		if self._previous_hotkeys is not None:
+			self.hotkey_interface.discard_changes(self._previous_hotkeys)
+			self._previous_hotkeys = None
+		super().close()
 
 	def restart_promt(self):
 		headline = T("Restart required")
@@ -174,6 +189,7 @@ class SettingsDialog(PickBeltWidget, Window):
 		if self._windows.open_popup(title, msg, show_cancel_button=True):
 			self.hotkey_interface.reset_to_default()
 			self._settings.set_defaults()
+			self._previous_hotkeys = None
 			if self.restart_promt():
 				horizons.globals.fife.engine.destroy()
 				os.execv(sys.executable, [sys.executable] + sys.argv)
@@ -210,6 +226,7 @@ class SettingsDialog(PickBeltWidget, Window):
 					entry.callback(old_value, new_value)
 
 		self.hotkey_interface.save_settings()
+		self._previous_hotkeys = None
 		self._settings.apply()
 		self._settings.save()
 
