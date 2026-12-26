@@ -40,3 +40,17 @@ def test_run_server():
 	stderr = proc.stderr.read()
 	if stderr and b'Traceback' in stderr:
 		raise Exception("\n\n" + stderr)
+
+
+def test_first_connect_logs_resolved_address(mocker, caplog):
+	from horizons.network.connection import Connection
+
+	enet = mocker.patch('horizons.network.connection.enet')
+	enet.Address.return_value = '127.0.0.1:2002'
+	connection = Connection(None, ('localhost', 2002))
+	connection.host.service.return_value.type = enet.EVENT_TYPE_CONNECT
+
+	with caplog.at_level('DEBUG', logger='network'):
+		connection.connect()
+
+	assert '[CONNECT] to server 127.0.0.1:2002' in caplog.messages
