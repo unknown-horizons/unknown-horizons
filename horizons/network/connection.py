@@ -78,11 +78,11 @@ class Connection:
 		if self.is_connected:
 			raise network.AlreadyConnected("We are already connected to a server")
 
-		self.log.debug(f"[CONNECT] to server {self.server_address}")
 		try:
 			if self.server_address is None:
 				# can only construct address now, as it resolves the target and requires internet connection
 				self.server_address = enet.Address(*self.server_address_parameters)
+			self.log.debug("[CONNECT] to server %s", self.server_address)
 			self.server_peer = self.host.connect(self.server_address, 1, SERVER_PROTOCOL)
 		except (OSError, MemoryError):
 			raise network.NetworkException(T("Unable to connect to server.") + " " +
