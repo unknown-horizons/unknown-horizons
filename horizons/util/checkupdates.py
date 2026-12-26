@@ -24,6 +24,7 @@ import os
 import platform
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import PurePath
@@ -86,9 +87,18 @@ def check_for_updates():
 	try:
 		with urllib.request.urlopen(NETWORK.UPDATE_FILE_URL, timeout=TIMEOUT) as f:
 			data = json.loads(f.read().decode('ascii'))
-			if is_version_newer(VERSION.RELEASE_VERSION, data['version']):
+			if not isinstance(data, dict):
+				return
+			# The update popup opens this link when the player clicks Download.
+			url = data.get('download_url')
+			if not isinstance(url, str):
+				return
+			parsed = urllib.parse.urlsplit(url)
+			if parsed.scheme not in ('http', 'https') or not parsed.hostname:
+				return
+			if is_version_newer(VERSION.RELEASE_VERSION, data.get('version')):
 				return data
-	except (urllib.error.URLError, ValueError, KeyError):
+	except (urllib.error.URLError, ValueError):
 		pass
 
 
