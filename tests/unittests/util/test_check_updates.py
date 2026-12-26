@@ -46,8 +46,17 @@ def test_check_for_updates(mocker):
 	(b'', None),
 	(b'{x', None),
 	(b'{}', None),
-	(b'{"version": "2014.1"}', None),
-	(b'{"version": "2017.2"}', {'version': '2017.2'})])
+	(b'null', None),
+	(b'[]', None),
+	(b'{"download_url": "https://example.org/"}', None),
+	(b'{"version": "2017.2", "download_url": "file:///tmp/test"}', None),
+	(b'{"version": "2017.2", "download_url": "https://"}', None),
+	(b'{"version": "2014.1", "download_url": "https://example.org/"}', None),
+	(b'{"version": "2017.2"}', None),
+	(b'{"version": "2017.2", "download_url": null}', None),
+	(b'{"version": "2017.2", "download_url": "  "}', None),
+	(b'{"version": "2017.2", "download_url": "https://example.org/"}',
+	 {'version': '2017.2', 'download_url': 'https://example.org/'})])
 def test_check_for_updates_json_data(json_data, result, mocker):
 	"""
 	Test various cases for the JSON data.
